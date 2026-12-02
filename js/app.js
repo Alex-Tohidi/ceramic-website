@@ -6,6 +6,7 @@ import { LIMITS, GEOMETRY, CLAYS, GLAZES, PRICING, COPY, ORDER_EMAIL } from "./c
 import { buildPendant, maxDiameter, aspectRatio } from "./geometry.js";
 import { priceBreakdown, roundPrice } from "./pricing.js";
 import { mountBackground } from "./background.js";
+import { addLayerLines } from "./layerLines.js";
 
 const setBackgroundTint = mountBackground(32);
 
@@ -142,6 +143,9 @@ const bodyMat = new THREE.MeshStandardMaterial({ roughness: 0.82, metalness: 0, 
 const glazeMat = new THREE.MeshPhysicalMaterial({ roughness: 0.35, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.3, side: THREE.FrontSide });
 // the inside of the shade is bare clay, glaze only goes on the outside
 const insideMat = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, side: THREE.BackSide });
+addLayerLines(bodyMat, { layerMm: PRICING.print.layerHeightMm, strength: 0.45 });
+addLayerLines(insideMat, { layerMm: PRICING.print.layerHeightMm, strength: 0.45 });
+addLayerLines(glazeMat, { layerMm: PRICING.print.layerHeightMm, strength: 0.25 }); // glaze softens the ridges
 const pendant = new THREE.Group();
 pendant.rotation.x = -Math.PI / 2; // geometry is z-up
 scene.add(pendant);

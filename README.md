@@ -67,13 +67,16 @@ This follows the KheperMogharnas Grasshopper definition:
 2. **Mapping.** The flat pattern is wrapped onto the profile along the surface:
    disc centre to the apex, disc edge to the rim. Tier heights fall out of
    that, so they are not equal.
-3. **Stepping.** As in the "Stepped hexagonal-cell structure" script, each ring
-   is raised toward the ring above by t = 0.3 of the gap, and each cell closes
-   as bottom apex, P[k], E[k], top apex, E[k+1], P[k+1]: a vertical riser, an
-   upward tread triangle (glazed) and a lower triangle.
+3. **Cells.** Matched against the freq 32 sample mesh in the Rhino file. Each
+   ring is raised toward the ring inside it by t = 0.3 of the gap. The flat
+   lattice (every point joined to the two straddling points of the next ring)
+   becomes vertical walls, and each lattice diamond gets a sloped roof rising
+   to its inner tip. Every roof triangle is glazed, down to the rim.
 4. **Top.** Rings inside the cord opening (6.5% of the diameter, at least 2 cm)
    or with cells narrower than 8 mm are dropped, and a plain collar follows the
    profile up to the opening.
+5. **Print lines.** The 1.35 mm clay layers are drawn in the shader as fine
+   horizontal ridges (`js/layerLines.js`).
 
 The order request carries the design code (profile, frequency, diameter, clay,
 glaze) so the exact piece can be rebuilt in Grasshopper for slicing.

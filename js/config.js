@@ -19,9 +19,9 @@ export const GEOMETRY = {
   // Cells narrower than this near the top cannot be printed, so the pattern
   // stops there and a plain collar runs up to the opening.
   minCellWidthMm: 8,
-  // Upward (tread) triangles are glazed unless they are this close to
-  // vertical (normal z below the value).
-  glazeMinNormalZ: 0.02,
+  // Every roof triangle is glazed, down to the rim. Raise this (e.g. 0.2)
+  // to leave near-vertical roof triangles bare.
+  glazeMinNormalZ: -1,
 };
 
 export const CLAYS = [

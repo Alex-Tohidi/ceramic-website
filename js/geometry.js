@@ -98,44 +98,31 @@ export function buildPendant(o) {
   const prof = makeProfile(o.curve, R);
   const openR = o.openingDiameter / 2;
 
-  // --- 1 + 2: rings, bottom (rim) to top -------------------------------
-  const rings = [];
-  for (let k = n; k >= 1; k--) {
+  // --- 1 + 2: rings, indexed from the centre (k = 0) to the rim (k = n) --
+  const ringAt = (k) => {
     const rho = Math.sin((Math.PI * k) / (2 * n)) ** 2;
     // distance from the apex: disc centre -> apex, disc edge -> rim
-    const [rr, zz] = prof.at(prof.length * rho);
-    const cellWidth = (TWO_PI * rr) / n;
-    if (rr < openR || cellWidth < o.minCellWidth) break;
-    const off = (k % 2) * (Math.PI / n);
-    const pts = [];
-    for (let j = 0; j < n; j++) {
-      const a = (TWO_PI * j) / n + off;
-      pts.push({ a, p: [rr * Math.cos(a), rr * Math.sin(a), zz] });
-    }
-    rings.push({ k, r: rr, z: zz, off, s: prof.length * rho, pts });
-  }
-  if (rings.length < 2) {
-    // Nothing printable: fall back to a plain shade.
-    return plainShade(prof, openR, n);
-  }
+    const [r, z] = prof.at(prof.length * rho);
+    return { k, r, z, s: prof.length * rho, off: (k % 2) * (Math.PI / n) };
+  };
+  const R_ = [];
+  for (let k = 0; k <= n; k++) R_.push(ringAt(k));
+  // innermost ring that is outside the opening and wide enough to print
+  let k0 = 1;
+  while (k0 < n - 1 && (R_[k0].r < openR || (TWO_PI * R_[k0].r) / n < o.minCellWidth)) k0++;
+  if (k0 > n - 2) return plainShade(prof, openR, n);
 
-  // --- 3: elevate --------------------------------------------------------
-  const L = rings.length;
-  for (let i = 0; i < L; i++) {
-    const dz = i + 1 < L ? rings[i + 1].z - rings[i].z : rings[i].z - rings[i - 1].z;
-    rings[i].e = rings[i].pts.map(({ p }) => [p[0], p[1], p[2] + t * dz]);
-  }
-
-  // straddle: indices in ring i+1 just before and after each angle of ring i
-  const step = TWO_PI / n;
-  for (let i = 0; i < L - 1; i++) {
-    const up = rings[i + 1];
-    rings[i].targets = rings[i].pts.map(({ a }) => {
-      const rel = (a - up.off) / step;
-      const lo = Math.floor(rel + 1e-9);
-      return [((lo % n) + n) % n, (((lo + 1) % n) + n) % n];
-    });
-  }
+  // --- 3: raise each ring toward the ring inside it -----------------------
+  // P = point on the surface, E = raised by t of the step to the inner ring.
+  for (let k = 1; k <= n; k++) R_[k].e = R_[k].z + t * (R_[k - 1].z - R_[k].z);
+  const pt = (k, j, z) => {
+    const g = R_[k];
+    const a = (TWO_PI * j) / n + g.off;
+    return [g.r * Math.cos(a), g.r * Math.sin(a), z];
+  };
+  // Ring k and ring k + 1 are offset by half a step. For point j of ring k,
+  // the two straddling points of ring k + 1 have these indices:
+  const outerPair = (k, j) => (R_[k].off === 0 ? [j - 1, j] : [j, j + 1]).map((x) => ((x % n) + n) % n);
 
   const body = [];
   const glaze = [];
@@ -166,42 +153,55 @@ export function buildPendant(o) {
     }
     target.push(...a, ...b, ...c);
   }
+  const quad = (a, b, c, d, list, g) => { tri(a, b, c, list, g); tri(a, c, d, list, g); };
 
+  // --- cells, as in the Rhino sample mesh ---------------------------------
+  // The flat lattice (each point joined to the two straddling points of the
+  // next ring) becomes a grid of diamonds. A diamond has its inner tip u on
+  // ring k-1, sides s1, s2 on ring k and outer tip w on ring k+1.
+  //   roof : two triangles (s@E_k, w@E_k, u@P_k-1), sloping up to the inner
+  //          tip: the upward, glazed face
+  //   walls: a vertical face under each outer edge s-w, from the roof at
+  //          E_k down to the next roofs (s@P_k, w@E_k+1)
   let cells = 0;
-  for (let i = 0; i < L; i++) {
-    const ring = rings[i];
-    // bottom apex lookup: which raised point below straddles (k, k+1)
-    const below = new Map();
-    if (i > 0) {
-      rings[i - 1].targets.forEach(([p, q], m) => {
-        below.set(`${Math.min(p, q)}-${Math.max(p, q)}`, rings[i - 1].e[m]);
-      });
-    }
-    for (let k = 0; k < n; k++) {
-      const k2 = (k + 1) % n;
-      const P1 = ring.pts[k].p, P2 = ring.pts[k2].p;
-      const E1 = ring.e[k], E2 = ring.e[k2];
-      // riser (vertical quad)
-      tri(P1, P2, E2, body);
-      tri(P1, E2, E1, body);
-      // tread (top apex shared by both raised points)
-      if (i + 1 < L) {
-        const [a1, b1] = ring.targets[k];
-        const [a2, b2] = ring.targets[k2];
-        const shared = [a1, b1].find((x) => x === a2 || x === b2);
-        if (shared !== undefined) tri(E1, E2, rings[i + 1].pts[shared].p, body, true);
+  for (let k = k0; k <= n - 1; k++) {
+    for (let j = 0; j < n; j++) {
+      // walls under the edges from side point s = (k, j) to its two outer
+      // neighbours on ring k + 1
+      const sTop = pt(k, j, R_[k].e);
+      const sLow = pt(k, j, R_[k].z);
+      for (const w of outerPair(k, j)) {
+        quad(sTop, pt(k + 1, w, R_[k].e), pt(k + 1, w, R_[k + 1].e), sLow, body);
       }
-      // lower triangle (bottom apex)
-      const B = below.get(`${Math.min(k, k2)}-${Math.max(k, k2)}`);
-      if (B) tri(B, P2, P1, body);
+      // roof of the diamond whose inner tip is u = (k-1, j') and whose
+      // outer tip is w = (k+1, same angle). Built per side point s: the
+      // triangle from s to the outer tip it shares with its neighbour.
+      // inner tip may sit on ring k0 - 1: that ring is not patterned
+      // further, but its points are on the surface and the collar starts there
+      const [s1, s2] = outerPair(k - 1, j);
+      const u = pt(k - 1, j, R_[k - 1].z);
+      const w = pt(k + 1, j, R_[k].e); // rings k-1 and k+1 share angles
+      tri(pt(k, s1, R_[k].e), w, u, body, true);
+      tri(pt(k, s2, R_[k].e), w, u, body, true);
       cells++;
+      if (k === k0) {
+        // top row: close the gap between neighbouring inner tips
+        tri(u, pt(k, s2, R_[k].e), pt(k - 1, (j + 1) % n, R_[k - 1].z), body, true);
+      }
     }
+  }
+  // rim: half diamonds with inner tip on ring n-1 and sides on ring n, then
+  // a short vertical skirt down to the table
+  for (let j = 0; j < n; j++) {
+    const [s1, s2] = outerPair(n - 1, j);
+    tri(pt(n, s1, R_[n].e), pt(n, s2, R_[n].e), pt(n - 1, j, R_[n - 1].z), body, true);
+    quad(pt(n, j, R_[n].e), pt(n, (j + 1) % n, R_[n].e), pt(n, (j + 1) % n, 0), pt(n, j, 0), body);
   }
 
   // --- 4: plain collar from the top ring up to the opening ---------------
-  const top = rings[L - 1];
-  const nextRho = Math.sin((Math.PI * (top.k - 1)) / (2 * n)) ** 2;
-  let sCollar = Math.max(prof.length * nextRho, 0);
+  const top = R_[k0 - 1];
+  const kIn = Math.max(k0 - 2, 0);
+  let sCollar = Math.max(top.s - 0.35 * (top.s - R_[kIn].s), 0);
   const sOpen = prof.distAtRadius(openR);
   if (sCollar < sOpen) sCollar = sOpen;
   const q = Math.max(4, Math.ceil(64 / n));
@@ -215,11 +215,11 @@ export function buildPendant(o) {
     }
     return out;
   };
-  // connect raised top ring to the first collar circle
+  // connect the top ring (inner tips) to the first collar circle
   const first = circle(sCollar);
   const half = Math.floor(q / 2);
   for (let j = 0; j < n; j++) {
-    const E1 = top.e[j], E2 = top.e[(j + 1) % n];
+    const E1 = pt(k0 - 1, j, top.z), E2 = pt(k0 - 1, (j + 1) % n, top.z);
     const c0 = j * q;
     for (let c = c0; c < c0 + half; c++) tri(E1, first[c % C], first[(c + 1) % C], body);
     tri(E1, E2, first[(c0 + half) % C], body);
@@ -244,7 +244,7 @@ export function buildPendant(o) {
     glaze,
     stats: {
       frequency: n,
-      rings: L,
+      rings: n - k0 + 2,
       cells,
       areaCm2: area / 100,
       glazeAreaCm2: glazeArea / 100,
@@ -252,6 +252,7 @@ export function buildPendant(o) {
       diameterMm: o.diameter,
       openingMm: o.openingDiameter,
       collarStartRadiusMm: prof.at(sCollar)[0],
+      baseBandMm: R_[n].e,
     },
   };
 }
