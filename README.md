@@ -1,1 +1,93 @@
-# ceramic-website
+# Mogharnas pendant configurator
+
+A static website where customers design a 3D-printed ceramic Mogharnas
+pendant and see its price. They choose:
+
+- **Profile**: the plain shape the pattern is wrapped onto (Dome = profile 1, Cone = profile 3)
+- **Pattern frequency**: 4 to 32, the Kheper torus frequency
+- **Diameter**: 20 cm up to the largest size that fits the 37 cm print height
+- **Clay**: porcelain (white) or terracotta (brown)
+- **Glaze**: shown on the upward faces only
+
+The 3D preview and the price update live. No Rhino Compute or ShapeDiver:
+the geometry is generated in the browser by `js/geometry.js`.
+
+![Configurator preview](docs/preview.png)
+
+## Run it
+
+It is plain HTML and JavaScript modules, with three.js loaded from a CDN.
+Serve the folder with any static server:
+
+```sh
+npm start            # python3 -m http.server 8000, then open http://localhost:8000
+npm test             # geometry and pricing tests (Node 18+)
+```
+
+It can be hosted as-is on GitHub Pages, Netlify, Cloudflare Pages or any web host.
+
+## Where things live
+
+| File | What to change there |
+| --- | --- |
+| `data/profiles.js` | The profiles. One entry per profile; add, remove or disable profiles here. |
+| `js/config.js` | Frequency and size limits, clays, glazes, every price input, site copy, the order email. |
+| `js/geometry.js` | The pendant generator (pattern rings, mapping onto the profile, stepped cells, top collar). |
+| `js/pricing.js` | The price build-up. |
+| `js/app.js` | The page: 3D preview, controls, price panel, order request. |
+| `tools/export_profiles.py` | Exports a profile curve from a Rhino `.3dm` file. |
+
+## Adding a profile
+
+1. In Rhino, model the profile as a revolved surface: rim at the bottom, apex on the axis.
+2. Export its curve:
+
+   ```sh
+   pip install rhino3dm
+   python tools/export_profiles.py "Kepper Mokarnas.3dm" --list
+   python tools/export_profiles.py "Kepper Mokarnas.3dm" --object 523 --id profile-4 --name "Bell"
+   ```
+
+3. Paste the printed entry into `data/profiles.js`.
+
+That is all: the preview, the plain-profile thumbnail, the size limit from the
+printer height and the price all come from that entry. Set `enabled: false` to
+hide a profile without deleting it.
+
+## How the geometry is made
+
+This follows the KheperMogharnas Grasshopper definition:
+
+1. **Pattern.** The Kheper torus loops for frequency *n* cross on *n* - 1 rings
+   plus the centre. Ring *k* sits at normalised radius sin²(πk / 2n) with *n*
+   points, odd rings turned by half a step. This matches the Rhino curve
+   intersections to within 0.015 mm.
+2. **Mapping.** The flat pattern is wrapped onto the profile along the surface:
+   disc centre to the apex, disc edge to the rim. Tier heights fall out of
+   that, so they are not equal.
+3. **Stepping.** As in the "Stepped hexagonal-cell structure" script, each ring
+   is raised toward the ring above by t = 0.3 of the gap, and each cell closes
+   as bottom apex, P[k], E[k], top apex, E[k+1], P[k+1]: a vertical riser, an
+   upward tread triangle (glazed) and a lower triangle.
+4. **Top.** Rings inside the cord opening (6.5% of the diameter, at least 2 cm)
+   or with cells narrower than 8 mm are dropped, and a plain collar follows the
+   profile up to the opening.
+
+The order request carries the design code (profile, frequency, diameter, clay,
+glaze) so the exact piece can be rebuilt in Grasshopper for slicing.
+
+## Pricing
+
+All amounts are AUD excluding GST, from the pricing plan. Lines marked with
+the mesh are computed from the chosen design:
+
+- Clay (mesh): wall area × 4 mm × 1.9 g/cm³, at $6.30/kg porcelain or three quarters of that for terracotta, plus 15% waste
+- Glaze materials (mesh): glazed area scaled from $400 for 12,800 cm²
+- Hardware $100, packaging $75
+- Printing (mesh): toolpath (area ÷ 1.35 mm layers) at F1600, plus 0.5 h setup, at $37.50/h
+- Drying $100, and finishing, glazing, wiring, packing and order prep by the hour
+- Firing: $300 bisque + $500 glaze per load, shared by 10 pendants; cobalt blue adds $200 per load
+- 15% failure allowance, 10% overhead, 35% margin, 2.5% payment fees
+- GST is off until `gstRegistered` is set to `true`
+
+Change any of these in `js/config.js`.
