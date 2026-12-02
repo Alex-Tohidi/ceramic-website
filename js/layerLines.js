@@ -28,7 +28,7 @@ export function addLayerLines(material, { layerMm = 1.35, strength = 0.35 } = {}
           vec3 upView = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
           vec3 tilt = upView - normal * dot(upView, normal);
           normal = normalize(normal + tilt * sin(phase) * uStrength * fade);
-          diffuseColor.rgb *= 1.0 - 0.06 * fade * (0.5 - 0.5 * cos(phase));
+          diffuseColor.rgb *= 1.0 - 0.1 * fade * (0.5 - 0.5 * cos(phase));
         }`,
       );
   };
