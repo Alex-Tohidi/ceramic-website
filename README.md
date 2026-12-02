@@ -3,7 +3,7 @@
 A static website where customers design a 3D-printed ceramic Mogharnas
 pendant and see its price. They choose:
 
-- **Profile**: the plain shape the pattern is wrapped onto (Dome = profile 1, Cone = profile 3)
+- **Profile**: the plain shape the pattern is wrapped onto (Dome = profile 1, Flat dome = profile 2, a placeholder until its corrected curve arrives, Cone = profile 3)
 - **Pattern frequency**: 4 to 32, the Kheper torus frequency
 - **Diameter**: 20 cm up to the largest size that fits the 37 cm print height
 - **Clay**: porcelain (white) or terracotta (brown)
@@ -13,6 +13,8 @@ The 3D preview and the price update live. No Rhino Compute or ShapeDiver:
 the geometry is generated in the browser by `js/geometry.js`.
 
 ![Configurator preview](docs/preview.png)
+
+The page background is the frequency 32 lattice, drawn as SVG and tinted with the chosen glaze. The preview has a crown-silvered bulb inside: its mirrored cap sends the light up, so only the inside of the shade glows ("From below, lit" view).
 
 ## Run it
 
@@ -31,7 +33,7 @@ It can be hosted as-is on GitHub Pages, Netlify, Cloudflare Pages or any web hos
 | File | What to change there |
 | --- | --- |
 | `data/profiles.js` | The profiles. One entry per profile; add, remove or disable profiles here. |
-| `js/config.js` | Frequency and size limits, clays, glazes, every price input, site copy, the order email. |
+| `js/config.js` | Frequency and size limits, clays, glazes, every price input, site copy, the order email (order requests go to `ORDER_EMAIL`). |
 | `js/geometry.js` | The pendant generator (pattern rings, mapping onto the profile, stepped cells, top collar). |
 | `js/pricing.js` | The price build-up. |
 | `js/app.js` | The page: 3D preview, controls, price panel, order request. |
@@ -83,9 +85,9 @@ the mesh are computed from the chosen design:
 
 - Clay (mesh): wall area × 4 mm × 1.9 g/cm³, at $6.30/kg porcelain or three quarters of that for terracotta, plus 15% waste
 - Glaze materials (mesh): glazed area scaled from $400 for 12,800 cm²
-- Hardware $100, packaging $75
+- Hardware $100 (chain and cord $80, bulb $20)
 - Printing (mesh): toolpath (area ÷ 1.35 mm layers) at F1600, plus 0.5 h setup, at $37.50/h
-- Drying $100, and finishing, glazing, wiring, packing and order prep by the hour
+- Finishing, glazing, wiring, packing and order prep by the hour
 - Firing: $300 bisque + $500 glaze per load, shared by 10 pendants; cobalt blue adds $200 per load
 - 15% failure allowance, 10% overhead, 35% margin, 2.5% payment fees
 - GST is off until `gstRegistered` is set to `true`

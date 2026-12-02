@@ -56,9 +56,10 @@ test("every frequency and size builds a closed surface with open rim and top onl
 });
 
 test("height limit caps diameter per profile", () => {
-  const [dome, cone] = PROFILES;
-  assert.ok(Math.abs(maxDiameter(dome.curve, 370, 400) - 359) < 1);
-  assert.ok(Math.abs(maxDiameter(cone.curve, 370, 400) - 333) < 1);
+  const byId = (id) => PROFILES.find((p) => p.id === id);
+  assert.ok(Math.abs(maxDiameter(byId("profile-1").curve, 370, 400) - 359) < 1);
+  assert.equal(maxDiameter(byId("profile-2").curve, 370, 400), 400);
+  assert.ok(Math.abs(maxDiameter(byId("profile-3").curve, 370, 400) - 333) < 1);
 });
 
 test("rings follow the flat-pattern formula, mapped along the surface", () => {

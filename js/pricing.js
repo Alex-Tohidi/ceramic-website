@@ -22,7 +22,6 @@ export function priceBreakdown(stats, clay, glaze, P, profile = {}) {
   add("Materials", "Glaze materials", (stats.glazeAreaCm2 / g.areaCm2) * g.cost,
     `${Math.round(stats.glazeAreaCm2).toLocaleString("en-AU")} cm² of upward faces`, true);
   for (const [label, amount] of Object.entries(P.hardware)) add("Materials", label, amount, "", false);
-  add("Materials", "Packaging", P.packaging, "Box, foam, fragile labels", false);
 
   // 2. Labour
   const pathM = (stats.areaCm2 * 100) / P.print.layerHeightMm / 1000;

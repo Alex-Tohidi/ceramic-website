@@ -31,6 +31,10 @@
     <section class="viewer-col" aria-label="3D preview">
       <div class="viewer" id="viewer">
         <div class="viewer-hint">Drag to turn · scroll to zoom</div>
+        <div class="view-buttons" role="group" aria-label="View">
+          <button type="button" class="view-btn" data-view="side" aria-pressed="true">Side</button>
+          <button type="button" class="view-btn" data-view="below" aria-pressed="false">From below, lit</button>
+        </div>
         <div class="dims" id="dims"></div>
       </div>
       <p class="variability" id="variability-preview"></p>

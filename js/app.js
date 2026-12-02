@@ -1,9 +1,13 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { PROFILES } from "../data/profiles.js";
 import { LIMITS, GEOMETRY, CLAYS, GLAZES, PRICING, COPY, ORDER_EMAIL } from "./config.js";
 import { buildPendant, maxDiameter, aspectRatio } from "./geometry.js";
 import { priceBreakdown, roundPrice } from "./pricing.js";
+import { mountBackground } from "./background.js";
+
+const setBackgroundTint = mountBackground(32);
 
 const $ = (id) => document.getElementById(id);
 const profiles = PROFILES.filter((p) => p.enabled !== false);
@@ -124,7 +128,7 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.enablePan = false;
 controls.minPolarAngle = 0.25;
-controls.maxPolarAngle = 2.2;
+controls.maxPolarAngle = 2.8;
 
 scene.add(new THREE.HemisphereLight(0xfff8ee, 0x6f5a48, 0.7));
 const key = new THREE.DirectionalLight(0xffffff, 3.0);
@@ -135,21 +139,58 @@ rimLight.position.set(1.2, 0.4, -1);
 scene.add(rimLight);
 
 const bodyMat = new THREE.MeshStandardMaterial({ roughness: 0.82, metalness: 0, side: THREE.DoubleSide });
-const glazeMat = new THREE.MeshPhysicalMaterial({ roughness: 0.35, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.3, side: THREE.DoubleSide });
+const glazeMat = new THREE.MeshPhysicalMaterial({ roughness: 0.35, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.3, side: THREE.FrontSide });
+// the inside of the shade is bare clay, glaze only goes on the outside
+const insideMat = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, side: THREE.BackSide });
 const pendant = new THREE.Group();
 pendant.rotation.x = -Math.PI / 2; // geometry is z-up
 scene.add(pendant);
 const bodyMesh = new THREE.Mesh(new THREE.BufferGeometry(), bodyMat);
 const glazeMesh = new THREE.Mesh(new THREE.BufferGeometry(), glazeMat);
-pendant.add(bodyMesh, glazeMesh);
+const glazeInside = new THREE.Mesh(new THREE.BufferGeometry(), insideMat);
+pendant.add(bodyMesh, glazeMesh, glazeInside);
 
-// cord and warm bulb inside
+// Cord, socket and a crown-silvered bulb. The mirrored cap on the bottom of
+// the bulb throws the light back up, so only the inside of the shade glows
+// and nothing shines straight down. Sizes are a real A60 bulb, in mm.
 const cord = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 8), new THREE.MeshStandardMaterial({ color: 0x2a2623, roughness: 0.6 }));
 scene.add(cord);
-const bulb = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshBasicMaterial({ color: 0xfff1cf }));
-scene.add(bulb);
-const bulbLight = new THREE.PointLight(0xffd9a0, 0, 0, 1.5);
-scene.add(bulbLight);
+const lamp = new THREE.Group();
+scene.add(lamp);
+const BULB_R = 30, SOCKET_L = 45, NECK_L = 22;
+const socket = new THREE.Mesh(
+  new THREE.CylinderGeometry(17, 17, SOCKET_L, 24),
+  new THREE.MeshStandardMaterial({ color: 0x2b2724, roughness: 0.5 }),
+);
+socket.position.y = -SOCKET_L / 2;
+const neck = new THREE.Mesh(
+  new THREE.CylinderGeometry(BULB_R * 0.55, 14, NECK_L, 24, 1, true),
+  new THREE.MeshBasicMaterial({ color: 0xfff3d6 }),
+);
+neck.position.y = -SOCKET_L - NECK_L / 2;
+const bulbCentreY = -SOCKET_L - NECK_L - BULB_R * 0.6;
+const glass = new THREE.Mesh(
+  new THREE.SphereGeometry(BULB_R, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2),
+  new THREE.MeshBasicMaterial({ color: 0xfff3d6 }),
+);
+glass.position.y = bulbCentreY;
+const pmrem = new THREE.PMREMGenerator(renderer);
+const chromeEnv = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const crown = new THREE.Mesh(
+  new THREE.SphereGeometry(BULB_R, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+  new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: 0.12, envMap: chromeEnv }),
+);
+crown.position.y = bulbCentreY;
+lamp.add(socket, neck, glass, crown);
+// light leaves the bulb upward only (cone of about 80 degrees from vertical)
+const bulbLight = new THREE.SpotLight(0xffd29a, 0, 0, Math.PI * 0.45, 0.7, 2);
+bulbLight.position.set(0, bulbCentreY, 0);
+bulbLight.target.position.set(0, bulbCentreY + 100, 0);
+lamp.add(bulbLight, bulbLight.target);
+// a little light bounced back down off the lit inside of the shade
+const bounce = new THREE.PointLight(0xffd29a, 0, 0, 2);
+bounce.position.set(0, bulbCentreY + 40, 0);
+lamp.add(bounce);
 
 function setGeometry(mesh, arr) {
   const g = new THREE.BufferGeometry();
@@ -160,13 +201,19 @@ function setGeometry(mesh, arr) {
 }
 
 let framedFor = null;
-function frame(height, diameter) {
+let view = "side";
+function frame(height, diameter, force = false) {
   const id = `${state.profile.id}`;
   const size = Math.max(height, diameter);
   controls.target.set(0, height * 0.45, 0);
-  if (framedFor !== id) {
+  if (framedFor !== id || force) {
     const dist = size * 3.1;
-    camera.position.set(dist * 0.55, height * 0.75, dist * 0.8);
+    if (view === "below") {
+      // steep enough to see past the rim to the bulb and the lit inside
+      camera.position.set(dist * 0.22, -dist * 0.9, dist * 0.3);
+    } else {
+      camera.position.set(dist * 0.5, -dist * 0.42, dist * 0.72);
+    }
     framedFor = id;
   } else {
     // keep the viewing angle, adjust distance to the new size
@@ -188,6 +235,13 @@ function resize() {
 }
 new ResizeObserver(resize).observe(viewer);
 
+for (const b of document.querySelectorAll(".view-btn")) {
+  b.addEventListener("click", () => {
+    view = b.dataset.view;
+    for (const o of document.querySelectorAll(".view-btn")) o.setAttribute("aria-pressed", String(o === b));
+    if (current) frame(current.model.stats.heightMm, state.diameter, true);
+  });
+}
 renderer.setAnimationLoop(() => {
   controls.update();
   renderer.render(scene, camera);
@@ -212,16 +266,18 @@ function update() {
   });
   setGeometry(bodyMesh, model.body);
   setGeometry(glazeMesh, model.glaze);
+  glazeInside.geometry = glazeMesh.geometry;
   bodyMat.color.set(state.clay.color);
+  insideMat.color.set(state.clay.color);
   glazeMat.color.set(state.glaze.color);
+  setBackgroundTint(state.glaze.color);
 
   const h = model.stats.heightMm;
   cord.scale.set(1.6, h * 2, 1.6);
   cord.position.set(0, h + h, 0);
-  bulb.scale.setScalar(Math.max(18, d * 0.09));
-  bulb.position.set(0, h * 0.35, 0);
-  bulbLight.position.copy(bulb.position);
-  bulbLight.intensity = d * d * 0.02;
+  lamp.position.set(0, h - 4, 0); // socket hangs from the top opening
+  bulbLight.intensity = h * h * 0.6;
+  bounce.intensity = h * h * 0.08;
   frame(h, d);
 
   $("freq-out").textContent = state.frequency;

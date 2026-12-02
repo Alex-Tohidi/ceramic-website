@@ -44,14 +44,12 @@ export const PRICING = {
   clayWaste: 0.15,
   glazeMaterialsReference: { cost: 400, areaCm2: 12800 }, // Babel in Bloom quote
   hardware: { "Chain and electrical cord": 80, "Bulb": 20 },
-  packaging: 75,
 
   // Labour, at $300 per 8-hour day
   labourPerHour: 37.5,
   print: { layerHeightMm: 1.35, speedMmPerMin: 1600, setupHours: 0.5 },
   // Each line is either { hours } or a fixed { amount }.
   labour: [
-    { label: "Drying", detail: "Handling, turning and covering over 1 to 2 weeks", amount: 100 },
     { label: "Finishing", detail: "Trimming the rim, sponging, cleaning before bisque", hours: 0.5 },
     { label: "Glazing", detail: "Glazing the upward faces", hours: 1.5 },
     { label: "Wiring and assembly", detail: "Fitting cord, chain and socket, testing", hours: 0.5 },
@@ -78,4 +76,4 @@ export const COPY = {
 };
 
 // Where order requests go. Leave empty to only offer "Copy order details".
-export const ORDER_EMAIL = "";
+export const ORDER_EMAIL = "alex.tohidi@outlook.com";
