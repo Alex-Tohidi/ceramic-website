@@ -137,8 +137,8 @@ const camera = new THREE.PerspectiveCamera(32, 1, 1, 20000);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.enablePan = false;
-controls.minPolarAngle = 0.25;
-controls.maxPolarAngle = 2.8;
+controls.minPolarAngle = 0; // free to look straight down from above
+controls.maxPolarAngle = Math.PI; // and straight up from below
 
 scene.add(new THREE.HemisphereLight(0xfff8ee, 0x6f5a48, 0.7));
 const key = new THREE.DirectionalLight(0xffffff, 3.0);
@@ -224,7 +224,9 @@ function frame(height, diameter, force = false) {
   controls.target.set(0, height * 0.45, 0);
   if (framedFor !== id || force) {
     const dist = size * 3.1;
-    if (view === "below") {
+    if (view === "above") {
+      camera.position.set(0.001, height * 0.45 + dist, 0.001);
+    } else if (view === "below") {
       // steep enough to see past the rim to the bulb and the lit inside
       camera.position.set(dist * 0.22, -dist * 0.9, dist * 0.3);
     } else {
