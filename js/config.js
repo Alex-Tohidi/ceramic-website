@@ -43,6 +43,7 @@ export const PRICING = {
   clayDensityGPerCm3: 1.9,
   clayWaste: 0.15,
   glazeMaterialsReference: { cost: 400, areaCm2: 12800 }, // Babel in Bloom quote
+  glazeSides: 2, // roof faces are glazed inside and outside
   hardware: { "Chain and electrical cord": 80, "Bulb": 20 },
 
   // Labour, at $300 per 8-hour day
@@ -51,7 +52,8 @@ export const PRICING = {
   // Each line is either { hours } or a fixed { amount }.
   labour: [
     { label: "Finishing", detail: "Trimming the rim, sponging, cleaning before bisque", hours: 0.5 },
-    { label: "Glazing", detail: "Glazing the upward faces", hours: 1.5 },
+    { label: "Glazing outside", detail: "Glazing the roof faces on the outside", hours: 1.5 },
+    { label: "Glazing inside", detail: "Glazing the roof faces on the inside", hours: 1 },
     { label: "Wiring and assembly", detail: "Fitting cord, chain and socket, testing", hours: 0.5 },
     { label: "Packing", hours: 0.5 },
     { label: "Ordering and file prep", detail: "Customer contact, rebuilding the order in Grasshopper, slicing", hours: 0.75 },

@@ -19,8 +19,9 @@ export function priceBreakdown(stats, clay, glaze, P, profile = {}) {
   add("Materials", "Clay", massKg * clay.pricePerKg * (1 + P.clayWaste),
     `${massKg.toFixed(1)} kg of ${clay.name.toLowerCase()} plus ${Math.round(P.clayWaste * 100)}% waste`, true);
   const g = P.glazeMaterialsReference;
-  add("Materials", "Glaze materials", (stats.glazeAreaCm2 / g.areaCm2) * g.cost,
-    `${Math.round(stats.glazeAreaCm2).toLocaleString("en-AU")} cm² of upward faces`, true);
+  const sides = P.glazeSides ?? 1;
+  add("Materials", "Glaze materials", ((stats.glazeAreaCm2 * sides) / g.areaCm2) * g.cost,
+    `${Math.round(stats.glazeAreaCm2).toLocaleString("en-AU")} cm² of roof faces${sides === 2 ? ", inside and outside" : ""}`, true);
   for (const [label, amount] of Object.entries(P.hardware)) add("Materials", label, amount, "", false);
 
   // 2. Labour

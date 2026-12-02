@@ -71,11 +71,16 @@ This follows the KheperMogharnas Grasshopper definition:
    ring is raised toward the ring inside it by t = 0.3 of the gap. The flat
    lattice (every point joined to the two straddling points of the next ring)
    becomes vertical walls, and each lattice diamond gets a sloped roof rising
-   to its inner tip. Every roof triangle is glazed, down to the rim.
-4. **Top.** Rings inside the cord opening (6.5% of the diameter, at least 2 cm)
+   to its inner tip. Every roof triangle is glazed, inside and out, down to
+   the rim.
+4. **Bottom.** No plain band: the shade is cut flat just under the lowest full
+   row of roofs and dropped to z = 0, so the pattern runs to the bottom edge.
+   The diameter limit is worked out from this cut height for each profile and
+   frequency.
+5. **Top.** Rings inside the cord opening (6.5% of the diameter, at least 2 cm)
    or with cells narrower than 8 mm are dropped, and a plain collar follows the
    profile up to the opening.
-5. **Print lines.** The 1.35 mm clay layers are drawn in the shader as fine
+6. **Print lines.** The 1.35 mm clay layers are drawn in the shader as fine
    horizontal ridges (`js/layerLines.js`).
 
 The order request carries the design code (profile, frequency, diameter, clay,
@@ -87,7 +92,7 @@ All amounts are AUD excluding GST, from the pricing plan. Lines marked with
 the mesh are computed from the chosen design:
 
 - Clay (mesh): wall area × 4 mm × 1.9 g/cm³, at $6.30/kg porcelain or three quarters of that for terracotta, plus 15% waste
-- Glaze materials (mesh): glazed area scaled from $400 for 12,800 cm²
+- Glaze materials (mesh): glazed area, inside and outside, scaled from $400 for 12,800 cm²
 - Hardware $100 (chain and cord $80, bulb $20)
 - Printing (mesh): toolpath (area ÷ 1.35 mm layers) at F1600, plus 0.5 h setup, at $37.50/h
 - Finishing, glazing, wiring, packing and order prep by the hour

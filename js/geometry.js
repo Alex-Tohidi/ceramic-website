@@ -190,13 +190,11 @@ export function buildPendant(o) {
       }
     }
   }
-  // rim: half diamonds with inner tip on ring n-1 and sides on ring n, then
-  // a short vertical skirt down to the table
-  for (let j = 0; j < n; j++) {
-    const [s1, s2] = outerPair(n - 1, j);
-    tri(pt(n, s1, R_[n].e), pt(n, s2, R_[n].e), pt(n - 1, j, R_[n - 1].z), body, true);
-    quad(pt(n, j, R_[n].e), pt(n, (j + 1) % n, R_[n].e), pt(n, (j + 1) % n, 0), pt(n, j, 0), body);
-  }
+  // Bottom: no plain band. The shade is cut flat at the height of ring n-1,
+  // just under the lowest full row of roofs, and dropped to z = 0 (as the
+  // "cull and drop" Grasshopper script does). The walls of the last row run
+  // straight down to the cut, so the pattern reaches the bottom edge.
+  const zCut = R_[n - 1].z;
 
   // --- 4: plain collar from the top ring up to the opening ---------------
   const top = R_[k0 - 1];
@@ -238,23 +236,58 @@ export function buildPendant(o) {
     prev = next;
   }
 
-  const height = prof.at(sOpen)[1];
+  const cutBody = clipBelow(body, zCut);
+  const cutGlaze = clipBelow(glaze, zCut);
+  const height = prof.at(sOpen)[1] - zCut;
   return {
-    body,
-    glaze,
+    body: cutBody,
+    glaze: cutGlaze,
     stats: {
       frequency: n,
-      rings: n - k0 + 2,
+      rings: n - k0 + 1,
       cells,
-      areaCm2: area / 100,
-      glazeAreaCm2: glazeArea / 100,
+      areaCm2: meshArea(cutBody) / 100 + meshArea(cutGlaze) / 100,
+      glazeAreaCm2: meshArea(cutGlaze) / 100,
       heightMm: height,
       diameterMm: o.diameter,
       openingMm: o.openingDiameter,
       collarStartRadiusMm: prof.at(sCollar)[0],
-      baseBandMm: R_[n].e,
+      cutMm: zCut,
     },
   };
+}
+
+/** Area of a flat triangle list, in mm². */
+export function meshArea(arr) {
+  let a = 0;
+  for (let i = 0; i < arr.length; i += 9) {
+    const p = [arr[i], arr[i + 1], arr[i + 2]];
+    a += Math.hypot(...cross(sub([arr[i + 3], arr[i + 4], arr[i + 5]], p), sub([arr[i + 6], arr[i + 7], arr[i + 8]], p))) / 2;
+  }
+  return a;
+}
+
+/** Keep the part of each triangle above z = zc, then move it down by zc. */
+function clipBelow(arr, zc) {
+  const out = [];
+  const eps = 1e-9;
+  for (let i = 0; i < arr.length; i += 9) {
+    const v = [[arr[i], arr[i + 1], arr[i + 2]], [arr[i + 3], arr[i + 4], arr[i + 5]], [arr[i + 6], arr[i + 7], arr[i + 8]]];
+    const poly = [];
+    for (let k = 0; k < 3; k++) {
+      const a = v[k], b = v[(k + 1) % 3];
+      const ina = a[2] >= zc - eps, inb = b[2] >= zc - eps;
+      if (ina) poly.push(a);
+      if (ina !== inb) {
+        const f = (zc - a[2]) / (b[2] - a[2]);
+        poly.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, zc]);
+      }
+    }
+    for (let k = 1; k + 1 < poly.length; k++) {
+      for (const q of [poly[0], poly[k], poly[k + 1]]) out.push(q[0], q[1], Math.max(q[2] - zc, 0));
+    }
+  }
+  return out;
 }
 
 function plainShade(prof, openR, n) {

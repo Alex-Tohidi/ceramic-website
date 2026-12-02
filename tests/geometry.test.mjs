@@ -29,6 +29,22 @@ function openEdges(model) {
   return [...edges.values()].filter((c) => c === 1).length;
 }
 
+function openEdgeZs(model) {
+  const all = [...model.body, ...model.glaze];
+  const key = (i) => all.slice(i, i + 3).map((v) => v.toFixed(3)).join(",");
+  const edges = new Map();
+  for (let i = 0; i < all.length; i += 9) {
+    const v = [key(i), key(i + 3), key(i + 6)];
+    for (let e = 0; e < 3; e++) {
+      const [a, b] = [v[e], v[(e + 1) % 3]].sort();
+      edges.set(a + "|" + b, (edges.get(a + "|" + b) || 0) + 1);
+    }
+  }
+  const zs = [];
+  for (const [k, c] of edges) if (c === 1) for (const p of k.split("|")) zs.push(+p.split(",")[2]);
+  return zs;
+}
+
 test("profiles are well formed", () => {
   assert.ok(PROFILES.length >= 2);
   for (const p of PROFILES) {
@@ -46,16 +62,21 @@ test("every frequency and size builds a closed surface with open rim and top onl
       for (const d of [LIMITS.diameterMm.min, 300, Math.floor(dMax)]) {
         const m = build(p, f, d);
         assert.ok(m.body.length > 0 && m.glaze.length > 0, `${p.id} f${f} d${d} has body and glaze`);
-        const C = f * Math.max(4, Math.ceil(64 / f));
-        assert.equal(openEdges(m), f + C, `${p.id} f${f} d${d}: only rim (${f}) and opening (${C}) edges are open`);
+        const open = openEdgeZs(m);
+        const top = m.stats.heightMm;
+        assert.ok(open.length > 0);
+        for (const z of open) {
+          assert.ok(Math.abs(z) < 1e-3 || Math.abs(z - top) < 1e-3, `${p.id} f${f} d${d}: open edge at z=${z} is not the flat bottom or the opening`);
+        }
         assert.ok(m.stats.heightMm <= LIMITS.printerZMm + 0.5, `${p.id} f${f} d${d} fits the printer`);
+        assert.ok(Math.min(...m.body.filter((_, i) => i % 3 === 2)) >= 0, "nothing below the flat bottom");
         assert.ok(m.stats.glazeAreaCm2 < m.stats.areaCm2);
       }
     }
   }
 });
 
-test("height limit caps diameter per profile", () => {
+test("profile curves alone cap diameter (before the bottom cut)", () => {
   const byId = (id) => PROFILES.find((p) => p.id === id);
   assert.ok(Math.abs(maxDiameter(byId("profile-1").curve, 370, 400) - 359) < 1);
   assert.equal(maxDiameter(byId("profile-2").curve, 370, 400), 400);
@@ -64,15 +85,16 @@ test("height limit caps diameter per profile", () => {
 
 test("rings follow the flat-pattern formula, mapped along the surface", () => {
   // On the straight cone, arc length is proportional to height, so ring k
-  // of frequency n must sit at z = H * (1 - sin^2(pi k / 2n)).
+  // of frequency n must sit at z = H * (1 - sin^2(pi k / 2n)), less the flat
+  // bottom cut.
   const cone = PROFILES.find((p) => p.id === "profile-3");
   const n = 16, D = 300;
   const m = build(cone, n, D);
   const H = 300 * (40 / 36);
   const zs = new Set();
   for (let i = 2; i < m.body.length; i += 3) zs.add(m.body[i].toFixed(2));
-  for (let k = n; k > n - 5; k--) {
-    const z = H * (1 - Math.sin((Math.PI * k) / (2 * n)) ** 2);
+  for (let k = n - 1; k > n - 6; k--) {
+    const z = H * (1 - Math.sin((Math.PI * k) / (2 * n)) ** 2) - m.stats.cutMm;
     assert.ok(zs.has(z.toFixed(2)), `ring ${k} at z=${z.toFixed(2)}`);
   }
 });

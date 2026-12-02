@@ -3,7 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { PROFILES } from "../data/profiles.js";
 import { LIMITS, GEOMETRY, CLAYS, GLAZES, PRICING, COPY, ORDER_EMAIL } from "./config.js";
-import { buildPendant, maxDiameter, aspectRatio } from "./geometry.js";
+import { buildPendant, aspectRatio } from "./geometry.js";
 import { priceBreakdown, roundPrice } from "./pricing.js";
 import { mountBackground } from "./background.js";
 import { addLayerLines } from "./layerLines.js";
@@ -97,7 +97,7 @@ freq.step = 1;
 freq.value = state.frequency;
 $("freq-min").textContent = LIMITS.frequency.min;
 $("freq-max").textContent = LIMITS.frequency.max;
-freq.addEventListener("input", () => { state.frequency = +freq.value; update(); });
+freq.addEventListener("input", () => { state.frequency = +freq.value; syncDiameterLimits(); update(); });
 
 const dia = $("dia");
 dia.min = LIMITS.diameterMm.min;
@@ -106,7 +106,16 @@ dia.addEventListener("input", () => { state.diameter = +dia.value; update(); });
 
 function syncDiameterLimits() {
   const step = LIMITS.diameterMm.step;
-  const max = Math.floor(maxDiameter(state.profile.curve, LIMITS.printerZMm, LIMITS.diameterMm.max) / step) * step;
+  // Height follows the built shade (after the flat bottom cut), so the
+  // limit depends on profile and frequency. Build once at a reference size
+  // and scale: everything but the small cord opening scales with diameter.
+  const ref = 300;
+  const h = buildPendant({
+    curve: state.profile.curve, frequency: state.frequency, diameter: ref,
+    raiseFactor: GEOMETRY.raiseFactor, openingDiameter: openingFor(ref),
+    minCellWidth: GEOMETRY.minCellWidthMm, glazeMinNormalZ: GEOMETRY.glazeMinNormalZ,
+  }).stats.heightMm;
+  const max = Math.min(LIMITS.diameterMm.max, Math.floor((LIMITS.printerZMm * ref) / h / step) * step);
   dia.max = max;
   if (state.diameter > max) state.diameter = max;
   dia.value = state.diameter;
@@ -151,7 +160,10 @@ pendant.rotation.x = -Math.PI / 2; // geometry is z-up
 scene.add(pendant);
 const bodyMesh = new THREE.Mesh(new THREE.BufferGeometry(), bodyMat);
 const glazeMesh = new THREE.Mesh(new THREE.BufferGeometry(), glazeMat);
-const glazeInside = new THREE.Mesh(new THREE.BufferGeometry(), insideMat);
+// the glaze goes on the same roof faces inside the shade as well
+const glazeInsideMat = new THREE.MeshPhysicalMaterial({ roughness: 0.35, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.3, side: THREE.BackSide });
+addLayerLines(glazeInsideMat, { layerMm: PRICING.print.layerHeightMm, strength: 0.35 });
+const glazeInside = new THREE.Mesh(new THREE.BufferGeometry(), glazeInsideMat);
 pendant.add(bodyMesh, glazeMesh, glazeInside);
 
 // Cord, socket and a crown-silvered bulb. The mirrored cap on the bottom of
@@ -273,6 +285,7 @@ function update() {
   glazeInside.geometry = glazeMesh.geometry;
   bodyMat.color.set(state.clay.color);
   insideMat.color.set(state.clay.color);
+  glazeInsideMat.color.set(state.glaze.color);
   glazeMat.color.set(state.glaze.color);
   setBackgroundTint(state.glaze.color);
 
