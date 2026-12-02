@@ -2,13 +2,12 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { PROFILES } from "../data/profiles.js";
-import { LIMITS, GEOMETRY, CLAYS, GLAZES, PRICING, COPY, ORDER_EMAIL } from "./config.js";
+import { LIMITS, GEOMETRY, CLAYS, GLAZES, PRICING, COPY } from "./config.js";
 import { buildPendant, aspectRatio } from "./geometry.js";
 import { priceBreakdown, roundPrice } from "./pricing.js";
-import { mountBackground } from "./background.js";
+import { setBackgroundTint } from "./site.js";
+import { basket } from "./basket.js";
 import { addLayerLines } from "./layerLines.js";
-
-const setBackgroundTint = mountBackground(32);
 
 const $ = (id) => document.getElementById(id);
 const profiles = PROFILES.filter((p) => p.enabled !== false);
@@ -21,10 +20,11 @@ const state = {
   diameter: LIMITS.diameterMm.default,
   clay: CLAYS[0],
   glaze: GLAZES[0],
+  glazeOn: "roofs", // "walls" = reversed: walls glazed, roofs bare
 };
 
 // ------------------------------------------------------------ static copy
-for (const id of ["variability-preview", "variability-checkout", "variability-dialog"]) $(id).textContent = COPY.variability;
+for (const id of ["variability-preview", "variability-checkout"]) $(id).textContent = COPY.variability;
 $("shipping").textContent = COPY.shipping;
 
 // --------------------------------------------------------------- profiles
@@ -42,9 +42,9 @@ function silhouette(curve) {
   const left = [...right].reverse().map(([x, y]) => [W - x, y]);
   const d = "M" + [...right, ...left].map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" L") + " Z";
   return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
-    <line x1="${W / 2}" y1="0" x2="${W / 2}" y2="${base - (Math.max(...zs) - zMin) * k}" stroke="#7a6d63" stroke-width="1"/>
-    <path d="${d}" fill="#e9dfd2" stroke="#a4532f" stroke-width="1.5" stroke-linejoin="round"/>
-    <ellipse cx="${W / 2}" cy="${base}" rx="${rim * k}" ry="3" fill="#d8cbbb" stroke="#a4532f" stroke-width="1"/>
+    <line x1="${W / 2}" y1="0" x2="${W / 2}" y2="${base - (Math.max(...zs) - zMin) * k}" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+    <path d="${d}" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+    <ellipse cx="${W / 2}" cy="${base}" rx="${rim * k}" ry="3" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1"/>
   </svg>`;
 }
 
@@ -281,6 +281,7 @@ function update() {
     openingDiameter: openingFor(d),
     minCellWidth: GEOMETRY.minCellWidthMm,
     glazeMinNormalZ: GEOMETRY.glazeMinNormalZ,
+    reverseGlaze: state.glazeOn === "walls",
   });
   setGeometry(bodyMesh, model.body);
   setGeometry(glazeMesh, model.glaze);
@@ -290,6 +291,8 @@ function update() {
   glazeInsideMat.color.set(state.glaze.color);
   glazeMat.color.set(state.glaze.color);
   setBackgroundTint(state.glaze.color);
+  document.documentElement.style.setProperty("--glaze", state.glaze.color);
+  document.documentElement.style.setProperty("--clay", state.clay.color);
 
   const h = model.stats.heightMm;
   cord.scale.set(1.6, h * 2, 1.6);
@@ -313,7 +316,7 @@ function update() {
     `Frequency ${state.frequency}`,
     `Ø ${d / 10} cm × ${(h / 10).toFixed(1)} cm`,
     state.clay.name,
-    `${state.glaze.name} glaze`,
+    `${state.glaze.name} glaze${state.glazeOn === "walls" ? ", reversed" : ""}`,
   ].map((s) => `<li>${s}</li>`).join("");
   renderBreakdown(pb);
 }
@@ -336,42 +339,55 @@ function renderBreakdown(pb) {
   $("breakdown").innerHTML = rows.join("");
 }
 
-// ------------------------------------------------------------------ order
-function orderText() {
-  const s = current.model.stats;
-  return [
-    "Mogharnas pendant request",
-    `Profile: ${state.profile.name} (${state.profile.id})`,
-    `Frequency: ${state.frequency}`,
-    `Diameter: ${state.diameter} mm (height ${s.heightMm.toFixed(0)} mm)`,
-    `Clay: ${state.clay.name}`,
-    `Glaze: ${state.glaze.name}`,
-    `Quoted price: ${aud(roundPrice(current.pb.total))} AUD${PRICING.gstRegistered ? " incl. GST" : ""}, plus delivery`,
-    `Design code: ${state.profile.id}/f${state.frequency}/d${state.diameter}/${state.clay.id}/${state.glaze.id}`,
-  ].join("\n");
+// ------------------------------------------------------------ glaze mode
+for (const b of document.querySelectorAll(".mode-btn")) {
+  b.addEventListener("click", () => {
+    state.glazeOn = b.dataset.glazeOn;
+    for (const o of document.querySelectorAll(".mode-btn")) o.setAttribute("aria-checked", String(o === b));
+    update();
+  });
 }
 
-const dialog = $("order-dialog");
-$("order").addEventListener("click", () => {
-  const text = orderText();
-  $("order-text").textContent = text;
-  const mail = $("mail");
-  if (ORDER_EMAIL) {
-    mail.hidden = false;
-    mail.href = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent("Pendant request")}&body=${encodeURIComponent(text)}`;
-  } else {
-    mail.hidden = true;
-  }
-  dialog.showModal();
-});
-$("copy").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(orderText());
-    $("copy").textContent = "Copied";
-  } catch {
-    $("copy").textContent = "Select and copy above";
-  }
-  setTimeout(() => ($("copy").textContent = "Copy details"), 2000);
+// ----------------------------------------------------------------- basket
+function designCode() {
+  return `${state.profile.id}/f${state.frequency}/d${state.diameter}/${state.clay.id}/${state.glaze.id}${state.glazeOn === "walls" ? "/rev" : ""}`;
+}
+
+/** Small JPEG of the current 3D view, for the basket. */
+function thumbnail(size = 240) {
+  renderer.render(scene, camera);
+  const src = renderer.domElement;
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = getComputedStyle(viewer).getPropertyValue("--viewer-flat").trim() || "#eeeeec";
+  ctx.fillRect(0, 0, size, size);
+  const s = Math.min(src.width, src.height);
+  ctx.drawImage(src, (src.width - s) / 2, (src.height - s) / 2, s, s, 0, 0, size, size);
+  return c.toDataURL("image/jpeg", 0.8);
+}
+
+let addedTimer = 0;
+$("add").addEventListener("click", () => {
+  const s = current.model.stats;
+  basket.add({
+    code: designCode(),
+    title: "Mogharnas pendant",
+    price: roundPrice(current.pb.total),
+    thumb: thumbnail(),
+    href: `products/mogharnas-pendant.html`,
+    specs: [
+      `${state.profile.name} profile`,
+      `Frequency ${state.frequency}`,
+      `Ø ${state.diameter / 10} cm × ${(s.heightMm / 10).toFixed(1)} cm high`,
+      state.clay.name,
+      `${state.glaze.name} glaze${state.glazeOn === "walls" ? ", reversed (on the walls)" : ""}`,
+    ],
+  });
+  const el = $("added");
+  el.hidden = false;
+  clearTimeout(addedTimer);
+  addedTimer = setTimeout(() => (el.hidden = true), 6000);
 });
 
 // -------------------------------------------------------------------- go

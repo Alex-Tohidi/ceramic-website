@@ -52,8 +52,8 @@ export const PRICING = {
   // Each line is either { hours } or a fixed { amount }.
   labour: [
     { label: "Finishing", detail: "Trimming the rim, sponging, cleaning before bisque", hours: 0.5 },
-    { label: "Glazing outside", detail: "Glazing the roof faces on the outside", hours: 1.5 },
-    { label: "Glazing inside", detail: "Glazing the roof faces on the inside", hours: 1 },
+    { label: "Glazing outside", detail: "Glazing the outside faces", hours: 1.5 },
+    { label: "Glazing inside", detail: "Glazing the inside faces", hours: 1 },
     { label: "Wiring and assembly", detail: "Fitting cord, chain and socket, testing", hours: 0.5 },
     { label: "Packing", hours: 0.5 },
     { label: "Ordering and file prep", detail: "Customer contact, rebuilding the order in Grasshopper, slicing", hours: 0.75 },

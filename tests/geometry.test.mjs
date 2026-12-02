@@ -105,3 +105,20 @@ test("pattern stops where cells get too small and leaves a plain collar", () => 
   assert.ok(m.stats.collarStartRadiusMm * 2 * Math.PI / 32 >= GEOMETRY.minCellWidthMm * 0.5);
   assert.ok(m.stats.rings < 31);
 });
+
+test("reversed glaze swaps roofs and walls but keeps the same shell", () => {
+  const p = PROFILES[0];
+  const opts = (reverseGlaze) => ({
+    curve: p.curve, frequency: 16, diameter: 300, raiseFactor: GEOMETRY.raiseFactor,
+    openingDiameter: 300 * GEOMETRY.openingRatio, minCellWidth: GEOMETRY.minCellWidthMm,
+    glazeMinNormalZ: GEOMETRY.glazeMinNormalZ, reverseGlaze,
+  });
+  const a = buildPendant(opts(false));
+  const b = buildPendant(opts(true));
+  assert.ok(Math.abs(a.stats.areaCm2 - b.stats.areaCm2) < 1e-6 * a.stats.areaCm2);
+  assert.ok(b.stats.glazeAreaCm2 > 0 && b.stats.glazeAreaCm2 !== a.stats.glazeAreaCm2);
+  assert.equal(b.stats.glazeOn, "walls");
+  // roofs + walls + collar: the two glaze areas together never exceed the shell
+  assert.ok(a.stats.glazeAreaCm2 + b.stats.glazeAreaCm2 < a.stats.areaCm2);
+  assert.equal(openEdges(b), openEdges(a));
+});

@@ -1,4 +1,23 @@
-# Mogharnas pendant configurator
+# Mogharnas website and pendant configurator
+
+The studio site: a home page (`index.html`, with Works, Products, Studio and
+Contact), the pendant configurator under Products
+(`products/mogharnas-pendant.html`) and a basket (`basket.html`). Photo slots
+on the home page are placeholders for photographs of finished pieces.
+
+The basket lives in the visitor's browser. Payment is not connected yet: the
+basket ends in an order request emailed to `ORDER_EMAIL`.
+
+Three design directions (Studio, Stoneware, Kiln) are in `css/styles.css`,
+switched by the picker at the bottom of every page (or `?look=kiln` in the
+URL). Once one is chosen, delete the other two blocks and the picker in
+`js/site.js`.
+
+"Designed and made in Australia" appears in the footer and at the basket. The
+licensed Australian Made logo can replace the map in `images/made-in-australia.svg`
+once the studio holds a licence from the Australian Made Campaign.
+
+## The configurator
 
 A static website where customers design a 3D-printed ceramic Mogharnas
 pendant and see its price. They choose:
@@ -7,7 +26,7 @@ pendant and see its price. They choose:
 - **Pattern frequency**: 4 to 32, the Kheper torus frequency
 - **Diameter**: 20 cm up to the largest size that fits the 37 cm print height
 - **Clay**: porcelain (white) or terracotta (brown)
-- **Glaze**: shown on the upward faces only
+- **Glaze**: on the upward faces, inside and out, or reversed (on the walls, upward faces bare)
 
 The 3D preview and the price update live. No Rhino Compute or ShapeDiver:
 the geometry is generated in the browser by `js/geometry.js`.
@@ -36,7 +55,9 @@ It can be hosted as-is on GitHub Pages, Netlify, Cloudflare Pages or any web hos
 | `js/config.js` | Frequency and size limits, clays, glazes, every price input, site copy, the order email (order requests go to `ORDER_EMAIL`). |
 | `js/geometry.js` | The pendant generator (pattern rings, mapping onto the profile, stepped cells, top collar). |
 | `js/pricing.js` | The price build-up. |
-| `js/app.js` | The page: 3D preview, controls, price panel, order request. |
+| `js/app.js` | The configurator page: 3D preview, controls, price panel, add to basket. |
+| `js/basket.js`, `js/basket-page.js` | The basket and the order request. |
+| `js/site.js` | Shared by every page: basket count, background, design direction picker. |
 | `tools/export_profiles.py` | Exports a profile curve from a Rhino `.3dm` file. |
 
 ## Adding a profile

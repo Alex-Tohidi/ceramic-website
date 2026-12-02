@@ -87,6 +87,7 @@ function cross(a, b) {
  * @param {number} o.openingDiameter  top opening in mm
  * @param {number} o.minCellWidth  smallest printable cell width in mm
  * @param {number} o.glazeMinNormalZ
+ * @param {boolean} [o.reverseGlaze]  glaze the walls instead of the roofs
  * @returns {{body: number[], glaze: number[], stats: object}}
  *   body / glaze are flat lists of triangle vertex coordinates (x, y, z),
  *   z up, in mm, rim centred on the origin.
@@ -130,7 +131,9 @@ export function buildPendant(o) {
   let area = 0;
   const axisZ = -0.1 * prof.height;
 
-  function tri(a, b, c, list, isGlaze = false) {
+  // kind: "roof", "wall" or undefined (collar, always bare clay)
+  const glazeKind = o.reverseGlaze ? "wall" : "roof";
+  function tri(a, b, c, list, kind) {
     let nrm = cross(sub(b, a), sub(c, a));
     const len = Math.hypot(nrm[0], nrm[1], nrm[2]);
     if (len < 1e-9) return;
@@ -145,11 +148,10 @@ export function buildPendant(o) {
     const a2 = len / 2;
     area += a2;
     let target = list;
-    if (isGlaze && nrm[2] / len >= o.glazeMinNormalZ) {
+    const isGlaze = kind === glazeKind && (kind !== "roof" || nrm[2] / len >= o.glazeMinNormalZ);
+    if (isGlaze) {
       target = glaze;
       glazeArea += a2;
-    } else if (isGlaze) {
-      target = body;
     }
     target.push(...a, ...b, ...c);
   }
@@ -171,7 +173,7 @@ export function buildPendant(o) {
       const sTop = pt(k, j, R_[k].e);
       const sLow = pt(k, j, R_[k].z);
       for (const w of outerPair(k, j)) {
-        quad(sTop, pt(k + 1, w, R_[k].e), pt(k + 1, w, R_[k + 1].e), sLow, body);
+        quad(sTop, pt(k + 1, w, R_[k].e), pt(k + 1, w, R_[k + 1].e), sLow, body, "wall");
       }
       // roof of the diamond whose inner tip is u = (k-1, j') and whose
       // outer tip is w = (k+1, same angle). Built per side point s: the
@@ -181,12 +183,12 @@ export function buildPendant(o) {
       const [s1, s2] = outerPair(k - 1, j);
       const u = pt(k - 1, j, R_[k - 1].z);
       const w = pt(k + 1, j, R_[k].e); // rings k-1 and k+1 share angles
-      tri(pt(k, s1, R_[k].e), w, u, body, true);
-      tri(pt(k, s2, R_[k].e), w, u, body, true);
+      tri(pt(k, s1, R_[k].e), w, u, body, "roof");
+      tri(pt(k, s2, R_[k].e), w, u, body, "roof");
       cells++;
       if (k === k0) {
         // top row: close the gap between neighbouring inner tips
-        tri(u, pt(k, s2, R_[k].e), pt(k - 1, (j + 1) % n, R_[k - 1].z), body, true);
+        tri(u, pt(k, s2, R_[k].e), pt(k - 1, (j + 1) % n, R_[k - 1].z), body, "roof");
       }
     }
   }
@@ -248,6 +250,7 @@ export function buildPendant(o) {
       cells,
       areaCm2: meshArea(cutBody) / 100 + meshArea(cutGlaze) / 100,
       glazeAreaCm2: meshArea(cutGlaze) / 100,
+      glazeOn: o.reverseGlaze ? "walls" : "roofs",
       heightMm: height,
       diameterMm: o.diameter,
       openingMm: o.openingDiameter,
