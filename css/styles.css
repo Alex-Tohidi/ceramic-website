@@ -1,62 +1,8 @@
-/* Mogharnas site styles.
-   Three design directions share one stylesheet; <html data-look="..."> picks
-   one. The interface itself stays quiet and monochrome: the colour on the
-   page comes from the clay and glaze the customer picks. Once a direction is
-   chosen, the other two blocks can be deleted. */
+/* Mogharnas site styles: the "Kiln" look. A dark room with the lit object
+   in it; the interface stays quiet and monochrome, so the colour on the page
+   comes from the clay and glaze the customer picks. */
 
-/* ---------------------------------------------------------------- looks */
-
-/* A. Studio: white gallery wall, one grotesk, square corners, hairlines */
-:root,
-:root[data-look="studio"] {
-  --bg: #f6f5f1;
-  --surface: #f6f5f1;
-  --ink: #161615;
-  --muted: #6c6b66;
-  --line: #d8d6cf;
-  --viewer: #ecebe6;
-  --viewer-flat: #ecebe6;
-  --btn-bg: #161615;
-  --btn-ink: #f6f5f1;
-  --radius: 0px;
-  --font: "Hanken Grotesk", system-ui, sans-serif;
-  --font-display: "Hanken Grotesk", system-ui, sans-serif;
-  --display-weight: 500;
-  --display-track: -0.025em;
-  --display-scale: 1;
-  --font-label: "Hanken Grotesk", system-ui, sans-serif;
-  --label-size: 11px;
-  --label-track: 0.14em;
-  --pattern-opacity: 0.14;
-  --panel-border: 0;
-}
-
-/* B. Stoneware: raw grey clay, spec-sheet type, numbers in mono */
-:root[data-look="stoneware"] {
-  --bg: #cfccc4;
-  --surface: #dad7d0;
-  --ink: #22211e;
-  --muted: #5b5851;
-  --line: #b1ada3;
-  --viewer: #c6c2b9;
-  --viewer-flat: #c6c2b9;
-  --btn-bg: #22211e;
-  --btn-ink: #e9e6df;
-  --radius: 2px;
-  --font: "IBM Plex Sans", system-ui, sans-serif;
-  --font-display: "IBM Plex Sans", system-ui, sans-serif;
-  --display-weight: 500;
-  --display-track: -0.015em;
-  --display-scale: 0.92;
-  --font-label: "IBM Plex Mono", ui-monospace, monospace;
-  --label-size: 11px;
-  --label-track: 0.06em;
-  --pattern-opacity: 0.2;
-  --panel-border: 1px solid var(--line);
-}
-
-/* C. Kiln: dark room, lit object, a classical display face */
-:root[data-look="kiln"] {
+:root {
   --bg: #12110f;
   --surface: #191815;
   --ink: #ebe5da;
@@ -76,10 +22,9 @@
   --label-size: 11px;
   --label-track: 0.16em;
   --pattern-opacity: 0.16;
-  --panel-border: 0;
   color-scheme: dark;
 }
-:root[data-look="kiln"] .bg-pattern { filter: brightness(1.9) saturate(0.8); }
+.bg-pattern { filter: brightness(1.9) saturate(0.8); }
 
 /* ----------------------------------------------------------------- base */
 
@@ -101,7 +46,7 @@ h1, h2, .wordmark, .price, .product-name, .bi-title {
   font-weight: var(--display-weight);
   letter-spacing: var(--display-track);
 }
-.label, .step, .range-ends, .dims, .viewer-hint, .crumbs, .bi-code, .look-picker span,
+.label, .step, .range-ends, .dims, .viewer-hint, .crumbs, .bi-code,
 .site-nav a, .price-sub, .summary li, .work figcaption {
   font-family: var(--font-label);
 }
@@ -143,8 +88,6 @@ h1, h2, .wordmark, .price, .product-name, .bi-title {
   text-decoration: none;
   letter-spacing: 0.02em;
 }
-:root[data-look="studio"] .wordmark,
-:root[data-look="stoneware"] .wordmark { text-transform: uppercase; letter-spacing: 0.22em; font-size: 15px; font-weight: 600; }
 .site-nav { display: flex; gap: 28px; flex-wrap: wrap; }
 .site-nav a {
   text-decoration: none;
@@ -233,11 +176,9 @@ h1, h2, .wordmark, .price, .product-name, .bi-title {
 
 .panel {
   background: var(--surface);
-  border: var(--panel-border);
   border-radius: var(--radius);
   padding: 4px 0 0;
 }
-:root[data-look="stoneware"] .panel { padding: 24px; }
 .panel h1 { font-size: calc(30px * var(--display-scale)); line-height: 1.1; margin: 0; }
 .panel-lede { color: var(--muted); margin: 6px 0 4px; }
 
@@ -280,7 +221,7 @@ input[type="range"] { width: 100%; accent-color: var(--ink); }
   cursor: pointer;
   font: inherit; color: var(--ink); font-size: 14px;
 }
-.swatch .dot { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18); }
+.swatch .dot { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
 .swatch .extra { color: var(--muted); font-size: 12px; font-family: var(--font-label); }
 .swatch[aria-checked="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 
@@ -399,7 +340,7 @@ input[type="range"] { width: 100%; accent-color: var(--ink); }
    studio holds a licence, goes in .au-logo (add a background-image). */
 .au-mark { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.04em; color: var(--muted); }
 .au-logo { width: 26px; height: 26px; flex: none; background: center / contain no-repeat url("../images/made-in-australia.svg"); }
-:root[data-look="kiln"] .au-logo { filter: invert(0.9); }
+.au-logo { filter: invert(0.9); }
 
 /* --------------------------------------------------------------- footer */
 
@@ -429,21 +370,6 @@ dialog pre {
 }
 .dialog-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 
-/* ---------------------------------------- temporary design direction picker */
-
-.look-picker {
-  position: fixed; right: 16px; bottom: 16px; z-index: 50;
-  display: flex; align-items: center; gap: 0;
-  background: var(--surface); border: 1px solid var(--ink);
-  font-size: 12px;
-}
-.look-picker span { padding: 0 10px; color: var(--muted); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
-.look-picker button {
-  background: transparent; color: var(--ink); border: 0; border-left: 1px solid var(--line);
-  padding: 8px 12px; cursor: pointer; font: inherit;
-}
-.look-picker button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-
 /* ------------------------------------------------------------- responsive */
 
 @media (max-width: 900px) {
@@ -471,5 +397,4 @@ dialog pre {
   .site-footer { grid-template-columns: 1fr; padding: 24px 16px; }
   .footer-au { justify-self: start; }
   .glaze-mode { grid-template-columns: 1fr; }
-  .look-picker { left: 16px; right: 16px; bottom: 12px; justify-content: space-between; }
 }

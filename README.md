@@ -8,10 +8,9 @@ on the home page are placeholders for photographs of finished pieces.
 The basket lives in the visitor's browser. Payment is not connected yet: the
 basket ends in an order request emailed to `ORDER_EMAIL`.
 
-Three design directions (Studio, Stoneware, Kiln) are in `css/styles.css`,
-switched by the picker at the bottom of every page (or `?look=kiln` in the
-URL). Once one is chosen, delete the other two blocks and the picker in
-`js/site.js`.
+The look ("Kiln": dark room, lit object, Cormorant Garamond headings and
+Hanken Grotesk text) is set by the colour and type tokens at the top of
+`css/styles.css`.
 
 "Designed and made in Australia" appears in the footer and at the basket. The
 licensed Australian Made logo can replace the map in `images/made-in-australia.svg`
