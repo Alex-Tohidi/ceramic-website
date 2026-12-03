@@ -2,8 +2,8 @@
 //
 // The tower stands on a solid round base (no openings). Above it are n
 // levels, one per circle of the torus pattern (the frequency). Each level is
-// a hollow, lobed wall: n lobes, one per circle, with an arched opening cut
-// right through the front of every lobe. Each level is a tube that runs down
+// a hollow wall of n pointed petals, one per circle, each petal two curves
+// meeting at a sharp tip, with an arched opening cut right through each curve. Each level is a tube that runs down
 // inside the level below it, so between two levels there is a ring of open
 // cells, divided at the valleys between lobes. They are open at the top: from
 // above you look down into voids, and the light inside shows through them and
@@ -14,23 +14,46 @@
 
 import * as THREE from "three";
 
-const LOBE_DEPTH = 0.86; // valley radius / lobe radius
-const SHOULDER = 0.5; // share of the lobe angle taken by its flat front
+const LOBE_DEPTH = 0.8; // valley radius / petal tip radius
+const BULGE = 0.11; // how far each petal curve bows out, as a share of its length
 const TOP_RADIUS = 0.16; // the top level, as a share of the base radius
+// Points along each petal curve, from the valley (0) to the tip (1). The
+// middle stretch is one wide face, so an arch can be cut through it.
+const ARC_T = [0, 0.1, 0.25, 0.75, 0.9];
+export const PER_PETAL = ARC_T.length * 2; // outline points per petal
+const ARCH_FACES = [2, 2 + ARC_T.length]; // the middle face of each curve
 
-/** Lobed outline at radius r: per lobe a valley, two shoulders, as [x, z]. */
+/**
+ * Petal outline at tip radius r, as [x, z]. As in the torus pattern, each
+ * petal is two curves (arcs of neighbouring circles) that bow outwards and
+ * meet in a single sharp point at the tip; neighbouring petals meet in a
+ * valley between them.
+ */
 function outline(r, n) {
   const pts = [];
   const half = Math.PI / n;
+  const at = (rad, a) => [rad * Math.cos(a), rad * Math.sin(a)];
   for (let j = 0; j < n; j++) {
     const a = (2 * Math.PI * j) / n;
-    const sv = r * LOBE_DEPTH;
-    pts.push([sv * Math.cos(a - half), sv * Math.sin(a - half)]);
-    const rs = r * 0.97;
-    pts.push([rs * Math.cos(a - half * SHOULDER), rs * Math.sin(a - half * SHOULDER)]);
-    pts.push([rs * Math.cos(a + half * SHOULDER), rs * Math.sin(a + half * SHOULDER)]);
+    const v0 = at(r * LOBE_DEPTH, a - half);
+    const tip = at(r, a);
+    const v1 = at(r * LOBE_DEPTH, a + half);
+    const curve = (A, B) => { // from a valley A towards the tip B
+      const dx = B[0] - A[0], dz = B[1] - A[1];
+      const len = Math.hypot(dx, dz);
+      let nx = dz / len, nz = -dx / len; // bow away from the axis
+      if (nx * (A[0] + B[0]) + nz * (A[1] + B[1]) < 0) { nx = -nx; nz = -nz; }
+      // the bow is fullest near the valley and runs straight into the tip,
+      // so the two curves of a petal meet at a sharp point
+      return ARC_T.map((u) => { // u: 0 at the valley, 1 at the tip
+        const bow = (27 / 4) * BULGE * len * u * (1 - u) ** 2;
+        return [A[0] + dx * u + nx * bow, A[1] + dz * u + nz * bow];
+      });
+    };
+    pts.push(...curve(v0, tip)); // valley ... towards the tip
+    pts.push(tip, ...curve(v1, tip).slice(1).reverse()); // tip ... towards the next valley
   }
-  return pts; // face i -> i+1: i % 3 === 1 is a lobe front
+  return pts; // index j * PER_PETAL is a valley, + ARC_T.length the tip
 }
 
 /**
@@ -107,7 +130,7 @@ export function buildTower({ frequency: n, diameter, height, baseHeight = 100, g
     if (!kind) return shape;
     const cx = w / 2;
     const small = kind === "inner";
-    let half = Math.min(w * (small ? 0.2 : 0.32), h * (small ? 0.16 : 0.27));
+    let half = Math.min(w * (small ? 0.22 : 0.36), h * (small ? 0.16 : 0.27));
     const bottom = h * (small ? 0.26 : 0.13);
     const top = h * (small ? 0.74 : 0.87);
     if (half < 4) return shape; // too small to cut
@@ -147,7 +170,7 @@ export function buildTower({ frequency: n, diameter, height, baseHeight = 100, g
       // inward normal: towards the axis
       let nx = -uz, nz = ux;
       if (nx * (A[0] + B[0]) + nz * (A[1] + B[1]) > 0) { nx = -nx; nz = -nz; }
-      const g = new THREE.ExtrudeGeometry(shapeFor(w, h, i % 3 === 1 ? kind : null), { depth: t, bevelEnabled: false, curveSegments: 5 });
+      const g = new THREE.ExtrudeGeometry(shapeFor(w, h, ARCH_FACES.includes(i % PER_PETAL) ? kind : null), { depth: t, bevelEnabled: false, curveSegments: 5 });
       const occ = cell && ((u, v, d) => {
         const inCell = cell.side === "out" ? d < t * 0.5 : d > t * 0.5;
         return inCell ? falloff(cell.top - (y0 + v), cell.width) : 1;
@@ -166,7 +189,7 @@ export function buildTower({ frequency: n, diameter, height, baseHeight = 100, g
     // cell walls at the valleys, out to the level below
     if (k > 0) {
       const outer = outline(radii[k - 1], n);
-      for (let j = 0; j < ring.length; j += 3) {
+      for (let j = 0; j < ring.length; j += PER_PETAL) {
         const a = outer[j], b = ring[j];
         const dx = a[0] - b[0], dz = a[1] - b[1];
         const len = Math.hypot(dx, dz) - t;
