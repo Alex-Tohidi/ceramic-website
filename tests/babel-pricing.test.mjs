@@ -5,10 +5,10 @@ import { BABEL_PRICING, BABEL_GLAZES, BABEL_LIGHTS, BABEL_LIMITS } from "../js/b
 
 const glaze = (id) => BABEL_GLAZES.find((g) => g.id === id);
 const none = BABEL_LIGHTS.find((l) => l.id === "none");
-const price = (frequency, diameterMm = 370, g = "green", light = none) =>
-  babelPrice({ frequency, diameterMm, glaze: glaze(g), light }, BABEL_PRICING).exGst;
+const price = (frequency, diameterMm = 370, g = "green", light = none, heightMm = 1100) =>
+  babelPrice({ frequency, diameterMm, heightMm, glaze: glaze(g), light }, BABEL_PRICING).exGst;
 
-test("matches the commission quote at 37 cm", () => {
+test("matches the commission quote at 37 cm across, 110 cm tall", () => {
   assert.equal(price(8), 4000);
   assert.equal(price(10), 4515);
   assert.equal(price(13), 5265);
@@ -28,6 +28,11 @@ test("smaller towers cost less, but not nothing", () => {
   assert.ok(price(8, 200) < price(8, 300));
   assert.ok(price(8, 300) < price(8, 370));
   assert.ok(price(5, 200) > 1000);
+});
+
+test("taller costs more", () => {
+  assert.ok(price(8, 370, "green", none, 600) < price(8, 370, "green", none, 1100));
+  assert.ok(price(8, 370, "green", none, 1200) > price(8));
 });
 
 test("the light is added at its price", () => {

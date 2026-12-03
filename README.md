@@ -127,14 +127,18 @@ A porcelain tower on the same Kheper torus pattern: the frequency (5 to 17)
 is the number of circles in the plan and the number of levels. Level k sits
 on ring n − k of the pattern, its wall zig-zags between that ring and the one
 inside it, and every other face is cut with an arch. The glaze is sprayed
-strongest at the base, fading to a white summit. Size is the base diameter,
-20 to 37 cm, height about 3 × the diameter (110 cm at 37 cm).
+strongest at the base, fading to a white summit. The tower stands on a solid
+10 cm base. Each level is a hollow lobed wall with an arch cut through every
+lobe, and runs down inside the level below, so the rings of cells between
+levels are open voids from above. Diameter 20 to 37 cm; height from the
+golden ratio × the diameter (the standard, with a reset button) up to 1.2 m.
 
 The price follows the commission quote (`js/babel-config.js`,
 `js/babel-pricing.js`): at 37 cm, frequency 8, 10 and 13 give the quoted
-$4,000, $4,515 and $5,265; other frequencies follow straight lines through
-those points. Smaller towers scale clay, printing, glaze and kiln share with
-the area and the hand work with the diameter. Blue (cobalt) adds $200. The
+$4,000, $4,515 and $5,265 at the quoted 110 cm height; other frequencies
+follow straight lines through those points. Other sizes scale clay, printing,
+glaze and kiln share with diameter × height and the hand work with its
+square root. Blue (cobalt) adds $200. The
 round LED light under the tower is an option at a placeholder price.
 
 ## Pricing (Muqarnas pendant)

@@ -1,7 +1,8 @@
 // Price build-up for a Babel in Bloom tower, following the commission quote:
 // clay, printing, assembly, cutting the openings, two firings, glaze
-// materials and spraying, all labour at the day rate. At 37 cm and frequency
-// 8, 10 or 13 it gives exactly the quoted $4,000, $4,515 and $5,265.
+// materials and spraying, all labour at the day rate. At the quoted size
+// (37 cm across, 110 cm tall) and frequency 8, 10 or 13 it gives exactly the
+// quoted $4,000, $4,515 and $5,265.
 
 /** Straight line through the quoted points, extended past both ends. */
 export function readQuote(quoted, frequency, key) {
@@ -20,14 +21,17 @@ const days = (d) => `${(Math.round(d * 4) / 4).toLocaleString("en-AU")} day${d =
  * @param {object} o
  * @param {number} o.frequency  5 to 17
  * @param {number} o.diameterMm base diameter
+ * @param {number} o.heightMm   total height
  * @param {object} o.glaze      entry of BABEL_GLAZES
  * @param {object} o.light      entry of BABEL_LIGHTS
  * @param {object} P            BABEL_PRICING
- * @param {number} refMm        the quoted diameter (370)
+ * @param {{ d: number, h: number }} ref  the quoted size (370 × 1100 mm)
  */
-export function babelPrice({ frequency, diameterMm, glaze, light }, P, refMm = 370) {
-  const s = diameterMm / refMm; // linear scale
-  const area = s * s;
+export function babelPrice({ frequency, diameterMm, heightMm, glaze, light }, P, ref = { d: 370, h: 1100 }) {
+  // Clay, printing, glaze and kiln space go with the surface (diameter ×
+  // height); the hand work with its square root (a linear size).
+  const area = (diameterMm * heightMm) / (ref.d * ref.h);
+  const s = Math.sqrt(area);
   const kiln = Math.max(P.minKilnShare, area);
   const q = (key) => readQuote(P.quoted, frequency, key);
   const work = (d) => Math.max(P.minDays, d);

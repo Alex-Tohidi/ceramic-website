@@ -9,8 +9,14 @@ export const BABEL_LIMITS = {
   frequency: { min: 5, max: 17, default: 8 },
   // base diameter; the quote is for 37 cm
   diameterMm: { min: 200, max: 370, step: 10, default: 370 },
-  // 37 cm across the base and up to 110 cm tall
-  heightPerDiameter: 1100 / 370,
+  // Height, base included. The default and the least is the golden ratio
+  // times the diameter; the visitor can make it taller, up to 1.2 m.
+  height: { minPerDiameter: (1 + Math.sqrt(5)) / 2, maxMm: 1200, step: 10 },
+  // solid base under the tower, no openings
+  baseHeightMm: 100,
+  // the size the quote was for: 37 cm across, 110 cm tall
+  quotedDiameterMm: 370,
+  quotedHeightMm: 1100,
 };
 
 // Five sprayed glazes, strongest at the base and fading to a white summit.
@@ -28,7 +34,7 @@ export const BABEL_GLAZES = [
 // plus fitting it. Change it once you have settled on a light.
 export const BABEL_LIGHTS = [
   { id: "none", name: "No light", note: "The tower on its own", amount: 0 },
-  { id: "round-led", name: "Round LED under the tower", note: "Glows through the arches. Not dimmable.", amount: 120 },
+  { id: "round-led", name: "Round LED in the base", note: "Shines up the tower, out of every arch and cell. Not dimmable.", amount: 120 },
 ];
 
 export const BABEL_PRICING = {
@@ -46,8 +52,8 @@ export const BABEL_PRICING = {
   sprayDays: 1,
   bisqueFiring: 300, // with delivery to the kiln
   glazeFiring: 500, // a 37 cm tower fills the whole kiln
-  // Smaller towers: clay, printing, glaze and kiln space go with the area
-  // (diameter squared), assembly, openings and spraying with the diameter.
+  // Other sizes: clay, printing, glaze and kiln space go with the surface
+  // (diameter × height), assembly, openings and spraying with a linear size.
   // A small tower still takes a share of a kiln load and a minimum of work.
   minKilnShare: 0.4,
   minDays: 0.5,

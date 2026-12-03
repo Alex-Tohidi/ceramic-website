@@ -64,7 +64,7 @@
 
         <fieldset class="group">
           <legend>
-            <span class="step">02</span> Size
+            <span class="step">02</span> Diameter
             <output id="dia-out" class="value"></output>
           </legend>
           <input type="range" id="dia" />
@@ -72,13 +72,24 @@
         </fieldset>
 
         <fieldset class="group">
-          <legend><span class="step">03</span> Glaze</legend>
+          <legend>
+            <span class="step">03</span> Height
+            <button type="button" class="reset-btn" id="height-reset" hidden>Reset</button>
+            <output id="h-out" class="value"></output>
+          </legend>
+          <input type="range" id="height" />
+          <div class="range-ends"><span id="h-min"></span><span id="h-note"></span><span id="h-max"></span></div>
+          <p class="legend-note">Standard is the golden ratio: 1.618 times the diameter. Make it taller, up to 1.2 m. Includes the 10 cm solid base.</p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span class="step">04</span> Glaze</legend>
           <div class="swatches" id="glazes" role="radiogroup"></div>
           <p class="legend-note">Sprayed in shades: strongest at the base, lighter towards the top, the summit left white.</p>
         </fieldset>
 
         <fieldset class="group">
-          <legend><span class="step">04</span> Light</legend>
+          <legend><span class="step">05</span> Light</legend>
           <div class="glaze-mode" id="lights" role="radiogroup" aria-label="Light"></div>
         </fieldset>
 

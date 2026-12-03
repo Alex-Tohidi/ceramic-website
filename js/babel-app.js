@@ -18,8 +18,11 @@ const state = {
   diameter: L.diameterMm.default,
   glaze: BABEL_GLAZES[0],
   light: BABEL_LIGHTS[1],
+  height: null, // null: follow the standard height for the diameter
 };
-const heightOf = (d) => Math.round(d * L.heightPerDiameter);
+const PHI = L.height.minPerDiameter;
+const minHeight = (d) => Math.ceil((d * PHI) / L.height.step) * L.height.step;
+const heightOf = () => state.height ?? minHeight(state.diameter);
 
 for (const id of ["variability-preview", "variability-checkout"]) $(id).textContent = BABEL_COPY.variability;
 $("shipping").textContent = BABEL_COPY.shipping;
@@ -36,7 +39,27 @@ const dia = $("dia");
 Object.assign(dia, { min: L.diameterMm.min, max: L.diameterMm.max, step: L.diameterMm.step, value: state.diameter });
 $("dia-min").textContent = cm(L.diameterMm.min);
 $("dia-max").textContent = cm(L.diameterMm.max);
-dia.addEventListener("input", () => { state.diameter = +dia.value; update(); });
+dia.addEventListener("input", () => { state.diameter = +dia.value; syncHeight(); update(); });
+
+const hgt = $("height");
+Object.assign(hgt, { max: L.height.maxMm, step: L.height.step });
+$("h-max").textContent = cm(L.height.maxMm);
+hgt.addEventListener("input", () => {
+  const v = +hgt.value;
+  state.height = v <= minHeight(state.diameter) ? null : v;
+  syncHeight();
+  update();
+});
+$("height-reset").addEventListener("click", () => { state.height = null; syncHeight(); update(); });
+function syncHeight() {
+  const min = minHeight(state.diameter);
+  if (state.height !== null && state.height < min) state.height = null;
+  hgt.min = min;
+  hgt.value = heightOf();
+  $("h-min").textContent = cm(min);
+  $("h-note").textContent = state.height === null ? "standard: golden ratio" : "";
+  $("height-reset").hidden = state.height === null;
+}
 
 function renderGlazes() {
   const box = $("glazes");
@@ -97,42 +120,35 @@ scene.add(hemi, key, rim);
 
 const bodyMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.35, side: THREE.DoubleSide });
 addLayerLines(bodyMat, { layerMm: 1.35, strength: 0.4 });
-const windowMat = new THREE.MeshBasicMaterial({ color: 0x0d0c0b, side: THREE.DoubleSide });
 const tower = new THREE.Mesh(new THREE.BufferGeometry(), bodyMat);
-const windows = new THREE.Mesh(new THREE.BufferGeometry(), windowMat);
-scene.add(tower, windows);
+scene.add(tower);
 
-// floor, and the pool of light the lamp under the tower throws through the arches
+// floor
 const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshStandardMaterial({ color: 0x1a1816, roughness: 0.95 }));
 floor.rotation.x = -Math.PI / 2;
 floor.scale.setScalar(2400);
 scene.add(floor);
-const pool = new THREE.Mesh(
-  new THREE.CircleGeometry(1, 64),
-  new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false,
-    uniforms: { uColor: { value: new THREE.Color(0xffc77a) }, uStrength: { value: 0 } },
-    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-    fragmentShader: "varying vec2 vUv; uniform vec3 uColor; uniform float uStrength; void main(){ float d = length(vUv - 0.5) * 2.0; gl_FragColor = vec4(uColor, uStrength * pow(1.0 - clamp(d,0.0,1.0), 2.0)); }",
-  }),
-);
-pool.rotation.x = -Math.PI / 2;
-pool.position.y = 0.5;
-scene.add(pool);
-const inner = new THREE.PointLight(0xffc98a, 0, 0, 2);
-scene.add(inner);
+// The light: a round LED in the base shining up the hollow tower. Drawn as a
+// column of warm point lights on the axis, so the inside of every wall
+// glows and the light comes out through the arches and the open cells.
+const glow = Array.from({ length: 5 }, () => new THREE.PointLight(0xffc27a, 0, 0, 2));
+scene.add(...glow);
+const warmFill = new THREE.AmbientLight(0xffb870, 0);
+scene.add(warmFill);
 
-const MAX_H = heightOf(L.diameterMm.max);
+const MAX_H = L.height.maxMm;
 const TARGET = new THREE.Vector3(0, MAX_H * 0.45, 0);
 let view = "side";
 function frame() {
-  const dist = MAX_H * (view === "above" ? 1.5 : 2.3);
+  // from above: close over the top of this tower, to look down into the cells
+  const dist = view === "above" ? state.diameter * 2.6 : MAX_H * 2.1;
+  TARGET.y = view === "above" ? heightOf() * 0.7 : MAX_H * 0.4;
   controls.target.copy(TARGET);
   const dir = view === "above" ? new THREE.Vector3(0.001, 1, 0.001)
     : view === "night" ? new THREE.Vector3(0.35, 0.12, 0.93)
     : new THREE.Vector3(0.5, 0.22, 0.84);
   camera.position.copy(TARGET).addScaledVector(dir.normalize(), dist);
-  controls.minDistance = MAX_H * 0.8;
+  controls.minDistance = state.diameter * 1.2;
   controls.maxDistance = MAX_H * 6;
   camera.updateProjectionMatrix();
   controls.update();
@@ -141,17 +157,21 @@ function frame() {
 
 function lighting() {
   const night = view === "night";
-  const lit = night && state.light.amount > 0;
-  hemi.intensity = night ? 0.18 : 0.8;
-  key.intensity = night ? 0.05 : 2.6;
-  rim.intensity = night ? 0.3 : 0.9;
-  renderer.toneMappingExposure = night ? 1.2 : 1;
-  windowMat.color.set(lit ? 0xffcf8c : 0x0d0c0b);
-  const h = heightOf(state.diameter);
-  inner.intensity = lit ? h * h * 0.25 : 0;
-  inner.position.set(0, h * 0.18, 0);
-  pool.material.uniforms.uStrength.value = lit ? 0.55 : 0;
-  pool.scale.setScalar(state.diameter * 1.6);
+  const lit = state.light.amount > 0;
+  hemi.intensity = night ? 0.12 : 0.8;
+  key.intensity = night ? 0.04 : 2.6;
+  rim.intensity = night ? 0.2 : 0.9;
+  renderer.toneMappingExposure = night ? 1.25 : 1;
+  const h = heightOf();
+  const base = L.baseHeightMm;
+  const r = state.diameter / 2;
+  glow.forEach((l, i) => {
+    const f = (i + 0.3) / glow.length;
+    l.position.set(0, base + (h - base) * f * 0.9, 0);
+    // stronger low down, where the walls are wide; a little in daylight too
+    l.intensity = lit ? r * r * (night ? 5 : 2) * (1 - f * 0.6) : 0;
+  });
+  warmFill.intensity = lit && night ? 0.08 : 0;
 }
 
 function resize() {
@@ -175,12 +195,10 @@ renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, came
 let current = null;
 function update() {
   const d = state.diameter;
-  const h = heightOf(d);
-  const model = buildTower({ frequency: state.frequency, diameter: d, height: h, glaze: state.glaze.color });
+  const h = heightOf();
+  const model = buildTower({ frequency: state.frequency, diameter: d, height: h, baseHeight: L.baseHeightMm, glaze: state.glaze.color });
   tower.geometry.dispose();
   tower.geometry = model.geometry;
-  windows.geometry.dispose();
-  windows.geometry = model.windowGeometry;
   lighting();
   setBackgroundTint(state.glaze.color);
   document.documentElement.style.setProperty("--glaze", state.glaze.color);
@@ -188,9 +206,10 @@ function update() {
 
   $("freq-out").textContent = state.frequency;
   $("dia-out").textContent = cm(d);
+  $("h-out").textContent = cm(h);
   $("dims").innerHTML = `Ø ${cm(d)} · H ${cm(h)}<br>${state.frequency} levels · ${model.openings} arched openings`;
 
-  const pb = babelPrice({ frequency: state.frequency, diameterMm: d, glaze: state.glaze, light: state.light }, BABEL_PRICING, L.diameterMm.max);
+  const pb = babelPrice({ frequency: state.frequency, diameterMm: d, heightMm: h, glaze: state.glaze, light: state.light }, BABEL_PRICING, { d: L.quotedDiameterMm, h: L.quotedHeightMm });
   current = { model, pb, h };
   $("price").textContent = `${aud(roundPrice(pb.total))} AUD`;
   $("price-sub").textContent = BABEL_PRICING.gstRegistered ? "incl. GST, plus delivery" : "plus delivery";
@@ -210,7 +229,7 @@ function update() {
 function specs() {
   return [
     `Frequency ${state.frequency}, ${state.frequency} levels`,
-    `Ø ${cm(state.diameter)} × ${cm(heightOf(state.diameter))} high`,
+    `Ø ${cm(state.diameter)} × ${cm(heightOf())} high${state.height === null ? " (golden ratio)" : ""}`,
     "Porcelain",
     `${state.glaze.name} glaze, white summit`,
     state.light.amount ? state.light.name : "No light",
@@ -234,7 +253,7 @@ function thumbnail(size = 240) {
 let addedTimer = 0;
 $("add").addEventListener("click", () => {
   basket.add({
-    code: `babel/f${state.frequency}/d${state.diameter}/${state.glaze.id}/${state.light.id}`,
+    code: `babel/f${state.frequency}/d${state.diameter}/h${heightOf()}/${state.glaze.id}/${state.light.id}`,
     title: "Babel in Bloom",
     price: roundPrice(current.pb.total),
     thumb: thumbnail(),
@@ -250,6 +269,7 @@ $("add").addEventListener("click", () => {
 // -------------------------------------------------------------------- go
 renderGlazes();
 renderLights();
+syncHeight();
 resize();
 frame();
 update();
