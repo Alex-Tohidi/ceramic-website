@@ -1,5 +1,6 @@
-// Renders WORKS (data/works.js) into a grid. Used on the Works page and,
-// limited to the first few, on the home page.
+// Renders WORKS (data/works.js), or a product's photographs and films
+// (data/products.js), into a grid. Used on the Works page, the home page and
+// under each product's configurator.
 //  - photos open larger in a viewer
 //  - clips are silent loops that play only while on screen (and not at all
 //    when the visitor asks for reduced motion)
@@ -47,10 +48,10 @@ function media(w, base) {
   return `<div class="work-media photo-slot"><span>${LABEL[w.kind] ?? LABEL.photo}</span></div>`;
 }
 
-export function renderWorks(el, { limit = Infinity, base = "" } = {}) {
-  const items = WORKS.slice(0, limit);
+export function renderWorks(el, { limit = Infinity, base = "", items: list = WORKS, grid = limit === Infinity } = {}) {
+  const items = list.slice(0, limit);
   el.innerHTML = items.map((w, i) => `
-    <figure class="work ${w.size && limit === Infinity ? `work-${w.size}` : ""} kind-${w.kind}">
+    <figure class="work ${w.size && grid ? `work-${w.size}` : ""} kind-${w.kind}">
       ${media(w, base)}
       <figcaption><span class="label">${String(i + 1).padStart(2, "0")}</span> ${esc(w.title)}${w.year ? `, ${esc(w.year)}` : ""}
         ${w.caption ? `<span class="work-caption">${esc(w.caption)}</span>` : ""}</figcaption>

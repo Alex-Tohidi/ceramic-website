@@ -1,4 +1,6 @@
-// The Works page, one entry per piece, newest first. The home page shows the
+// The Works page: one-of-a-kind art pieces, made to commission and not sold
+// as products (products and their photographs are in data/products.js).
+// One entry per piece, newest first. The home page shows the
 // first four. Paths are relative to the site root (put files in media/works/).
 //
 // Each entry:
@@ -20,12 +22,11 @@
 // up before the photographs and films are ready.
 
 export const WORKS = [
-  { kind: "photo", title: "Muqarnas pendant, copper green", year: 2026, caption: "Porcelain, 30 cm", size: "wide" },
-  { kind: "clip", title: "Printing the first tiers", year: 2026, caption: "Clay printer, 1.35 mm layers" },
-  { kind: "photo", title: "Muqarnas pendant, cobalt blue", year: 2026, caption: "Porcelain, 25 cm" },
-  { kind: "photo", title: "Glaze tests", year: 2026, caption: "Copper, iron and manganese on porcelain" },
-  { kind: "clip", title: "Lit from below", year: 2026, caption: "Crown-silvered bulb, the inside glowing", size: "tall" },
-  { kind: "photo", title: "Muqarnas pendant, iron brown", year: 2026, caption: "Terracotta, 35 cm" },
-  { kind: "video", title: "From file to kiln", year: 2026, caption: "How a pendant is made" },
-  { kind: "photo", title: "Studio", year: 2026, caption: "" },
+  { kind: "photo", title: "Art piece", year: 2026, caption: "Porcelain, one of a kind", size: "wide" },
+  { kind: "photo", title: "Art piece", year: 2026, caption: "Porcelain, one of a kind" },
+  { kind: "clip", title: "In the studio", year: 2026, caption: "Printing a commission" },
+  { kind: "photo", title: "Art piece", year: 2026, caption: "Terracotta, one of a kind" },
+  { kind: "photo", title: "Art piece", year: 2026, caption: "Glazed porcelain", size: "tall" },
+  { kind: "photo", title: "Art piece", year: 2026, caption: "" },
+  { kind: "video", title: "From file to kiln", year: 2026, caption: "How a piece is made" },
 ];

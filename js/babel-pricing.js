@@ -1,0 +1,64 @@
+// Price build-up for a Babel in Bloom tower, following the commission quote:
+// clay, printing, assembly, cutting the openings, two firings, glaze
+// materials and spraying, all labour at the day rate. At 37 cm and frequency
+// 8, 10 or 13 it gives exactly the quoted $4,000, $4,515 and $5,265.
+
+/** Straight line through the quoted points, extended past both ends. */
+export function readQuote(quoted, frequency, key) {
+  const fs = Object.keys(quoted).map(Number).sort((a, b) => a - b);
+  let i = fs.findIndex((f) => f >= frequency);
+  if (i === -1) i = fs.length - 1;
+  if (i === 0) i = 1;
+  const f0 = fs[i - 1], f1 = fs[i];
+  const v0 = quoted[f0][key], v1 = quoted[f1][key];
+  return v0 + ((v1 - v0) * (frequency - f0)) / (f1 - f0);
+}
+
+const days = (d) => `${(Math.round(d * 4) / 4).toLocaleString("en-AU")} day${d === 1 ? "" : "s"}`;
+
+/**
+ * @param {object} o
+ * @param {number} o.frequency  5 to 17
+ * @param {number} o.diameterMm base diameter
+ * @param {object} o.glaze      entry of BABEL_GLAZES
+ * @param {object} o.light      entry of BABEL_LIGHTS
+ * @param {object} P            BABEL_PRICING
+ * @param {number} refMm        the quoted diameter (370)
+ */
+export function babelPrice({ frequency, diameterMm, glaze, light }, P, refMm = 370) {
+  const s = diameterMm / refMm; // linear scale
+  const area = s * s;
+  const kiln = Math.max(P.minKilnShare, area);
+  const q = (key) => readQuote(P.quoted, frequency, key);
+  const work = (d) => Math.max(P.minDays, d);
+  const lines = [];
+  const add = (group, label, amount, detail) => lines.push({ group, label, amount, detail });
+
+  const clay = q("clay") * area;
+  add("Stage 1 · Clay and printing", "Porcelain clay", clay, `About ${Math.max(1, Math.round(clay / P.clayBag))} bags`);
+  const printDays = work(q("printDays") * area);
+  add("Stage 1 · Clay and printing", "3D printing", printDays * P.dayRate, `${days(printDays)}, ${frequency} levels`);
+
+  const asmDays = work(q("assemblyDays") * s);
+  add("Stage 2 · Assembly and openings", "Assembly", asmDays * P.dayRate, `${days(asmDays)}, each level attached separately`);
+  const cutDays = work(q("openingDays") * s);
+  add("Stage 2 · Assembly and openings", "Cutting the openings", cutDays * P.dayRate, `${days(cutDays)} by hand`);
+
+  add("Stage 3 · Bisque firing", "Bisque firing", P.bisqueFiring * kiln, "With delivery to the kiln");
+
+  add("Stage 4 · Glazing", "Glaze materials", P.glazeMaterials * area, "");
+  if (glaze.surcharge) add("Stage 4 · Glazing", `${glaze.name} glaze (${glaze.note.toLowerCase()})`, glaze.surcharge * area, "Cobalt costs more");
+  const sprayDays = work(P.sprayDays * s);
+  add("Stage 4 · Glazing", "Spraying the glaze", sprayDays * P.dayRate, `${days(sprayDays)}, strongest at the base, white at the summit`);
+
+  add("Stage 5 · Glaze firing", "Glaze firing", P.glazeFiring * kiln, kiln >= 1 ? "Fills the whole kiln" : "Share of a kiln load");
+
+  if (light.amount) add("Light", light.name, light.amount, "Supplied and fitted");
+
+  const exGst = lines.reduce((t, l) => t + l.amount, 0);
+  const gst = P.gstRegistered ? exGst * P.gstRate : 0;
+  return { lines, workDays: printDays + asmDays + cutDays + sprayDays, exGst, gst, total: exGst + gst };
+}
+
+/** Round a customer-facing price to the nearest $5. */
+export const roundPrice = (x) => Math.round(x / 5) * 5;

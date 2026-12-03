@@ -2,11 +2,22 @@
 
 The logo ("The Vault"), icons and business card print files are in `brand/`.
 
-The studio site: a home page (`index.html`, with Works, Products, Studio and
-Contact), the pendant configurator under Products
-(`products/muqarnas-pendant-light.html`) and a basket (`basket.html`). Photo slots
-on the home page and the Works page (`works.html`) are placeholders until
-photographs and films are added to `data/works.js`.
+The studio site has two halves:
+
+- **Products** (`data/products.js`): pieces anyone can design and order, each
+  with its own configurator, live price and its own photographs and films,
+  shown under the configurator. Now: the Muqarnas pendant light
+  (`products/muqarnas-pendant-light.html`) and Babel in Bloom
+  (`products/babel-in-bloom.html`). Add a product by adding an entry there.
+- **Works** (`works.html`, `data/works.js`): one-of-a-kind art pieces, made to
+  commission and not sold as products. Slots are placeholders until photographs
+  are added.
+
+The home page (`index.html`) opens on a real clip of a lit pendant, then lists
+the products, a few works and the studio. The basket is `basket.html`.
+
+Media for the web lives in `media/`: photos about 1800 px on the long side,
+clips 7 s, silent, H.264, under about 2 MB.
 
 The basket lives in the visitor's browser. Payment is not connected yet: the
 basket ends in an order request emailed to `ORDER_EMAIL`.
@@ -110,7 +121,23 @@ This follows the KheperMogharnas Grasshopper definition:
 The order request carries the design code (profile, frequency, diameter, clay,
 glaze) so the exact piece can be rebuilt in Grasshopper for slicing.
 
-## Pricing
+## Babel in Bloom
+
+A porcelain tower on the same Kheper torus pattern: the frequency (5 to 17)
+is the number of circles in the plan and the number of levels. Level k sits
+on ring n − k of the pattern, its wall zig-zags between that ring and the one
+inside it, and every other face is cut with an arch. The glaze is sprayed
+strongest at the base, fading to a white summit. Size is the base diameter,
+20 to 37 cm, height about 3 × the diameter (110 cm at 37 cm).
+
+The price follows the commission quote (`js/babel-config.js`,
+`js/babel-pricing.js`): at 37 cm, frequency 8, 10 and 13 give the quoted
+$4,000, $4,515 and $5,265; other frequencies follow straight lines through
+those points. Smaller towers scale clay, printing, glaze and kiln share with
+the area and the hand work with the diameter. Blue (cobalt) adds $200. The
+round LED light under the tower is an option at a placeholder price.
+
+## Pricing (Muqarnas pendant)
 
 All amounts are AUD excluding GST, from the pricing plan. Lines marked with
 the mesh are computed from the chosen design:
