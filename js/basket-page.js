@@ -46,7 +46,7 @@ $("basket-items").addEventListener("click", (e) => {
 });
 
 function orderText() {
-  const lines = ["Muqarnas order request", ""];
+  const lines = ["A.T. 3D Earth order request", ""];
   basket.items().forEach((i, n) => {
     lines.push(`${n + 1}. ${i.title} × ${i.qty}  ${aud(i.price * i.qty)} AUD`);
     for (const s of i.specs) lines.push(`   ${s}`);

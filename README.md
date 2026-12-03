@@ -1,4 +1,6 @@
-# Muqarnas website and pendant configurator
+# A.T. 3D Earth website and Muqarnas pendant configurator
+
+The logo ("The Vault"), icons and business card print files are in `brand/`.
 
 The studio site: a home page (`index.html`, with Works, Products, Studio and
 Contact), the pendant configurator under Products
