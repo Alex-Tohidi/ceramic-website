@@ -216,33 +216,44 @@ function setGeometry(mesh, arr) {
   mesh.geometry = g;
 }
 
-let framedFor = null;
+// The camera looks at a fixed point in a fixed room: the pendant hangs from
+// a ceiling, its top opening always at y = 0, so a larger diameter really
+// looks larger. Only the view buttons move the camera; changing profile,
+// frequency or size keeps the angle and distance the visitor chose.
+const MAX_H = LIMITS.printerZMm;
+const SCENE = Math.max(LIMITS.diameterMm.max, MAX_H);
+const CEILING_Y = MAX_H * 1.3;
+const TARGET = new THREE.Vector3(0, -MAX_H * 0.5, 0);
+cord.scale.set(1.6, CEILING_Y, 1.6);
+cord.position.set(0, CEILING_Y / 2, 0);
+
+// A ring-shaped LED on the ceiling around the cord, out of view. It is only
+// light, no visible fitting: it washes the outside of the shell from above,
+// so the upward faces catch a soft glow as in a real room.
+const RING = { radius: 110, lights: 8, intensity: 60000, color: 0xffe6c8 };
+const ceilingRing = new THREE.Group();
+for (let i = 0; i < RING.lights; i++) {
+  const a = (2 * Math.PI * i) / RING.lights;
+  const l = new THREE.PointLight(RING.color, RING.intensity / RING.lights, 0, 2);
+  l.position.set(RING.radius * Math.cos(a), CEILING_Y - 5, RING.radius * Math.sin(a));
+  ceilingRing.add(l);
+}
+scene.add(ceilingRing);
+
 let view = "side";
-function frame(height, diameter, force = false) {
-  const id = `${state.profile.id}`;
-  const size = Math.max(height, diameter);
-  controls.target.set(0, height * 0.45, 0);
-  if (framedFor !== id || force) {
-    const dist = size * 3.1;
-    if (view === "above") {
-      camera.position.set(0.001, height * 0.45 + dist, 0.001);
-    } else if (view === "below") {
-      // steep enough to see past the rim to the bulb and the lit inside
-      camera.position.set(dist * 0.22, -dist * 0.9, dist * 0.3);
-    } else {
-      camera.position.set(dist * 0.5, -dist * 0.42, dist * 0.72);
-    }
-    framedFor = id;
-  } else {
-    // keep the viewing angle, adjust distance to the new size
-    const dir = camera.position.clone().sub(controls.target).normalize();
-    camera.position.copy(controls.target).addScaledVector(dir, size * 3.1);
-  }
-  controls.minDistance = size * 1.2;
-  controls.maxDistance = size * 7;
-  camera.far = size * 40;
-  camera.near = size / 50;
+function frame() {
+  const dist = SCENE * 3.0;
+  controls.target.copy(TARGET);
+  const dir = view === "above" ? new THREE.Vector3(0.001, 1, 0.001)
+    : view === "below" ? new THREE.Vector3(0.22, -0.9, 0.3)
+    : new THREE.Vector3(0.5, -0.42, 0.72);
+  camera.position.copy(TARGET).addScaledVector(dir.normalize(), dist);
+  controls.minDistance = SCENE * 0.9;
+  controls.maxDistance = SCENE * 6;
+  camera.near = SCENE / 50;
+  camera.far = SCENE * 40;
   camera.updateProjectionMatrix();
+  controls.update();
 }
 
 function resize() {
@@ -257,7 +268,7 @@ for (const b of document.querySelectorAll(".view-btn")) {
   b.addEventListener("click", () => {
     view = b.dataset.view;
     for (const o of document.querySelectorAll(".view-btn")) o.setAttribute("aria-pressed", String(o === b));
-    if (current) frame(current.model.stats.heightMm, state.diameter, true);
+    frame();
   });
 }
 renderer.setAnimationLoop(() => {
@@ -295,12 +306,10 @@ function update() {
   document.documentElement.style.setProperty("--clay", state.clay.color);
 
   const h = model.stats.heightMm;
-  cord.scale.set(1.6, h * 2, 1.6);
-  cord.position.set(0, h + h, 0);
-  lamp.position.set(0, h - 4, 0); // socket hangs from the top opening
+  pendant.position.y = -h; // hang from the top opening at y = 0
+  lamp.position.set(0, -4, 0); // socket sits in the top opening
   bulbLight.intensity = h * h * 0.6;
   bounce.intensity = h * h * 0.08;
-  frame(h, d);
 
   $("freq-out").textContent = state.frequency;
   $("dia-out").textContent = `${(d / 10).toFixed(1).replace(/\.0$/, "")} cm`;
@@ -396,4 +405,5 @@ renderSwatches("clays", CLAYS, "clay");
 renderSwatches("glazes", GLAZES, "glaze", (g) => (g.surchargePerLoad ? ` <span class="extra">+${aud(g.surchargePerLoad / PRICING.kiln.pendantsPerLoad)}</span>` : ""));
 syncDiameterLimits();
 resize();
+frame();
 update();

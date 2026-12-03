@@ -22,7 +22,7 @@ A static website where customers design a 3D-printed ceramic Mogharnas
 pendant and see its price. They choose:
 
 - **Profile**: the plain shape the pattern is wrapped onto (Dome = profile 1, Flat dome = profile 2, a placeholder until its corrected curve arrives, Cone = profile 3)
-- **Pattern frequency**: 4 to 32, the Kheper torus frequency
+- **Pattern frequency**: 4 to 31, the Kheper torus frequency
 - **Diameter**: 20 cm up to the largest size that fits the 37 cm print height
 - **Clay**: porcelain (white) or terracotta (brown)
 - **Glaze**: on the upward faces, inside and out, or reversed (on the walls, upward faces bare)

@@ -3,7 +3,7 @@
 // All money is AUD, excluding GST.
 
 export const LIMITS = {
-  frequency: { min: 4, max: 32, default: 16 },
+  frequency: { min: 4, max: 31, default: 16 },
   diameterMm: { min: 200, max: 400, step: 5, default: 300 }, // 400 = printer bed
   printerZMm: 370, // tallest piece the printer can make; caps diameter per profile
 };
