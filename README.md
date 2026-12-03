@@ -3,7 +3,8 @@
 The studio site: a home page (`index.html`, with Works, Products, Studio and
 Contact), the pendant configurator under Products
 (`products/muqarnas-pendant-light.html`) and a basket (`basket.html`). Photo slots
-on the home page are placeholders for photographs of finished pieces.
+on the home page and the Works page (`works.html`) are placeholders until
+photographs and films are added to `data/works.js`.
 
 The basket lives in the visitor's browser. Payment is not connected yet: the
 basket ends in an order request emailed to `ORDER_EMAIL`.
@@ -50,6 +51,7 @@ It can be hosted as-is on GitHub Pages, Netlify, Cloudflare Pages or any web hos
 
 | File | What to change there |
 | --- | --- |
+| `data/works.js` | The Works page: photos, short looping clips and YouTube/Vimeo films, newest first. Put files in `media/works/`. The home page shows the first four. |
 | `data/profiles.js` | The profiles. One entry per profile; add, remove or disable profiles here. |
 | `js/config.js` | Frequency and size limits, clays, glazes, every price input, site copy, the order email (order requests go to `ORDER_EMAIL`). |
 | `js/geometry.js` | The pendant generator (pattern rings, mapping onto the profile, stepped cells, top collar). |
