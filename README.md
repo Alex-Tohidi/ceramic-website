@@ -1,8 +1,8 @@
-# Mogharnas website and pendant configurator
+# Muqarnas website and pendant configurator
 
 The studio site: a home page (`index.html`, with Works, Products, Studio and
 Contact), the pendant configurator under Products
-(`products/mogharnas-pendant.html`) and a basket (`basket.html`). Photo slots
+(`products/muqarnas-pendant-light.html`) and a basket (`basket.html`). Photo slots
 on the home page are placeholders for photographs of finished pieces.
 
 The basket lives in the visitor's browser. Payment is not connected yet: the
@@ -18,14 +18,14 @@ once the studio holds a licence from the Australian Made Campaign.
 
 ## The configurator
 
-A static website where customers design a 3D-printed ceramic Mogharnas
+A static website where customers design a 3D-printed ceramic Muqarnas
 pendant and see its price. They choose:
 
 - **Profile**: the plain shape the pattern is wrapped onto (Dome = profile 1, Flat dome = profile 2, a placeholder until its corrected curve arrives, Cone = profile 3)
 - **Pattern frequency**: 4 to 31, the Kheper torus frequency
 - **Diameter**: 20 cm up to the largest size that fits the 37 cm print height
 - **Clay**: porcelain (white) or terracotta (brown)
-- **Glaze**: on the upward faces, inside and out, or reversed (on the walls, upward faces bare)
+- **Glaze**: cobalt blue, copper green, iron brown, manganese black or white; on the upward faces, inside and out (recommended), or reversed (on the walls, upward faces bare, $30 extra)
 
 The 3D preview and the price update live. No Rhino Compute or ShapeDiver:
 the geometry is generated in the browser by `js/geometry.js`.

@@ -343,12 +343,14 @@ function renderBreakdown(pb) {
   rows.push(`<tr class="total"><td>Cost to make</td><td class="amt">${aud(pb.cost)}</td></tr>`);
   rows.push(`<tr><td>Studio margin</td><td class="amt">${aud(pb.margin)}</td></tr>`);
   rows.push(`<tr><td>Payment fees</td><td class="amt">${aud(pb.fees)}</td></tr>`);
+  if (pb.extras) rows.push(`<tr><td>Reversed glazing<div class="detail">Extra hand work glazing the walls</div></td><td class="amt">${aud(pb.extras)}</td></tr>`);
   if (pb.gst) rows.push(`<tr><td>GST</td><td class="amt">${aud(pb.gst)}</td></tr>`);
   rows.push(`<tr class="total"><td>Price${PRICING.gstRegistered ? "" : " (GST not charged)"}</td><td class="amt">${aud(pb.total)}</td></tr>`);
   $("breakdown").innerHTML = rows.join("");
 }
 
 // ------------------------------------------------------------ glaze mode
+$("rev-extra").textContent = PRICING.reverseGlazeExtra ? `+${aud(PRICING.reverseGlazeExtra)}` : "";
 for (const b of document.querySelectorAll(".mode-btn")) {
   b.addEventListener("click", () => {
     state.glazeOn = b.dataset.glazeOn;
@@ -381,10 +383,10 @@ $("add").addEventListener("click", () => {
   const s = current.model.stats;
   basket.add({
     code: designCode(),
-    title: "Mogharnas pendant",
+    title: "Muqarnas pendant light",
     price: roundPrice(current.pb.total),
     thumb: thumbnail(),
-    href: `products/mogharnas-pendant.html`,
+    href: `products/muqarnas-pendant-light.html`,
     specs: [
       `${state.profile.name} profile`,
       `Frequency ${state.frequency}`,

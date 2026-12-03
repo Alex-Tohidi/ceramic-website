@@ -4,7 +4,7 @@
 import { basket } from "./basket.js";
 import { mountBackground } from "./background.js";
 
-const TINT_KEY = "mogharnas-tint";
+const TINT_KEY = "muqarnas-tint";
 
 function store(key, value) {
   try {

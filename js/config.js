@@ -31,9 +31,9 @@ export const CLAYS = [
 
 export const GLAZES = [
   { id: "cobalt", name: "Cobalt blue", color: "#1d4a9e", surchargePerLoad: 200 },
-  { id: "green", name: "Green", color: "#2b8a84", surchargePerLoad: 0 },
-  { id: "brown", name: "Brown", color: "#6a3a1d", surchargePerLoad: 0 },
-  { id: "black", name: "Black", color: "#1c1c1f", surchargePerLoad: 0 },
+  { id: "green", name: "Copper green", color: "#2b8a84", surchargePerLoad: 0 },
+  { id: "brown", name: "Iron brown", color: "#6a3a1d", surchargePerLoad: 0 },
+  { id: "black", name: "Manganese black", color: "#1c1c1f", surchargePerLoad: 0 },
   { id: "white", name: "White", color: "#f4f3ee", surchargePerLoad: 0 },
 ];
 
@@ -68,6 +68,9 @@ export const PRICING = {
   paymentFeeRate: 0.025,
   gstRegistered: false, // set true to add 10% GST to the shown price
   gstRate: 0.10,
+  // Reversed glazing (walls glazed, roofs bare) takes much more hand work.
+  // Added to the customer price as it is, after margin and fees.
+  reverseGlazeExtra: 30,
 };
 
 export const COPY = {

@@ -1,4 +1,4 @@
-/* Mogharnas site styles: the "Kiln" look. A dark room with the lit object
+/* Muqarnas site styles: the "Kiln" look. A dark room with the lit object
    in it; the interface stays quiet and monochrome, so the colour on the page
    comes from the clay and glaze the customer picks. */
 
@@ -232,6 +232,8 @@ input[type="range"] { width: 100%; accent-color: var(--ink); }
   border-radius: var(--radius); padding: 8px 10px; cursor: pointer; font: inherit; font-size: 14px;
 }
 .mode-btn small { display: block; color: var(--muted); font-size: 12px; line-height: 1.3; }
+.mode-btn small.rec { color: var(--ink); margin-top: 3px; }
+.mode-btn .extra { color: var(--muted); font-size: 12px; font-family: var(--font-label); }
 .mode-btn svg { width: 40px; flex: none; }
 .mode-btn svg .g { fill: var(--glaze, #2b8a84); }
 .mode-btn svg .c { fill: var(--clay, #ecebe6); stroke: var(--muted); stroke-width: 0.6; }

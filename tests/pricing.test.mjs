@@ -40,3 +40,13 @@ test("GST is added only when registered", () => {
   const pb = priceBreakdown(stats, porcelain, green, { ...PRICING, gstRegistered: true });
   assert.ok(Math.abs(pb.gst - pb.priceExGst * 0.1) < 1e-9);
 });
+
+test("reversed glazing adds the fixed extra to the price", async () => {
+  const { priceBreakdown } = await import("../js/pricing.js");
+  const { CLAYS, GLAZES, PRICING } = await import("../js/config.js");
+  const stats = { areaCm2: 5000, glazeAreaCm2: 2000 };
+  const std = priceBreakdown({ ...stats, glazeOn: "roofs" }, CLAYS[0], GLAZES[1], PRICING);
+  const rev = priceBreakdown({ ...stats, glazeOn: "walls" }, CLAYS[0], GLAZES[1], PRICING);
+  assert.equal(std.extras, 0);
+  assert.ok(Math.abs(rev.total - std.total - PRICING.reverseGlazeExtra) < 1e-9);
+});

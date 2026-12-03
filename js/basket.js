@@ -3,7 +3,7 @@
 // the price quoted when it was added. Payment is not connected yet, so the
 // basket ends in an order request sent by email.
 
-const KEY = "mogharnas-basket-v1";
+const KEY = "muqarnas-basket-v1";
 const listeners = new Set();
 
 function read() {

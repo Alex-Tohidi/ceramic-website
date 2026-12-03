@@ -57,7 +57,9 @@ export function priceBreakdown(stats, clay, glaze, P, profile = {}) {
   const beforeFees = cost / (1 - P.margin);
   const marginAmt = beforeFees - cost;
   const fees = beforeFees * P.paymentFeeRate;
-  const exGst = beforeFees + fees;
+  // fixed extra for reversed glazing, on top of the price
+  const extras = stats.glazeOn === "walls" ? (P.reverseGlazeExtra ?? 0) : 0;
+  const exGst = beforeFees + fees + extras;
   const gst = P.gstRegistered ? exGst * P.gstRate : 0;
 
   return {
@@ -67,6 +69,7 @@ export function priceBreakdown(stats, clay, glaze, P, profile = {}) {
     cost,
     margin: marginAmt,
     fees,
+    extras,
     priceExGst: exGst,
     gst,
     total: exGst + gst,

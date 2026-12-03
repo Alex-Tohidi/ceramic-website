@@ -2,7 +2,7 @@
 // diameter. Pure JavaScript with no dependencies, so it runs in the browser
 // and in Node tests alike.
 //
-// How it follows the Grasshopper pipeline (KheperMogharnas):
+// How it follows the Grasshopper pipeline (KheperMuqarnas):
 //
 // 1. Pattern. The Kheper torus loops for frequency n cross on n - 1 rings
 //    plus the centre. On the flat 20 mm disc, ring k sits at a normalised
