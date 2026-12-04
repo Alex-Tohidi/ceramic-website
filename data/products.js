@@ -1,0 +1,41 @@
+import { PRODUCT_MEDIA } from "./media.js";
+
+// The products: pieces anyone can order, each with its own configurator and
+// price. One-of-a-kind art pieces made to commission go in data/works.js.
+//
+// The home page lists every product here, in this order. Each product page
+// shows its own photographs and films (media) under the configurator.
+// Paths are relative to the site root.
+//
+// Each entry:
+//   id, name, href       the product page
+//   tagline              one line on the home page card
+//   soon                 true: shown as "coming soon", no link
+//
+// Photos and clips are NOT listed here: they are the files in
+// media/products/<id>/ (see the README, "Changing photos"). The home page
+// card uses cover.jpg from that folder, or else its first photo.
+
+export const PRODUCTS = [
+  {
+    id: "muqarnas",
+    name: "Muqarnas pendant light",
+    href: "products/muqarnas-pendant-light.html",
+    tagline: "A stepped Muqarnas shade, printed in porcelain or terracotta. Choose the profile, pattern, size, clay and glaze.",
+  },
+  {
+    id: "babel-in-bloom",
+    name: "Babel in Bloom",
+    href: "products/babel-in-bloom.html",
+    tagline: "A porcelain tower of stepped levels cut with arched openings, glazed like snow on a mountain. Choose the frequency, diameter, height, glaze and light.",
+  },
+  { id: "product-3", name: "Next product", soon: true, tagline: "Coming soon." },
+];
+
+// attach each product's photos and clips from its media folder
+for (const p of PRODUCTS) {
+  const m = PRODUCT_MEDIA[p.id];
+  p.media = p.media ?? m?.items ?? [];
+  p.cover = p.cover ?? m?.cover ?? null;
+  p.coverAlt = p.coverAlt ?? p.name;
+}

@@ -1,0 +1,4 @@
+# One line per file, in the order to show them: file name | title | caption
+# Files not listed here are shown after these, titled from their file name.
+# Example:
+# blue-vessel.jpg | Blue vessel | Porcelain, cobalt glaze, 2026

@@ -1,0 +1,59 @@
+# When photos or clips change in media/, this makes them web-ready and
+# updates the list the site reads (data/media.js), then commits the result.
+# You only add, replace or delete files in media/ (see the README).
+name: Update photos and clips
+
+on:
+  push:
+    paths:
+      - "media/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install image and video tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick ffmpeg
+
+      - name: Shrink large photos (longest side 1800 px, under ~500 KB)
+        run: |
+          find media -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -size +600k -print0 |
+          while IFS= read -r -d '' f; do
+            echo "shrinking $f"
+            mogrify -auto-orient -resize '1800x1800>' -strip -quality 80 "$f"
+          done
+
+      - name: Make clips web-ready (silent, H.264, 720 px, under ~4 MB) and add stills
+        run: |
+          find media -type f \( -iname '*.mp4' -o -iname '*.mov' \) -print0 |
+          while IFS= read -r -d '' f; do
+            base="${f%.*}"
+            size=$(stat -c %s "$f")
+            codec=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$f")
+            audio=$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$f")
+            if [ "$size" -gt 4500000 ] || [ "$codec" != "h264" ] || [ -n "$audio" ] || [ "${f##*.}" != "mp4" ]; then
+              echo "converting $f"
+              ffmpeg -v error -y -i "$f" -an -vf "scale='min(720,iw)':-2,fps=30" -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart "$base.tmp.mp4"
+              rm "$f" && mv "$base.tmp.mp4" "$base.mp4"
+            fi
+            if ! ls "$base".jpg >/dev/null 2>&1; then
+              ffmpeg -v error -y -ss 1 -i "$base.mp4" -frames:v 1 -q:v 3 "$base.jpg"
+            fi
+          done
+
+      - name: Update the list of photos and clips
+        run: node tools/build-media.mjs
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A media data/media.js
+          git diff --cached --quiet || git commit -m "Update photos and clips"
+          git push
