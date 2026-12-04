@@ -4,6 +4,10 @@
 //   media/products/<product id>/   photos and clips under that product's
 //                                  configurator (ids are in data/products.js)
 //   media/works/                   the Works page (one-of-a-kind pieces)
+//   media/architecture/<project>/  one Architecture project each: its photos
+//                                  and clips, and about.txt (first line the
+//                                  name, second line a subtitle, then the
+//                                  text, paragraphs split by a blank line)
 //
 // In each folder:
 //   - photos: .jpg .jpeg .png .webp      clips: .mp4 (short, silent loops)
@@ -85,14 +89,35 @@ if (existsSync(pdir)) {
 }
 const works = scan("media/works").items;
 
+// Architecture: one project per folder, in folder-name order
+function readAbout(dir, id) {
+  const f = ["about.txt", ...(existsSync(dir) ? readdirSync(dir).filter((x) => /\.txt$/i.test(x) && x !== "captions.txt" && x !== "README.txt") : [])].map((x) => join(dir, x)).find(existsSync);
+  const lines = f ? readFileSync(f, "utf8").replace(/^\uFEFF/, "").split(/\r?\n/) : [];
+  const title = (lines.shift() ?? "").trim() || titleFrom(id);
+  let subtitle = "";
+  if (lines.length && lines[0].trim()) subtitle = lines.shift().trim();
+  const paragraphs = lines.join("\n").split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean);
+  return { title, subtitle, paragraphs };
+}
+const architecture = [];
+const adir = join(ROOT, "media/architecture");
+if (existsSync(adir)) {
+  for (const id of readdirSync(adir).filter((d) => statSync(join(adir, d)).isDirectory()).sort()) {
+    const m = scan(`media/architecture/${id}`);
+    architecture.push({ id, ...readAbout(join(adir, id), id), items: m.items, cover: m.cover });
+  }
+}
+
 const out = `// Made by tools/build-media.mjs from the files in media/. Do not edit by
 // hand: add, replace or delete files in media/ instead (see the README).
 
 export const PRODUCT_MEDIA = ${JSON.stringify(products, null, 2)};
 
 export const WORKS_MEDIA = ${JSON.stringify(works, null, 2)};
+
+export const ARCHITECTURE = ${JSON.stringify(architecture, null, 2)};
 `;
 const target = join(ROOT, "data/media.js");
 const before = existsSync(target) ? readFileSync(target, "utf8") : "";
 if (before !== out) writeFileSync(target, out);
-console.log(`data/media.js: ${Object.entries(products).map(([k, v]) => `${k} ${v.items.length}`).join(", ")}, works ${works.length}${before === out ? " (unchanged)" : ""}`);
+console.log(`data/media.js: ${Object.entries(products).map(([k, v]) => `${k} ${v.items.length}`).join(", ")}, works ${works.length}, architecture ${architecture.length}${before === out ? " (unchanged)" : ""}`);

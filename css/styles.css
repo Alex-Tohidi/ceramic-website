@@ -485,3 +485,14 @@ dialog pre {
   .product-media .work-lead .work-media { aspect-ratio: auto; min-height: 240px; }
 }
 button.work-media[data-zoom-clip] { cursor: zoom-in; }
+
+/* --------------------------------------------------------- architecture */
+
+.arch-sub { font-family: var(--font-label); font-size: var(--label-size); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--muted); margin: 8px 0 0; }
+.arch-project h1 { font-size: calc(34px * var(--display-scale)); margin: 16px 0 0; }
+.arch-head { margin-bottom: 24px; }
+.arch-text { max-width: 64ch; font-size: 16px; background: var(--bg); margin-bottom: 32px; }
+.arch-text p { margin: 0 0 14px; }
+.arch-media { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.arch-media .work-media { aspect-ratio: 3 / 4; }
+.arch-project .crumbs { padding: 0; margin: 0; }

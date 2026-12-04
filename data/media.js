@@ -68,3 +68,33 @@ export const PRODUCT_MEDIA = {
 };
 
 export const WORKS_MEDIA = [];
+
+export const ARCHITECTURE = [
+  {
+    "id": "many-little-hands",
+    "title": "Many Little Hands",
+    "subtitle": "Architecture for Kids Workshop: Claytastic",
+    "paragraphs": [
+      "I co-led Claytastic, a workshop where 38 students came together to design and build a domed earthen home out of clay.",
+      "Workshops like this show how hands-on making with local, natural materials can spark creativity, teamwork and an early awareness of sustainable construction. By blending architecture, play and environmental responsibility, we nurture the next generation's connection to building and to the planet.",
+      "If your school, community or organisation would like to run a similar workshop, please get in touch. Building with clay is as much about imagination as it is about sustainability, and I'd love to keep sharing that with more young makers."
+    ],
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/architecture/many-little-hands/clay-dome.jpg",
+        "title": "The dome",
+        "caption": "A domed earthen home, built in clay",
+        "alt": "The dome: A domed earthen home, built in clay"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/many-little-hands/clay-hands.jpg",
+        "title": "Many little hands",
+        "caption": "The students' own hands, modelled in clay",
+        "alt": "Many little hands: The students' own hands, modelled in clay"
+      }
+    ],
+    "cover": "media/architecture/many-little-hands/clay-dome.jpg"
+  }
+];

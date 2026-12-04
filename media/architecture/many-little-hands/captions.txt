@@ -1,0 +1,3 @@
+# One line per file, in the order to show them: file name | title | caption
+clay-dome.jpg | The dome | A domed earthen home, built in clay
+clay-hands.jpg | Many little hands | The students' own hands, modelled in clay
