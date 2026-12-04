@@ -35,9 +35,10 @@ function media(w, base) {
       <img src="${esc(src(w.image))}" alt="${esc(w.alt ?? w.title)}" loading="lazy" /></button>`;
   }
   if (w.kind === "clip" && w.clip) {
-    return `<div class="work-media"><video muted loop playsinline preload="none" ${w.poster ? `poster="${esc(src(w.poster))}"` : ""}
+    return `<button type="button" class="work-media" data-zoom-clip="${esc(src(w.clip))}" ${w.poster ? `data-poster="${esc(src(w.poster))}"` : ""} aria-label="View larger: ${esc(w.title)}">
+      <video muted loop playsinline preload="none" ${w.poster ? `poster="${esc(src(w.poster))}"` : ""}
       aria-label="${esc(w.alt ?? w.title)}"><source src="${esc(src(w.clip))}" type="video/mp4" /></video>
-      <span class="badge">Clip</span></div>`;
+      <span class="badge">Clip</span></button>`;
   }
   const v = w.kind === "video" && parseVideo(w.video);
   if (v) {
@@ -86,21 +87,37 @@ export function renderWorks(el, { limit = Infinity, base = "", items: list = WOR
       return;
     }
     const zoom = e.target.closest("[data-zoom]");
-    if (zoom) openViewer(zoom.dataset.zoom, zoom.querySelector("img")?.alt ?? "");
+    if (zoom) openViewer({ image: zoom.dataset.zoom, alt: zoom.querySelector("img")?.alt ?? "" });
+    const clip = e.target.closest("[data-zoom-clip]");
+    if (clip) openViewer({ clip: clip.dataset.zoomClip, poster: clip.dataset.poster, alt: clip.getAttribute("aria-label") });
   });
 }
 
+// One viewer for photos and clips: every piece opens in the same frame,
+// fitted whole (never cropped), whatever its shape.
 let viewer;
-function openViewer(src, alt) {
+function openViewer({ image, clip, poster, alt = "" }) {
   if (!viewer) {
     viewer = document.createElement("dialog");
     viewer.className = "work-viewer";
-    viewer.innerHTML = `<form method="dialog"><button class="close" aria-label="Close">×</button></form><img alt="" />`;
-    viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+    viewer.innerHTML = `<form method="dialog"><button class="close" aria-label="Close">×</button></form><div class="stage"></div>`;
+    viewer.addEventListener("click", (e) => { if (e.target === viewer || e.target.classList.contains("stage")) viewer.close(); });
+    viewer.addEventListener("close", () => { viewer.querySelector(".stage").innerHTML = ""; });
     document.body.append(viewer);
   }
-  const img = viewer.querySelector("img");
-  img.src = src;
-  img.alt = alt;
+  const stage = viewer.querySelector(".stage");
+  stage.innerHTML = "";
+  if (clip) {
+    const v = document.createElement("video");
+    Object.assign(v, { src: clip, muted: true, loop: true, playsInline: true, autoplay: !reducedMotion, controls: true });
+    if (poster) v.poster = poster;
+    v.setAttribute("aria-label", alt);
+    stage.append(v);
+  } else {
+    const img = document.createElement("img");
+    img.src = image;
+    img.alt = alt;
+    stage.append(img);
+  }
   viewer.showModal();
 }
