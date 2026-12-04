@@ -45,7 +45,7 @@ and the site follows; no code to edit.
 In each product or works folder:
 
 - Photos: `.jpg`, `.png` or `.webp`. Clips: `.mp4` (short silent loops).
-- `cover.jpg` (optional) is the picture on the home page card; otherwise the first photo is used.
+- `cover.jpg` (optional) is the picture on the home page card, and the first, larger picture on the product page. Without one, the card uses the first photo.
 - `captions.txt` (optional) sets the order and the words under each picture, one line per file:
   `file name | title | caption`. Files not listed come after, titled from their file name
   (`glaze-tests.jpg` shows as "Glaze tests").
