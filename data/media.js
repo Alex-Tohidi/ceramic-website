@@ -71,6 +71,33 @@ export const WORKS_MEDIA = [];
 
 export const ARCHITECTURE = [
   {
+    "id": "concrete-3d-printing",
+    "title": "Concrete 3D Printing",
+    "subtitle": "ABB robots, UNSW",
+    "paragraphs": [
+      "A study in printing concrete with ABB industrial robots, carried out in the Civil Engineering facilities at UNSW.",
+      "The work centres on toolpath design. Rather than repeating the same flat layer, each toolpath is generated from a set of parameters, so the path itself shapes the wall: how it waves, how the beads sit on one another and how the layers read on the surface. Exploring those parameters, and writing the Python scripts that turn them into robot paths, was the larger part of the work.",
+      "Printing in concrete takes the questions I ask of clay to the scale of building: how a material laid down layer by layer can carry structure and texture, and how far a digital toolpath can be pushed before the material has the final say."
+    ],
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/architecture/concrete-3d-printing/printed-layers.jpg",
+        "title": "Printed layers",
+        "caption": "A wall printed in concrete, each layer following the toolpath",
+        "alt": "Printed layers: A wall printed in concrete, each layer following the toolpath"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/concrete-3d-printing/printed-walls.jpg",
+        "title": "On the print bed",
+        "caption": "Printed wall elements in the UNSW lab",
+        "alt": "On the print bed: Printed wall elements in the UNSW lab"
+      }
+    ],
+    "cover": "media/architecture/concrete-3d-printing/printed-layers.jpg"
+  },
+  {
     "id": "many-little-hands",
     "title": "Many Little Hands",
     "subtitle": "Architecture for Kids Workshop: Claytastic",
