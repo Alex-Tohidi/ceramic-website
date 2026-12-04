@@ -21,12 +21,18 @@ jobs:
       - name: Install image and video tools
         run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick ffmpeg
 
-      - name: Shrink large photos (longest side 1800 px, under ~500 KB)
+      - name: Shrink large photos (longest side 1800 px)
+        # only photos still straight from a camera (bigger than 1800 px or 1 MB),
+        # so photos already made web-ready are not re-saved and grow
         run: |
-          find media -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -size +600k -print0 |
+          find media -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0 |
           while IFS= read -r -d '' f; do
-            echo "shrinking $f"
-            mogrify -auto-orient -resize '1800x1800>' -strip -quality 80 "$f"
+            size=$(stat -c %s "$f")
+            long=$(identify -format '%[fx:max(w,h)]' "$f[0]" 2>/dev/null || echo 0)
+            if [ "$long" -gt 1800 ] || [ "$size" -gt 1000000 ]; then
+              echo "shrinking $f"
+              mogrify -auto-orient -resize '1800x1800>' -strip -quality 80 "$f"
+            fi
           done
 
       - name: Make clips web-ready (silent, H.264, 720 px, under ~4 MB) and add stills

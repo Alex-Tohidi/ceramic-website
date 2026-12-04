@@ -1,8 +1,14 @@
 # One line per file, in the order to show them: file name | title | caption
 on-site-1.jpg | On site |
+raising-the-dome.mp4 | Raising the dome |
 on-site-2.jpg | On site |
+laying-the-bags.mp4 | Laying the bags |
+the-first-rings.mp4 | The first rings |
+filling-the-bags.mp4 | Filling the bags |
+mixing-earth.mp4 | Mixing the earth |
 on-site-3.jpg | On site |
 model-building.jpg | Building the model |
 earth-model.jpg | Earth model |
 earth-model-2.jpg | Earth model |
+clay-dome-model.mp4 | Clay dome |
 design-concept.jpg | Design concept |
