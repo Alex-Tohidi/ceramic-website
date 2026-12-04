@@ -1,5 +1,6 @@
 # One line per file, in the order to show them: file name | title | caption
 # Titles are placeholders until the descriptions are written.
+lit-vessel.mp4 | Lit vessel |
 20260522_143544.jpg | Planters |
 20260409_232136.jpg | Lit tiers |
 20260211_102117.jpg | Green ribbed vase |

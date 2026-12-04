@@ -179,6 +179,14 @@ export const PRODUCT_MEDIA = {
 
 export const WORKS_MEDIA = [
   {
+    "kind": "clip",
+    "clip": "media/works/lit-vessel.mp4",
+    "poster": "media/works/lit-vessel.jpg",
+    "title": "Lit vessel",
+    "caption": "",
+    "alt": "Lit vessel"
+  },
+  {
     "kind": "photo",
     "image": "media/works/20260522_143544.jpg",
     "title": "Planters",
@@ -413,6 +421,14 @@ export const ARCHITECTURE = [
     ],
     "items": [
       {
+        "kind": "clip",
+        "clip": "media/architecture/concrete-3d-printing/robot-clip.mp4",
+        "poster": "media/architecture/concrete-3d-printing/robot-clip.jpg",
+        "title": "The robot printing",
+        "caption": "An ABB robot laying concrete along the toolpath",
+        "alt": "The robot printing: An ABB robot laying concrete along the toolpath"
+      },
+      {
         "kind": "photo",
         "image": "media/architecture/concrete-3d-printing/printed-layers.jpg",
         "title": "Printed layers",
@@ -441,7 +457,7 @@ export const ARCHITECTURE = [
         "alt": "From above: The printed wall on the bed"
       }
     ],
-    "cover": "media/architecture/concrete-3d-printing/printed-layers.jpg"
+    "cover": "media/architecture/concrete-3d-printing/robot-clip.jpg"
   },
   {
     "id": "many-little-hands",
@@ -528,11 +544,51 @@ export const ARCHITECTURE = [
         "alt": "On site"
       },
       {
+        "kind": "clip",
+        "clip": "media/architecture/super-adobe/raising-the-dome.mp4",
+        "poster": "media/architecture/super-adobe/raising-the-dome.jpg",
+        "title": "Raising the dome",
+        "caption": "",
+        "alt": "Raising the dome"
+      },
+      {
         "kind": "photo",
         "image": "media/architecture/super-adobe/on-site-2.jpg",
         "title": "On site",
         "caption": "",
         "alt": "On site"
+      },
+      {
+        "kind": "clip",
+        "clip": "media/architecture/super-adobe/laying-the-bags.mp4",
+        "poster": "media/architecture/super-adobe/laying-the-bags.jpg",
+        "title": "Laying the bags",
+        "caption": "",
+        "alt": "Laying the bags"
+      },
+      {
+        "kind": "clip",
+        "clip": "media/architecture/super-adobe/the-first-rings.mp4",
+        "poster": "media/architecture/super-adobe/the-first-rings.jpg",
+        "title": "The first rings",
+        "caption": "",
+        "alt": "The first rings"
+      },
+      {
+        "kind": "clip",
+        "clip": "media/architecture/super-adobe/filling-the-bags.mp4",
+        "poster": "media/architecture/super-adobe/filling-the-bags.jpg",
+        "title": "Filling the bags",
+        "caption": "",
+        "alt": "Filling the bags"
+      },
+      {
+        "kind": "clip",
+        "clip": "media/architecture/super-adobe/mixing-earth.mp4",
+        "poster": "media/architecture/super-adobe/mixing-earth.jpg",
+        "title": "Mixing the earth",
+        "caption": "",
+        "alt": "Mixing the earth"
       },
       {
         "kind": "photo",
@@ -561,6 +617,14 @@ export const ARCHITECTURE = [
         "title": "Earth model",
         "caption": "",
         "alt": "Earth model"
+      },
+      {
+        "kind": "clip",
+        "clip": "media/architecture/super-adobe/clay-dome-model.mp4",
+        "poster": "media/architecture/super-adobe/clay-dome-model.jpg",
+        "title": "Clay dome",
+        "caption": "",
+        "alt": "Clay dome"
       },
       {
         "kind": "photo",
