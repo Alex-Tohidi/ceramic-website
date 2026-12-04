@@ -1,0 +1,93 @@
+// Builds data/media.js from the files in media/, so photos and clips can be
+// changed by adding, replacing or deleting files, without touching code.
+//
+//   media/products/<product id>/   photos and clips under that product's
+//                                  configurator (ids are in data/products.js)
+//   media/works/                   the Works page (one-of-a-kind pieces)
+//
+// In each folder:
+//   - photos: .jpg .jpeg .png .webp      clips: .mp4 (short, silent loops)
+//   - a clip's still: the same name as the clip, as .jpg (shown before it plays)
+//   - "cover.jpg" (optional): the picture on the home page card; otherwise the
+//     first photo is used
+//   - captions.txt (optional): one line per file, in the order to show them:
+//         lit-from-below.mp4 | Lit from below | Glazed porcelain, lit
+//     file name | title | caption. Files not listed come after, by name,
+//     titled from their file name ("glaze-tests.jpg" -> "Glaze tests").
+//
+// Run: node tools/build-media.mjs   (GitHub runs it for you on every push
+// that changes media/, see .github/workflows/media.yml)
+
+import { readdirSync, readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
+import { join, extname, basename } from "node:path";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+const PHOTO = new Set([".jpg", ".jpeg", ".png", ".webp"]);
+const CLIP = new Set([".mp4", ".webm"]);
+
+const titleFrom = (file) => {
+  const s = basename(file, extname(file)).replace(/^\d+[\s._-]*/, "").replace(/[-_]+/g, " ").trim();
+  return s ? s[0].toUpperCase() + s.slice(1) : file;
+};
+
+function readCaptions(dir) {
+  const f = join(dir, "captions.txt");
+  if (!existsSync(f)) return [];
+  return readFileSync(f, "utf8").split(/\r?\n/)
+    .map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
+    .map((l) => { const [file, title, caption] = l.split("|").map((x) => (x ?? "").trim()); return { file, title, caption }; });
+}
+
+function scan(rel) {
+  const dir = join(ROOT, rel);
+  if (!existsSync(dir) || !statSync(dir).isDirectory()) return { items: [], cover: null };
+  const files = readdirSync(dir).filter((f) => !f.startsWith("."));
+  const has = new Set(files);
+  const clips = files.filter((f) => CLIP.has(extname(f).toLowerCase()));
+  // stills that belong to a clip are not shown as photos of their own
+  const stills = new Set(clips.map((c) => [".jpg", ".jpeg", ".png", ".webp"].map((e) => basename(c, extname(c)) + e).find((s) => has.has(s))).filter(Boolean));
+  const shown = files.filter((f) => {
+    const e = extname(f).toLowerCase();
+    if (/^cover\.(jpe?g|png|webp)$/i.test(f)) return false;
+    return CLIP.has(e) || (PHOTO.has(e) && !stills.has(f));
+  });
+  const caps = readCaptions(dir);
+  const listed = caps.map((c) => c.file).filter((f) => shown.includes(f));
+  const order = [...listed, ...shown.filter((f) => !listed.includes(f)).sort()];
+  const items = order.map((f) => {
+    const c = caps.find((x) => x.file === f) ?? {};
+    const path = `${rel}/${f}`;
+    const title = c.title || titleFrom(f);
+    const caption = c.caption || "";
+    const item = { title, caption, alt: caption ? `${title}: ${caption}` : title };
+    if (CLIP.has(extname(f).toLowerCase())) {
+      const still = [...stills].find((s) => basename(s, extname(s)) === basename(f, extname(f)));
+      return { kind: "clip", clip: path, ...(still ? { poster: `${rel}/${still}` } : {}), ...item };
+    }
+    return { kind: "photo", image: path, ...item };
+  });
+  const coverFile = files.find((f) => /^cover\.(jpe?g|png|webp)$/i.test(f));
+  const first = items[0] && (items[0].image ?? items[0].poster);
+  return { items, cover: coverFile ? `${rel}/${coverFile}` : first ?? null };
+}
+
+const products = {};
+const pdir = join(ROOT, "media/products");
+if (existsSync(pdir)) {
+  for (const id of readdirSync(pdir).filter((d) => statSync(join(pdir, d)).isDirectory()).sort()) {
+    products[id] = scan(`media/products/${id}`);
+  }
+}
+const works = scan("media/works").items;
+
+const out = `// Made by tools/build-media.mjs from the files in media/. Do not edit by
+// hand: add, replace or delete files in media/ instead (see the README).
+
+export const PRODUCT_MEDIA = ${JSON.stringify(products, null, 2)};
+
+export const WORKS_MEDIA = ${JSON.stringify(works, null, 2)};
+`;
+const target = join(ROOT, "data/media.js");
+const before = existsSync(target) ? readFileSync(target, "utf8") : "";
+if (before !== out) writeFileSync(target, out);
+console.log(`data/media.js: ${Object.entries(products).map(([k, v]) => `${k} ${v.items.length}`).join(", ")}, works ${works.length}${before === out ? " (unchanged)" : ""}`);

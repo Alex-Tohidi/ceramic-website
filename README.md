@@ -30,6 +30,35 @@ Hanken Grotesk text) is set by the colour and type tokens at the top of
 licensed Australian Made logo can replace the map in `images/made-in-australia.svg`
 once the studio holds a licence from the Australian Made Campaign.
 
+## Changing photos and clips
+
+Photos and clips are plain files in folders. Add, replace or delete a file
+and the site follows; no code to edit.
+
+| Folder | Where it shows |
+| --- | --- |
+| `media/products/muqarnas/` | Under the Muqarnas pendant configurator, and its home page card |
+| `media/products/babel-in-bloom/` | Under the Babel in Bloom configurator, and its home page card |
+| `media/works/` | The Works page (one-of-a-kind pieces), first four on the home page |
+| `media/home/cover.mp4` | The video at the top of the home page (keep this name) |
+
+In each product or works folder:
+
+- Photos: `.jpg`, `.png` or `.webp`. Clips: `.mp4` (short silent loops).
+- `cover.jpg` (optional) is the picture on the home page card; otherwise the first photo is used.
+- `captions.txt` (optional) sets the order and the words under each picture, one line per file:
+  `file name | title | caption`. Files not listed come after, titled from their file name
+  (`glaze-tests.jpg` shows as "Glaze tests").
+
+**On GitHub, in the browser:** open the folder, then *Add file → Upload files*
+(or click a file, then the bin icon to delete it), and *Commit changes*. A
+GitHub Action (`.github/workflows/media.yml`) then shrinks big phone photos to
+web size, makes clips silent and small, adds a still for each clip, and
+updates `data/media.js`, the list the site reads. It takes about a minute.
+To replace a picture, upload a file with the same name.
+
+**By hand:** after changing files, run `node tools/build-media.mjs`.
+
 ## The configurator
 
 A static website where customers design a 3D-printed ceramic Muqarnas
@@ -64,7 +93,8 @@ It can be hosted as-is on GitHub Pages, Netlify, Cloudflare Pages or any web hos
 
 | File | What to change there |
 | --- | --- |
-| `data/works.js` | The Works page: photos, short looping clips and YouTube/Vimeo films, newest first. Put files in `media/works/`. The home page shows the first four. |
+| `media/` | Photos and clips (see "Changing photos and clips"). `data/media.js` is made from it. |
+| `data/works.js` | Placeholders for the Works page until `media/works/` has files, and YouTube/Vimeo films. |
 | `data/profiles.js` | The profiles. One entry per profile; add, remove or disable profiles here. |
 | `js/config.js` | Frequency and size limits, clays, glazes, every price input, site copy, the order email (order requests go to `ORDER_EMAIL`). |
 | `js/geometry.js` | The pendant generator (pattern rings, mapping onto the profile, stepped cells, top collar). |
