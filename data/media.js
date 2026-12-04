@@ -36,26 +36,34 @@ export const PRODUCT_MEDIA = {
     ],
     "cover": "media/products/babel-in-bloom/babel-in-bloom-tower.jpg"
   },
-  "muqarnas": {
+  "pendant-light-muqarnas": {
     "items": [
       {
+        "kind": "photo",
+        "image": "media/products/pendant-light-muqarnas/cover.jpg",
+        "title": "Pendant light Muqarnas",
+        "caption": "",
+        "alt": "Pendant light Muqarnas",
+        "lead": true
+      },
+      {
         "kind": "clip",
-        "clip": "media/products/muqarnas/lit-from-below.mp4",
-        "poster": "media/products/muqarnas/lit-from-below.jpg",
+        "clip": "media/products/pendant-light-muqarnas/lit-from-below.mp4",
+        "poster": "media/products/pendant-light-muqarnas/lit-from-below.jpg",
         "title": "Lit from below",
         "caption": "Glazed porcelain, the cells catching the light",
         "alt": "Lit from below: Glazed porcelain, the cells catching the light"
       },
       {
         "kind": "clip",
-        "clip": "media/products/muqarnas/printing.mp4",
-        "poster": "media/products/muqarnas/printing.jpg",
+        "clip": "media/products/pendant-light-muqarnas/printing.mp4",
+        "poster": "media/products/pendant-light-muqarnas/printing.jpg",
         "title": "Printing the shade",
         "caption": "Clay printer, layer by layer",
         "alt": "Printing the shade: Clay printer, layer by layer"
       }
     ],
-    "cover": "media/products/muqarnas/lit-from-below.jpg"
+    "cover": "media/products/pendant-light-muqarnas/cover.jpg"
   }
 };
 

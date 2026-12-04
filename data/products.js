@@ -18,9 +18,9 @@ import { PRODUCT_MEDIA } from "./media.js";
 
 export const PRODUCTS = [
   {
-    id: "muqarnas",
-    name: "Muqarnas pendant light",
-    href: "products/muqarnas-pendant-light.html",
+    id: "pendant-light-muqarnas",
+    name: "Pendant light Muqarnas",
+    href: "products/pendant-light-muqarnas.html",
     tagline: "A stepped Muqarnas shade, printed in porcelain or terracotta. Choose the profile, pattern, size, clay and glaze.",
   },
   {

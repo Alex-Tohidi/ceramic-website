@@ -6,8 +6,8 @@ The studio site has two halves:
 
 - **Products** (`data/products.js`): pieces anyone can design and order, each
   with its own configurator, live price and its own photographs and films,
-  shown under the configurator. Now: the Muqarnas pendant light
-  (`products/muqarnas-pendant-light.html`) and Babel in Bloom
+  shown under the configurator. Now: the Pendant light Muqarnas
+  (`products/pendant-light-muqarnas.html`) and Babel in Bloom
   (`products/babel-in-bloom.html`). Add a product by adding an entry there.
 - **Works** (`works.html`, `data/works.js`): one-of-a-kind art pieces, made to
   commission and not sold as products. Slots are placeholders until photographs
@@ -37,7 +37,7 @@ and the site follows; no code to edit.
 
 | Folder | Where it shows |
 | --- | --- |
-| `media/products/muqarnas/` | Under the Muqarnas pendant configurator, and its home page card |
+| `media/products/pendant-light-muqarnas/` | Under the Muqarnas pendant configurator, and its home page card |
 | `media/products/babel-in-bloom/` | Under the Babel in Bloom configurator, and its home page card |
 | `media/works/` | The Works page (one-of-a-kind pieces), first four on the home page |
 | `media/home/cover.mp4` | The video at the top of the home page (keep this name) |

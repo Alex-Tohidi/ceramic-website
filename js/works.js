@@ -51,7 +51,7 @@ function media(w, base) {
 export function renderWorks(el, { limit = Infinity, base = "", items: list = WORKS, grid = limit === Infinity } = {}) {
   const items = list.slice(0, limit);
   el.innerHTML = items.map((w, i) => `
-    <figure class="work ${w.size && grid ? `work-${w.size}` : ""} kind-${w.kind}">
+    <figure class="work ${w.size && grid ? `work-${w.size}` : ""} ${w.lead ? "work-lead" : ""} kind-${w.kind}">
       ${media(w, base)}
       <figcaption><span class="label">${String(i + 1).padStart(2, "0")}</span> ${esc(w.title)}${w.year ? `, ${esc(w.year)}` : ""}
         ${w.caption ? `<span class="work-caption">${esc(w.caption)}</span>` : ""}</figcaption>

@@ -8,8 +8,9 @@
 // In each folder:
 //   - photos: .jpg .jpeg .png .webp      clips: .mp4 (short, silent loops)
 //   - a clip's still: the same name as the clip, as .jpg (shown before it plays)
-//   - "cover.jpg" (optional): the picture on the home page card; otherwise the
-//     first photo is used
+//   - "cover.jpg" (optional): the picture on the home page card, and the first,
+//     larger picture on the product page; otherwise the card uses the first
+//     photo
 //   - captions.txt (optional): one line per file, in the order to show them:
 //         lit-from-below.mp4 | Lit from below | Glazed porcelain, lit
 //     file name | title | caption. Files not listed come after, by name,
@@ -30,6 +31,9 @@ const titleFrom = (file) => {
   return s ? s[0].toUpperCase() + s.slice(1) : file;
 };
 
+// a cover with no line in captions.txt is titled with the product's name
+const coverTitle = (rel) => titleFrom(basename(rel));
+
 function readCaptions(dir) {
   const f = join(dir, "captions.txt");
   if (!existsSync(f)) return [];
@@ -48,25 +52,26 @@ function scan(rel) {
   const stills = new Set(clips.map((c) => [".jpg", ".jpeg", ".png", ".webp"].map((e) => basename(c, extname(c)) + e).find((s) => has.has(s))).filter(Boolean));
   const shown = files.filter((f) => {
     const e = extname(f).toLowerCase();
-    if (/^cover\.(jpe?g|png|webp)$/i.test(f)) return false;
     return CLIP.has(e) || (PHOTO.has(e) && !stills.has(f));
   });
   const caps = readCaptions(dir);
   const listed = caps.map((c) => c.file).filter((f) => shown.includes(f));
-  const order = [...listed, ...shown.filter((f) => !listed.includes(f)).sort()];
+  // the cover leads, unless captions.txt places it elsewhere
+  const coverFile = files.find((f) => /^cover\.(jpe?g|png|webp)$/i.test(f));
+  const rest = shown.filter((f) => !listed.includes(f) && f !== coverFile).sort();
+  const order = coverFile && !listed.includes(coverFile) ? [coverFile, ...listed, ...rest] : [...listed, ...rest];
   const items = order.map((f) => {
     const c = caps.find((x) => x.file === f) ?? {};
     const path = `${rel}/${f}`;
-    const title = c.title || titleFrom(f);
+    const title = c.title || (f === coverFile ? coverTitle(rel) : titleFrom(f));
     const caption = c.caption || "";
     const item = { title, caption, alt: caption ? `${title}: ${caption}` : title };
     if (CLIP.has(extname(f).toLowerCase())) {
       const still = [...stills].find((s) => basename(s, extname(s)) === basename(f, extname(f)));
       return { kind: "clip", clip: path, ...(still ? { poster: `${rel}/${still}` } : {}), ...item };
     }
-    return { kind: "photo", image: path, ...item };
+    return { kind: "photo", image: path, ...item, ...(f === coverFile ? { lead: true } : {}) };
   });
-  const coverFile = files.find((f) => /^cover\.(jpe?g|png|webp)$/i.test(f));
   const first = items[0] && (items[0].image ?? items[0].poster);
   return { items, cover: coverFile ? `${rel}/${coverFile}` : first ?? null };
 }
