@@ -1,0 +1,8 @@
+# One line per file, in the order to show them: file name | title | caption
+on-site-1.jpg | On site |
+on-site-2.jpg | On site |
+on-site-3.jpg | On site |
+model-building.jpg | Building the model |
+earth-model.jpg | Earth model |
+earth-model-2.jpg | Earth model |
+design-concept.jpg | Design concept |

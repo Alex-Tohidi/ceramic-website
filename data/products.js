@@ -29,7 +29,13 @@ export const PRODUCTS = [
     href: "products/babel-in-bloom.html",
     tagline: "A porcelain tower of stepped levels cut with arched openings, glazed like snow on a mountain. Choose the frequency, diameter, height, glaze and light.",
   },
-  { id: "product-3", name: "Next product", soon: true, tagline: "Coming soon." },
+  {
+    id: "candle-holder",
+    name: "Candle holder",
+    href: "products/candle-holder.html",
+    tagline: "Printed in clay and lit from inside, it throws its pattern of light around the room. Configurator to come.",
+    cta: "See it →",
+  },
 ];
 
 // attach each product's photos and clips from its media folder

@@ -1,3 +1,5 @@
 # One line per file, in the order to show them: file name | title | caption
 printed-layers.jpg | Printed layers | A wall printed in concrete, each layer following the toolpath
 printed-walls.jpg | On the print bed | Printed wall elements in the UNSW lab
+robot-printing.jpg | The robot at work | An ABB robot printing a wall
+printed-wall-from-above.jpg | From above | The printed wall on the bed

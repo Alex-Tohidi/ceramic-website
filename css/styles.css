@@ -496,3 +496,5 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
 .arch-media { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .arch-media .work-media { aspect-ratio: 3 / 4; }
 .arch-project .crumbs { padding: 0; margin: 0; }
+.arch-cover { margin: 0 0 24px; }
+.arch-cover img { display: block; width: 100%; aspect-ratio: 21 / 8; object-fit: cover; background: var(--viewer-flat); }
