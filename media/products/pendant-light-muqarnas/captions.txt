@@ -1,4 +1,5 @@
 # One line per file, in the order to show them: file name | title | caption
 # Files not listed here are shown after these, titled from their file name.
+cover.jpg | Pendant light Muqarnas |
 lit-from-below.mp4 | Lit from below | Glazed porcelain, the cells catching the light
 printing.mp4 | Printing the shade | Clay printer, layer by layer

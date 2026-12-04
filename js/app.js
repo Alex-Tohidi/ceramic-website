@@ -24,7 +24,7 @@ const state = {
 };
 
 // ------------------------------------------------------------ static copy
-for (const id of ["variability-preview", "variability-checkout"]) $(id).textContent = COPY.variability;
+for (const id of ["variability-checkout"]) $(id).textContent = COPY.variability;
 $("shipping").textContent = COPY.shipping;
 
 // --------------------------------------------------------------- profiles
@@ -383,10 +383,10 @@ $("add").addEventListener("click", () => {
   const s = current.model.stats;
   basket.add({
     code: designCode(),
-    title: "Muqarnas pendant light",
+    title: "Pendant light Muqarnas",
     price: roundPrice(current.pb.total),
     thumb: thumbnail(),
-    href: `products/muqarnas-pendant-light.html`,
+    href: `products/pendant-light-muqarnas.html`,
     specs: [
       `${state.profile.name} profile`,
       `Frequency ${state.frequency}`,

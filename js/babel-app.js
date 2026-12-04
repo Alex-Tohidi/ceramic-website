@@ -24,7 +24,7 @@ const PHI = L.height.minPerDiameter;
 const minHeight = (d) => Math.ceil((d * PHI) / L.height.step) * L.height.step;
 const heightOf = () => state.height ?? minHeight(state.diameter);
 
-for (const id of ["variability-preview", "variability-checkout"]) $(id).textContent = BABEL_COPY.variability;
+for (const id of ["variability-checkout"]) $(id).textContent = BABEL_COPY.variability;
 $("shipping").textContent = BABEL_COPY.shipping;
 $("timeline").textContent = BABEL_COPY.timeline;
 

@@ -30,7 +30,10 @@ export const basket = {
   count: () => items.reduce((s, i) => s + i.qty, 0),
   subtotal: () => items.reduce((s, i) => s + i.qty * i.price, 0),
   add(item) {
-    const same = items.find((i) => i.code === item.code);
+    // the product page's request box (js/product-template.js), if filled in
+    const request = document.getElementById("special-request")?.value.trim().slice(0, 1000);
+    if (request) item = { ...item, request, specs: [...item.specs, `Your request: ${request}`] };
+    const same = items.find((i) => i.code === item.code && (i.request ?? "") === (request ?? ""));
     if (same) same.qty += 1;
     else items.push({ ...item, id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, qty: 1 });
     write();

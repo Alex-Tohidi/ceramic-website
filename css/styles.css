@@ -455,3 +455,27 @@ dialog pre {
   .footer-au { justify-self: start; }
   .glaze-mode { grid-template-columns: 1fr; }
 }
+
+/* ------------------------------------------------ shared product parts */
+
+.render-note {
+  margin: 10px 0 0; padding: 10px 12px; max-width: 60ch;
+  font-size: 13px; color: var(--muted); background: var(--bg);
+  border-left: 2px solid var(--line);
+}
+.request-box { margin: 0 0 18px; }
+.request-box label { display: block; font-weight: 500; margin-bottom: 6px; }
+.request-box .optional { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 6px; }
+.request-box textarea {
+  display: block; width: 100%; box-sizing: border-box; resize: vertical; min-height: 76px;
+  padding: 10px 12px; font: inherit; font-size: 14px; color: inherit;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.request-box textarea:focus { outline: 1px solid var(--ink); outline-offset: 1px; }
+.request-box .small { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+
+@media (min-width: 700px) {
+  .product-media .work-lead { grid-column: span 2; }
+  .product-media .work-lead .work-media { aspect-ratio: 16 / 9; }
+}
+.product-media .work-lead img { object-fit: cover; }
