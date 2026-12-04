@@ -304,7 +304,7 @@ input[type="range"] { width: 100%; accent-color: var(--ink); }
 button.work-media { cursor: zoom-in; }
 button.work-media.play { cursor: pointer; }
 .work-media img, .work-media video, .work-media iframe {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; display: block;
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border: 0; display: block;
 }
 .work-media.photo-slot { display: grid; place-items: center; }
 .work-media .badge {
@@ -339,7 +339,13 @@ button.work-media.play { cursor: pointer; }
 .work-viewer {
   max-width: min(1400px, 96vw); width: auto; padding: 0; background: #000; border: 0;
 }
-.work-viewer img { display: block; max-width: 96vw; max-height: 90vh; object-fit: contain; }
+.work-viewer .stage {
+  width: min(92vw, 1280px); height: min(86vh, 900px);
+  position: relative; background: #000;
+}
+.work-viewer .stage img, .work-viewer .stage video {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; background: #000;
+}
 .work-viewer .close {
   position: absolute; right: 8px; top: 8px; width: 36px; height: 36px; border: 0; cursor: pointer;
   background: rgba(18, 17, 15, 0.7); color: var(--ink); font-size: 22px; line-height: 1;
@@ -351,7 +357,7 @@ button.work-media.play { cursor: pointer; }
   text-decoration: none; background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); padding: 0 24px 0 0; overflow: hidden;
 }
-.product img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--viewer-flat); }
+.product img { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--viewer-flat); }
 .product > div { padding: 24px 0; }
 .product-name { font-size: calc(24px * var(--display-scale)); }
 .product p { color: var(--muted); }
@@ -476,6 +482,6 @@ dialog pre {
 
 @media (min-width: 700px) {
   .product-media .work-lead { grid-column: span 2; }
-  .product-media .work-lead .work-media { aspect-ratio: 16 / 9; }
+  .product-media .work-lead .work-media { aspect-ratio: auto; min-height: 240px; }
 }
-.product-media .work-lead img { object-fit: cover; }
+button.work-media[data-zoom-clip] { cursor: zoom-in; }
