@@ -36,6 +36,102 @@ export const PRODUCT_MEDIA = {
     ],
     "cover": "media/products/babel-in-bloom/babel-in-bloom-tower.jpg"
   },
+  "candle-holder": {
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/20250924_192914.jpg",
+        "title": "Candle holder",
+        "caption": "Lit from inside",
+        "alt": "Candle holder: Lit from inside"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/20250924_192956.jpg",
+        "title": "Candle holder",
+        "caption": "",
+        "alt": "Candle holder"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/20250924_193059.jpg",
+        "title": "Candle holder",
+        "caption": "",
+        "alt": "Candle holder"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/20250924_193554.jpg",
+        "title": "Candle holder",
+        "caption": "",
+        "alt": "Candle holder"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/20260424_012524.jpg",
+        "title": "Lit, from above",
+        "caption": "",
+        "alt": "Lit, from above"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/20260424_012542.jpg",
+        "title": "Lit, from above",
+        "caption": "",
+        "alt": "Lit, from above"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/20260424_012715.jpg",
+        "title": "Lit, from above",
+        "caption": "",
+        "alt": "Lit, from above"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/20260424_012748.jpg",
+        "title": "Lit, from above",
+        "caption": "",
+        "alt": "Lit, from above"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/20260327_030611.jpg",
+        "title": "Light on the wall",
+        "caption": "",
+        "alt": "Light on the wall"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/20260520_005815.jpg",
+        "title": "Towers",
+        "caption": "",
+        "alt": "Towers"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/20260520_005830.jpg",
+        "title": "Towers, lit",
+        "caption": "",
+        "alt": "Towers, lit"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/20260520_005847.jpg",
+        "title": "Towers, lit",
+        "caption": "",
+        "alt": "Towers, lit"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/20260521_141805.jpg",
+        "title": "Before firing",
+        "caption": "",
+        "alt": "Before firing"
+      }
+    ],
+    "cover": "media/products/candle-holder/20250924_192914.jpg"
+  },
   "pendant-light-muqarnas": {
     "items": [
       {
@@ -61,15 +157,251 @@ export const PRODUCT_MEDIA = {
         "title": "Printing the shade",
         "caption": "Clay printer, layer by layer",
         "alt": "Printing the shade: Clay printer, layer by layer"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/pendant-light-muqarnas/lit-glow.jpg",
+        "title": "Lit, from below",
+        "caption": "The glow through the cells",
+        "alt": "Lit, from below: The glow through the cells"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/pendant-light-muqarnas/on-the-printer.jpg",
+        "title": "On the printer",
+        "caption": "Printed in dark clay",
+        "alt": "On the printer: Printed in dark clay"
       }
     ],
     "cover": "media/products/pendant-light-muqarnas/cover.jpg"
   }
 };
 
-export const WORKS_MEDIA = [];
+export const WORKS_MEDIA = [
+  {
+    "kind": "photo",
+    "image": "media/works/20260522_143544.jpg",
+    "title": "Planters",
+    "caption": "",
+    "alt": "Planters"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20260409_232136.jpg",
+    "title": "Lit tiers",
+    "caption": "",
+    "alt": "Lit tiers"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20260211_102117.jpg",
+    "title": "Green ribbed vase",
+    "caption": "",
+    "alt": "Green ribbed vase"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20260211_102016.jpg",
+    "title": "Tall vase with reeds",
+    "caption": "",
+    "alt": "Tall vase with reeds"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20260211_094526.jpg",
+    "title": "Vase with reeds",
+    "caption": "",
+    "alt": "Vase with reeds"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20251210_133252.jpg",
+    "title": "Large glazed vessel",
+    "caption": "",
+    "alt": "Large glazed vessel"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20251203_115627.jpg",
+    "title": "In the kiln",
+    "caption": "",
+    "alt": "In the kiln"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20251129_181134.jpg",
+    "title": "Terracotta vessels",
+    "caption": "",
+    "alt": "Terracotta vessels"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/IMG-20251018-WA0030.jpg",
+    "title": "Planter in flower",
+    "caption": "",
+    "alt": "Planter in flower"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20251009_135129.jpg",
+    "title": "Looped terracotta bowl",
+    "caption": "",
+    "alt": "Looped terracotta bowl"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20251009_125243.jpg",
+    "title": "Twisted column",
+    "caption": "",
+    "alt": "Twisted column"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20251008_224800.jpg",
+    "title": "Looped vessel",
+    "caption": "",
+    "alt": "Looped vessel"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20250409_203009.jpg",
+    "title": "Tall vessel and wall piece",
+    "caption": "",
+    "alt": "Tall vessel and wall piece"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20250407_202444.jpg",
+    "title": "Tall vessel with medallions",
+    "caption": "",
+    "alt": "Tall vessel with medallions"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20250325_112944.jpg",
+    "title": "Wall pieces",
+    "caption": "",
+    "alt": "Wall pieces"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20240826_121529.jpg",
+    "title": "Pieces in the garden",
+    "caption": "",
+    "alt": "Pieces in the garden"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20240809_204126.jpg",
+    "title": "Tall ribbed vessels",
+    "caption": "",
+    "alt": "Tall ribbed vessels"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20240726_130648.jpg",
+    "title": "Twisted terracotta columns",
+    "caption": "",
+    "alt": "Twisted terracotta columns"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20240626_102334.jpg",
+    "title": "Stacked green forms",
+    "caption": "",
+    "alt": "Stacked green forms"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/20240606_162433.jpg",
+    "title": "Glazed bowl",
+    "caption": "",
+    "alt": "Glazed bowl"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/IMG_20240505_155221_791.jpg",
+    "title": "Lit star vessel",
+    "caption": "",
+    "alt": "Lit star vessel"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/Other.jpg",
+    "title": "Vase and wall piece",
+    "caption": "",
+    "alt": "Vase and wall piece"
+  },
+  {
+    "kind": "photo",
+    "image": "media/works/dddc888e-267c-4475-9229-6ceaaa4fa4fc.jpg",
+    "title": "Green column",
+    "caption": "",
+    "alt": "Green column"
+  }
+];
 
 export const ARCHITECTURE = [
+  {
+    "id": "ceramic-domes",
+    "title": "Ceramic Domes",
+    "subtitle": "3D-printed terracotta for building",
+    "paragraphs": [
+      "Domes, arches and facade pieces 3D-printed in terracotta. Description to come."
+    ],
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/architecture/ceramic-domes/dome.jpg",
+        "title": "Dome",
+        "caption": "Printed terracotta",
+        "alt": "Dome: Printed terracotta"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/ceramic-domes/domes-and-arches.jpg",
+        "title": "Domes and arches",
+        "caption": "",
+        "alt": "Domes and arches"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/ceramic-domes/ceramic-facade.jpg",
+        "title": "Ceramic facade",
+        "caption": "900 × 1120 mm",
+        "alt": "Ceramic facade: 900 × 1120 mm"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/ceramic-domes/lattice-tile.jpg",
+        "title": "Lattice tile",
+        "caption": "",
+        "alt": "Lattice tile"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/ceramic-domes/glazed-tile.jpg",
+        "title": "Glazed tile",
+        "caption": "",
+        "alt": "Glazed tile"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/ceramic-domes/exhibition-1.jpg",
+        "title": "On show",
+        "caption": "",
+        "alt": "On show"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/ceramic-domes/exhibition-2.jpg",
+        "title": "On show",
+        "caption": "",
+        "alt": "On show"
+      }
+    ],
+    "cover": "media/architecture/ceramic-domes/dome.jpg"
+  },
   {
     "id": "concrete-3d-printing",
     "title": "Concrete 3D Printing",
@@ -93,6 +425,20 @@ export const ARCHITECTURE = [
         "title": "On the print bed",
         "caption": "Printed wall elements in the UNSW lab",
         "alt": "On the print bed: Printed wall elements in the UNSW lab"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/concrete-3d-printing/robot-printing.jpg",
+        "title": "The robot at work",
+        "caption": "An ABB robot printing a wall",
+        "alt": "The robot at work: An ABB robot printing a wall"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/concrete-3d-printing/printed-wall-from-above.jpg",
+        "title": "From above",
+        "caption": "The printed wall on the bed",
+        "alt": "From above: The printed wall on the bed"
       }
     ],
     "cover": "media/architecture/concrete-3d-printing/printed-layers.jpg"
@@ -165,5 +511,67 @@ export const ARCHITECTURE = [
       }
     ],
     "cover": "media/architecture/many-little-hands/clay-hands.jpg"
+  },
+  {
+    "id": "super-adobe",
+    "title": "Super Adobe",
+    "subtitle": "Building with earth",
+    "paragraphs": [
+      "Earth-filled domes and walls, from models to the site. Description to come."
+    ],
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/on-site-1.jpg",
+        "title": "On site",
+        "caption": "",
+        "alt": "On site"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/on-site-2.jpg",
+        "title": "On site",
+        "caption": "",
+        "alt": "On site"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/on-site-3.jpg",
+        "title": "On site",
+        "caption": "",
+        "alt": "On site"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/model-building.jpg",
+        "title": "Building the model",
+        "caption": "",
+        "alt": "Building the model"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/earth-model.jpg",
+        "title": "Earth model",
+        "caption": "",
+        "alt": "Earth model"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/earth-model-2.jpg",
+        "title": "Earth model",
+        "caption": "",
+        "alt": "Earth model"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/design-concept.jpg",
+        "title": "Design concept",
+        "caption": "",
+        "alt": "Design concept"
+      }
+    ],
+    "cover": "media/architecture/super-adobe/on-site-1.jpg"
   }
 ];
+
+export const ARCHITECTURE_COVER = "media/architecture/cover.jpg";

@@ -1,0 +1,8 @@
+# One line per file, in the order to show them: file name | title | caption
+dome.jpg | Dome | Printed terracotta
+domes-and-arches.jpg | Domes and arches |
+ceramic-facade.jpg | Ceramic facade | 900 × 1120 mm
+lattice-tile.jpg | Lattice tile |
+glazed-tile.jpg | Glazed tile |
+exhibition-1.jpg | On show |
+exhibition-2.jpg | On show |

@@ -7,7 +7,8 @@
 //   media/architecture/<project>/  one Architecture project each: its photos
 //                                  and clips, and about.txt (first line the
 //                                  name, second line a subtitle, then the
-//                                  text, paragraphs split by a blank line)
+//                                  text, paragraphs split by a blank line);
+//                                  media/architecture/cover.jpg heads the page
 //
 // In each folder:
 //   - photos: .jpg .jpeg .png .webp      clips: .mp4 (short, silent loops)
@@ -100,6 +101,8 @@ function readAbout(dir, id) {
   return { title, subtitle, paragraphs };
 }
 const architecture = [];
+// media/architecture/cover.jpg (optional): the picture at the top of the page
+const archCover = ["jpg", "jpeg", "png", "webp"].map((e) => `media/architecture/cover.${e}`).find((f) => existsSync(join(ROOT, f))) ?? null;
 const adir = join(ROOT, "media/architecture");
 if (existsSync(adir)) {
   for (const id of readdirSync(adir).filter((d) => statSync(join(adir, d)).isDirectory()).sort()) {
@@ -116,6 +119,8 @@ export const PRODUCT_MEDIA = ${JSON.stringify(products, null, 2)};
 export const WORKS_MEDIA = ${JSON.stringify(works, null, 2)};
 
 export const ARCHITECTURE = ${JSON.stringify(architecture, null, 2)};
+
+export const ARCHITECTURE_COVER = ${JSON.stringify(archCover)};
 `;
 const target = join(ROOT, "data/media.js");
 const before = existsSync(target) ? readFileSync(target, "utf8") : "";

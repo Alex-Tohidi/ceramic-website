@@ -5,12 +5,18 @@
 
 import "./site.js";
 import { renderWorks } from "./works.js";
-import { ARCHITECTURE } from "../data/media.js";
+import { ARCHITECTURE, ARCHITECTURE_COVER } from "../data/media.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const link = (p) => `architecture-project.html?p=${encodeURIComponent(p.id)}`;
 
 const list = document.getElementById("arch-projects");
+if (list && ARCHITECTURE_COVER) {
+  const fig = document.createElement("figure");
+  fig.className = "arch-cover";
+  fig.innerHTML = `<img src="${esc(ARCHITECTURE_COVER)}" alt="Earthen buildings and windcatchers" />`;
+  list.before(fig);
+}
 if (list) {
   list.innerHTML = ARCHITECTURE.length
     ? ARCHITECTURE.map((p) => `<a class="product" href="${link(p)}">
