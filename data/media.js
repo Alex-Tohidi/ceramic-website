@@ -109,19 +109,61 @@ export const ARCHITECTURE = [
     "items": [
       {
         "kind": "photo",
-        "image": "media/architecture/many-little-hands/clay-dome.jpg",
-        "title": "The dome",
-        "caption": "A domed earthen home, built in clay",
-        "alt": "The dome: A domed earthen home, built in clay"
-      },
-      {
-        "kind": "photo",
         "image": "media/architecture/many-little-hands/clay-hands.jpg",
         "title": "Many little hands",
         "caption": "The students' own hands, modelled in clay",
         "alt": "Many little hands: The students' own hands, modelled in clay"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/many-little-hands/hands-together.jpg",
+        "title": "Hands together",
+        "caption": "My hand and the students' hands, covered in clay",
+        "alt": "Hands together: My hand and the students' hands, covered in clay"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/many-little-hands/building-the-dome.jpg",
+        "title": "Building the dome",
+        "caption": "Small hands laying clay blocks",
+        "alt": "Building the dome: Small hands laying clay blocks"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/many-little-hands/shaping-the-dome.jpg",
+        "title": "Shaping the dome",
+        "caption": "Working on the dome together",
+        "alt": "Shaping the dome: Working on the dome together"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/many-little-hands/at-the-tables.jpg",
+        "title": "At the tables",
+        "caption": "Each student modelling their own piece",
+        "alt": "At the tables: Each student modelling their own piece"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/many-little-hands/working-together.jpg",
+        "title": "Working together",
+        "caption": "Shaping clay side by side",
+        "alt": "Working together: Shaping clay side by side"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/many-little-hands/the-workshop.jpg",
+        "title": "The workshop",
+        "caption": "38 students building with clay",
+        "alt": "The workshop: 38 students building with clay"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/many-little-hands/clay-dome.jpg",
+        "title": "The dome",
+        "caption": "A domed earthen home, built in clay",
+        "alt": "The dome: A domed earthen home, built in clay"
       }
     ],
-    "cover": "media/architecture/many-little-hands/clay-dome.jpg"
+    "cover": "media/architecture/many-little-hands/clay-hands.jpg"
   }
 ];
