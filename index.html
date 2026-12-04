@@ -33,9 +33,19 @@
         <p class="hero-actions"><a class="btn" href="#products">See the products</a> <a class="btn ghost" href="#works">One-of-a-kind works</a></p>
       </div>
       <figure class="hero-image hero-cover">
-        <video autoplay muted loop playsinline preload="auto" poster="media/home/cover.jpg" aria-label="A 3D-printed, glazed ceramic vessel turning slowly">
-          <source src="media/home/cover.mp4" type="video/mp4" />
-        </video>
+        <!-- Transparent cover (WebM with alpha) where the browser can show it;
+             Safari and iPhone get the version on a dark background. -->
+        <video id="cover" autoplay muted loop playsinline preload="auto" aria-label="A 3D-printed, glazed ceramic vessel turning slowly"></video>
+        <script>
+          (() => {
+            const v = document.getElementById("cover");
+            const ua = navigator.userAgent;
+            const safari = /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox|Android/.test(ua);
+            const alpha = !safari && v.canPlayType('video/webm; codecs="vp09.00.10.08"');
+            v.poster = alpha ? "media/home/cover.webp" : "media/home/cover.jpg";
+            v.src = alpha ? "media/home/cover.webm" : "media/home/cover.mp4";
+          })();
+        </script>
         <figcaption>3D-printed in clay, glazed and fired in the studio.</figcaption>
       </figure>
     </section>
