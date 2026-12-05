@@ -498,3 +498,28 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
 .arch-project .crumbs { padding: 0; margin: 0; }
 .arch-cover { margin: 0 0 24px; }
 .arch-cover img { display: block; width: 100%; aspect-ratio: 21 / 8; object-fit: cover; background: var(--viewer-flat); }
+
+/* ---------------------------------------------------- works collections */
+
+.chapters { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; margin: -8px 0 28px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.chapters .label { color: var(--muted); margin-right: 4px; }
+.chapters a { text-decoration: none; font-family: var(--font-display); font-size: 21px; color: var(--ink); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+.chapters a:hover, .chapters a:focus-visible { border-color: var(--ink); }
+.chapter-no { font-family: var(--font-label); font-size: var(--label-size); letter-spacing: var(--label-track); color: var(--muted); margin-right: 10px; }
+.collection { margin-top: 96px; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+.collection-head { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 40px; align-items: start; margin-bottom: 32px; }
+.collection-head .chapter-no { font-family: var(--font-display); font-size: 44px; letter-spacing: 0; line-height: 1; color: var(--muted); margin: 0; }
+.collection-head h2 { font-size: calc(30px * var(--display-scale)); margin: 0; line-height: 1.05; }
+.collection-text { color: var(--muted); font-size: 15.5px; max-width: 60ch; }
+.collection-text p { margin: 0 0 12px; }
+.collection-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.collection-grid .work-media { aspect-ratio: 4 / 5; }
+.lead-wide .work:first-child { grid-column: span 2; }
+.lead-wide .work:first-child .work-media { aspect-ratio: 8 / 5; }
+@media (max-width: 860px) {
+  .collection-head { grid-template-columns: 1fr; gap: 12px; }
+  .collection-head .chapter-no { font-size: 32px; }
+  .collection { margin-top: 64px; }
+  .lead-wide .work:first-child { grid-column: auto; }
+  .lead-wide .work:first-child .work-media { aspect-ratio: 4 / 5; }
+}

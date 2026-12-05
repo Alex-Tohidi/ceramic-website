@@ -4,6 +4,9 @@
 //   media/products/<product id>/   photos and clips under that product's
 //                                  configurator (ids are in data/products.js)
 //   media/works/                   the Works page (one-of-a-kind pieces)
+//   media/works/<collection>/      a collection on the Works page: its photos,
+//                                  and about.txt as for architecture below;
+//                                  media/works/order.txt sets their order
 //   media/architecture/<project>/  one Architecture project each: its photos
 //                                  and clips, and about.txt (first line the
 //                                  name, second line a subtitle, then the
@@ -90,6 +93,22 @@ if (existsSync(pdir)) {
 }
 const works = scan("media/works").items;
 
+// Works collections: media/works/<collection>/ each, with about.txt like an
+// architecture project (shown under the main grid on the Works page)
+const worksCollections = [];
+const wdir = join(ROOT, "media/works");
+if (existsSync(wdir)) {
+  for (const id of readdirSync(wdir).filter((d) => statSync(join(wdir, d)).isDirectory()).sort()) {
+    const m = scan(`media/works/${id}`);
+    worksCollections.push({ id, ...readAbout(join(wdir, id), id), items: m.items, cover: m.cover });
+  }
+  // media/works/order.txt (optional): collection folder names, one a line
+  const of = join(wdir, "order.txt");
+  const order = existsSync(of) ? readFileSync(of, "utf8").split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#")) : [];
+  const rank = (id) => (order.includes(id) ? order.indexOf(id) : order.length);
+  worksCollections.sort((a, b) => rank(a.id) - rank(b.id));
+}
+
 // Architecture: one project per folder, in folder-name order
 function readAbout(dir, id) {
   const f = ["about.txt", ...(existsSync(dir) ? readdirSync(dir).filter((x) => /\.txt$/i.test(x) && x !== "captions.txt" && x !== "README.txt") : [])].map((x) => join(dir, x)).find(existsSync);
@@ -118,6 +137,8 @@ export const PRODUCT_MEDIA = ${JSON.stringify(products, null, 2)};
 
 export const WORKS_MEDIA = ${JSON.stringify(works, null, 2)};
 
+export const WORKS_COLLECTIONS = ${JSON.stringify(worksCollections, null, 2)};
+
 export const ARCHITECTURE = ${JSON.stringify(architecture, null, 2)};
 
 export const ARCHITECTURE_COVER = ${JSON.stringify(archCover)};
@@ -125,4 +146,4 @@ export const ARCHITECTURE_COVER = ${JSON.stringify(archCover)};
 const target = join(ROOT, "data/media.js");
 const before = existsSync(target) ? readFileSync(target, "utf8") : "";
 if (before !== out) writeFileSync(target, out);
-console.log(`data/media.js: ${Object.entries(products).map(([k, v]) => `${k} ${v.items.length}`).join(", ")}, works ${works.length}, architecture ${architecture.length}${before === out ? " (unchanged)" : ""}`);
+console.log(`data/media.js: ${Object.entries(products).map(([k, v]) => `${k} ${v.items.length}`).join(", ")}, works ${works.length} + ${worksCollections.length} collections, architecture ${architecture.length}${before === out ? " (unchanged)" : ""}`);

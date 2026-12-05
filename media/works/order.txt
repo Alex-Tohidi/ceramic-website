@@ -1,0 +1,4 @@
+# The order of the collections on the Works page, one folder name per line
+3d-printed-vessels
+woven-vessels
+handmade-ceramics

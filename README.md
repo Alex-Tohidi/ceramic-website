@@ -40,6 +40,7 @@ and the site follows; no code to edit.
 | `media/products/pendant-light-muqarnas/` | Under the Muqarnas pendant configurator, and its home page card |
 | `media/products/babel-in-bloom/` | Under the Babel in Bloom configurator, and its home page card |
 | `media/works/` | The Works page (one-of-a-kind pieces), first four on the home page |
+| `media/works/<collection>/` | A collection under the pieces on the Works page (3D printed vessels, Woven vessels, Handmade ceramics): its photos, and `about.txt` like an architecture project. `media/works/order.txt` sets their order |
 | `media/architecture/<project>/` | One project on the Architecture page each: its photos and clips, and `about.txt` (first line the name, second line a subtitle, then the text, with a blank line between paragraphs) |
 | `media/home/cover.mp4` | The video at the top of the home page (keep this name) |
 
