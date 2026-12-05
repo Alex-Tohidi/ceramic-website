@@ -1,0 +1,10 @@
+# One line per file, in the order to show them: file name | title | caption
+canopy-interior.jpg | Tree canopies | Sydney Airport competition: tree branches joining the structural nodes of the roof truss
+canopy-span.jpg | The canopy in elevation | The roof canopy along its length, carried on its trees
+printed-pavilion.jpg | Printed model | An experimental geometry, 3D-printed
+printed-in-hand.jpg | In the hand | A printed model of a ribbed shell
+ribbed-shell.jpg | Ribbed shell | Experimental geometry
+folded-cube.jpg | Folded rings | Experimental geometry
+terraced-landscape.jpg | Terraces | Experimental geometry
+printed-wave.jpg | Printed wave | A parametric surface, 3D-printed
+recursive-plates.jpg | Parametric objects in Dynamo | A visual tree data structure: the geometry is defined recursively, and the length of each plate is calculated so the plates never collide

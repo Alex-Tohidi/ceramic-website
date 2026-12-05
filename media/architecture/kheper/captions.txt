@@ -1,0 +1,8 @@
+# One line per file, in the order to show them: file name | title | caption
+lampshade-lit.jpg | Lampshade, lit | A lampshade designed with Kheper and printed on an HP Jet Fusion printer
+lampshade-outdoors.jpg | Lampshade in the sun | The same printed lampshade, with its shadow
+printed-detail.jpg | Printed detail | Nodes and struts of a printed Kheper geometry, close up
+printed-sphere.jpg | Printed sphere | A printed Kheper sphere in the hand
+torus-knots.jpg | Torus loops | Torus loops at two frequencies
+torus-ring.jpg | Torus lattice | A lattice wrapped on a torus
+torus-dome.jpg | Dome of loops | Torus loops laid over a dome

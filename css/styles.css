@@ -498,3 +498,80 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
 .arch-project .crumbs { padding: 0; margin: 0; }
 .arch-cover { margin: 0 0 24px; }
 .arch-cover img { display: block; width: 100%; aspect-ratio: 21 / 8; object-fit: cover; background: var(--viewer-flat); }
+.arch-group { margin-top: 48px; }
+.arch-group:first-of-type { margin-top: 0; }
+
+/* ---------------------------------------------------------------- about */
+
+.about { padding-top: 40px; }
+.about h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 24px; margin: 0; line-height: 1.15; }
+.about-intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; align-items: end; }
+.about-text { background: var(--bg); }
+.about-text h1 { font-size: clamp(48px, 7vw, 104px); line-height: 0.95; margin: 10px 0 0; }
+.about-lede { margin-top: 32px; max-width: 58ch; font-size: 17px; }
+.about-lede p { margin: 0 0 14px; }
+.about-lede p:first-child { font-family: var(--font-display); font-size: 25px; line-height: 1.35; }
+.about-figure { margin: 0; }
+.about-figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--viewer-flat); }
+.about-figure figcaption { font-size: 12px; color: var(--muted); padding-top: 8px; background: var(--bg); }
+
+.about-quote blockquote {
+  margin: 0; padding: 56px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.about-quote p {
+  margin: 0 auto; max-width: 30ch; text-align: center;
+  font: italic 400 clamp(28px, 3.6vw, 46px)/1.2 var(--font-display);
+}
+.about-quote p::before { content: "\201C"; }
+.about-quote p::after { content: "\201D"; }
+.about-story { columns: 2 32ch; column-gap: 56px; font-size: 16px; background: var(--bg); }
+.about-story p { margin: 0 0 14px; break-inside: avoid; }
+
+.about-practice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.about-practice article { background: var(--surface); border: 1px solid var(--line); padding: 24px; }
+.about-practice h3 { margin: 12px 0 10px; }
+.about-practice p { margin: 0; color: var(--muted); }
+
+/* career as the layers of a print: each role a bead of clay, newest on top */
+.strata { list-style: none; margin: 0; padding: 0; background: var(--bg); }
+.strata li {
+  display: grid; grid-template-columns: minmax(120px, 2fr) 7fr; gap: 32px; align-items: baseline;
+  padding: 20px 0; border-bottom: 1px solid var(--line); position: relative;
+}
+.strata li::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 6px; pointer-events: none;
+  background: repeating-linear-gradient(180deg, transparent 0 2px, var(--line) 2px 3px);
+  opacity: 0; transition: opacity 0.3s;
+}
+.strata li:hover::before { opacity: 1; }
+.strata-years { font: 400 clamp(26px, 3vw, 38px)/1 var(--font-display); color: var(--muted); font-variant-numeric: lining-nums; }
+.strata li:first-child .strata-years { color: var(--ink); }
+.strata h3 { font-size: 24px; }
+.strata-org { font: 11px var(--font-label); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--muted); margin-left: 8px; }
+.strata p { margin: 6px 0 0; color: var(--muted); max-width: 70ch; }
+
+.about-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+.about-columns > div { background: var(--bg); padding-bottom: 32px; }
+.about-list { list-style: none; margin: 0; padding: 0; }
+.about-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.about-list li strong { display: block; font-weight: 500; }
+.about-list li span { color: var(--muted); font-size: 14px; }
+
+.about-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0; background: var(--bg); }
+.about-links dd { margin: 6px 0 0; font-family: var(--font-display); font-size: 24px; }
+.about-links a { text-decoration: none; border-bottom: 1px solid var(--line); }
+.about-links a:hover { border-color: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-intro > *, .about-quote blockquote { animation: about-rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+  .about-figure { animation-delay: 0.15s; }
+  .about-quote blockquote { animation-delay: 0.3s; }
+  @keyframes about-rise { from { opacity: 0; transform: translateY(14px); } }
+}
+@media (max-width: 900px) {
+  .about-intro, .about-columns { grid-template-columns: 1fr; gap: 32px; }
+  .about-practice, .about-links { grid-template-columns: 1fr; }
+  .strata li { grid-template-columns: 1fr; gap: 6px; }
+  .strata-org { display: block; margin: 4px 0 0; }
+}
