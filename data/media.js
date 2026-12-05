@@ -667,7 +667,11 @@ export const ARCHITECTURE = [
     "title": "Super Adobe",
     "subtitle": "Building with earth",
     "paragraphs": [
-      "Earth-filled domes and walls, from models to the site. Description to come."
+      "Earth-filled domes and walls, from models to the site.",
+      "Vitis Vinifera is my own design, for the Everlasting Elegance competition in February 2025. It asks: can we 3D print homes and cities using local earth materials, blending past knowledge with digital fabrication, and bringing the best of the past into the future?",
+      "The design draws on the shape of a grape bunch and of each grape, hence the name Vitis Vinifera. Its boundary follows segments of the Fibonacci curve: two mirrored curves intersect to define the site. It is oriented so the sunset stays visible from the garden and from each of the Quarters, and the courtyard surrounds an existing path of trees.",
+      "Nader Khalili, an Iranian-American architect, pioneered the SuperAdobe system: long sandbag tubes filled with earth and stabilised with barbed wire, for durable, earthquake-resistant and low-cost buildings. Vitis Vinifera is heavily influenced by his work, which adapts easily to 3D printing. Domes, vaults and arches follow the earth's angle of repose; raw earth is the main material, and the soil excavated from the courtyard is used to build.",
+      "Inspired by termite nests, the building cools itself with natural ventilation: two wind catchers, placed and oriented by wind analysis, with more openings facing away from the hot winds."
     ],
     "items": [
       {
@@ -766,6 +770,77 @@ export const ARCHITECTURE = [
         "title": "Design concept",
         "caption": "",
         "alt": "Design concept"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/vitis-vinifera-looking-east.jpg",
+        "title": "Vitis Vinifera",
+        "caption": "Inward: a 3D view of the whole plan looking east, from outside the building towards the courtyard and its existing trees.",
+        "alt": "Vitis Vinifera: Inward: a 3D view of the whole plan looking east, from outside the building towards the courtyard and its existing trees."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/vitis-vinifera-floor-plan.jpg",
+        "title": "Floor plan",
+        "caption": "Spaces are tagged with letters, from 'A' at the gate, anticlockwise to 'R' for the gatekeeper's house: a metaphor for an ancient material and a journey back in time.",
+        "alt": "Floor plan: Spaces are tagged with letters, from 'A' at the gate, anticlockwise to 'R' for the gatekeeper's house: a metaphor for an ancient material and a journey back in time."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/vitis-vinifera-looking-west.jpg",
+        "title": "Looking west",
+        "caption": "Inward: the whole plan looking west. The courtyard is excavated by 50 cm, and the excavated soil is used to build.",
+        "alt": "Looking west: Inward: the whole plan looking west. The courtyard is excavated by 50 cm, and the excavated soil is used to build."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/vitis-vinifera-gate.jpg",
+        "title": "A: the gate",
+        "caption": "Outward, with the sun in the background. The design of the gate is indicative of the concept.",
+        "alt": "A: the gate: Outward, with the sun in the background. The design of the gate is indicative of the concept."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/vitis-vinifera-entrance.jpg",
+        "title": "B, C, D: entrance, entertainment and sun pod",
+        "caption": "Sunlight openings at the top of the main dome, an eyebrow over the sun-pod window, a hexagonal base beneath the main dome, a dome entrance and 3D printing contour lines.",
+        "alt": "B, C, D: entrance, entertainment and sun pod: Sunlight openings at the top of the main dome, an eyebrow over the sun-pod window, a hexagonal base beneath the main dome, a dome entrance and 3D printing contour lines."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/vitis-vinifera-dining-and-kitchen.jpg",
+        "title": "Dining room and kitchen",
+        "caption": "Outward. The wind catcher's openings are set by direction, the kitchen sits lower for natural cooling with earth, and the outdoor arches line up with their windows.",
+        "alt": "Dining room and kitchen: Outward. The wind catcher's openings are set by direction, the kitchen sits lower for natural cooling with earth, and the outdoor arches line up with their windows."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/vitis-vinifera-quarters.jpg",
+        "title": "Q: the Quarters",
+        "caption": "Outward. The columns always align with the openings of the pods, so they never block the view. A dome wraps around a rectangular space.",
+        "alt": "Q: the Quarters: Outward. The columns always align with the openings of the pods, so they never block the view. A dome wraps around a rectangular space."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/vitis-vinifera-quarters-plan.jpg",
+        "title": "Quarters, plan",
+        "caption": "Smaller domes for en-suites and walk-in wardrobes alternate between the larger Quarters domes, so bathroom services sit next to each other.",
+        "alt": "Quarters, plan: Smaller domes for en-suites and walk-in wardrobes alternate between the larger Quarters domes, so bathroom services sit next to each other."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/vitis-vinifera-domes-and-office.jpg",
+        "title": "Domes and office",
+        "caption": "Outward. The perforated wall at the back protects the parked cars from the northern sun.",
+        "alt": "Domes and office: Outward. The perforated wall at the back protects the parked cars from the northern sun."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/super-adobe/vitis-vinifera-printed-domes.jpg",
+        "title": "Printed domes",
+        "caption": "Domes 3D printed in clay: the experiments that informed the design.",
+        "alt": "Printed domes: Domes 3D printed in clay: the experiments that informed the design.",
+        "check": true
       }
     ],
     "cover": "media/architecture/super-adobe/on-site-1.jpg"
