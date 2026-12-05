@@ -77,6 +77,14 @@ saying it works.
 - **Honesty**: renders are labelled indicative (`js/product-template.js`).
   Do not invent reviews, stock levels, awards or clients.
 
+## Frontend design
+
+For any design, layout or styling work on the site (new pages, sections,
+components, restyling), use the frontend design skill
+(`distinctive-frontend-design`) first, and apply it within the brand rules
+above: the Kiln look, the CSS tokens, the two fonts and the Vault logo stay
+as they are.
+
 ## Photos and clips
 
 Photos and clips are plain files in `media/`; the site reads the list in
