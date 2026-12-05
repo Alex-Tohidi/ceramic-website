@@ -16,7 +16,7 @@ import * as THREE from "three";
 
 const LOBE_DEPTH = 0.8; // valley radius / petal tip radius
 const BULGE = 0.11; // how far each petal curve bows out, as a share of its length
-const TOP_RADIUS = 0.16; // the top level, as a share of the base radius
+const TOP_RADIUS = 0.27; // the top column, as a share of the base radius (as printed)
 // Points along each petal curve, from the valley (0) to the tip (1). The
 // middle stretch is one wide face, so an arch can be cut through it.
 const ARC_T = [0, 0.1, 0.25, 0.75, 0.9];
@@ -62,27 +62,21 @@ function outline(r, n) {
  * @param {number} o.diameter   base diameter, mm
  * @param {number} o.height     total height including the base, mm
  * @param {number} o.baseHeight solid base, mm
- * @param {string} o.glaze      hex colour of the sprayed glaze
+ *
+ * The vertex colours carry only how much light reaches a point (cells
+ * darken with depth, the floor inside is dark); the porcelain and the sprayed
+ * glaze are painted on in the shader (js/babel-material.js).
  */
-export function buildTower({ frequency: n, diameter, height, baseHeight = 100, glaze }) {
+export function buildTower({ frequency: n, diameter, height, baseHeight = 100 }) {
   const R = diameter / 2;
   const t = THREE.MathUtils.clamp(diameter * 0.015, 3.5, 7); // wall thickness
   const pos = [];
   const col = [];
-  const white = new THREE.Color("#f4f2ec");
-  const tint = new THREE.Color(glaze);
-  const c = new THREE.Color();
-  const colourAt = (y) => {
-    const s = THREE.MathUtils.clamp(y / height, 0, 1);
-    const strength = 1 - THREE.MathUtils.smoothstep(s, 0.12, 0.92);
-    return c.copy(white).lerp(tint, strength ** 0.8);
-  };
-  const shadow = new THREE.Color("#2b2622");
   let dark = false; // the floor inside the tower, seen down the open cells
   const push = (p, m = 1) => {
     pos.push(p[0], p[1], p[2]);
-    const k = dark ? shadow : colourAt(p[1]);
-    col.push(k.r * m, k.g * m, k.b * m);
+    const k = dark ? 0.2 : m;
+    col.push(k, k, k);
   };
   // Inside the open cells the light from outside falls off with depth. The
   // renderer has no shadows, so this is baked into the colour (occ gives a
@@ -113,13 +107,14 @@ export function buildTower({ frequency: n, diameter, height, baseHeight = 100, g
   const radii = [];
   for (let k = 0; k < n; k++) {
     const f = n === 1 ? 0 : k / (n - 1);
-    let r = R * (1 - (1 - TOP_RADIUS) * f ** 1.15) * 0.98;
+    // close to a straight taper, as in the printed tower and its renders
+    let r = R * (1 - (1 - TOP_RADIUS) * f ** 1.05) * 0.98;
     if (k) r = Math.min(r, radii[k - 1] - 2.2 * t / LOBE_DEPTH);
     radii.push(Math.max(r, R * 0.06));
   }
-  // band heights: wider levels are taller
+  // band heights: about even, as printed, with a taller top column
   const tower = height - baseHeight;
-  const weights = radii.map((r) => r ** 0.6);
+  const weights = radii.map((r, k) => (k === n - 1 ? 1.35 : 1));
   const wSum = weights.reduce((s, w) => s + w, 0);
   const ys = [baseHeight];
   for (const w of weights) ys.push(ys[ys.length - 1] + (tower * w) / wSum);
