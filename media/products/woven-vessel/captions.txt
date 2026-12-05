@@ -1,0 +1,4 @@
+# One line per file, in the order to show them: file name | title | caption
+cover.jpg | Woven vessel | 3D printed earthenware: an inner and an outer wall joined by crossing layers
+woven-on-stands.jpg | On stands | Three woven vessels on timber stands
+woven-vase-80cm.jpg | Woven vase | The same weave on a tall vase, 80 cm

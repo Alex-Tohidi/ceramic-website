@@ -2,3 +2,5 @@ Ceramic Domes
 3D-printed terracotta for building
 
 Domes, arches and facade pieces 3D-printed in terracotta. Description to come.
+
+The chahartaq models come from my PhD research. In medieval Iran a chahartaq was four arches carrying a dome; as a printable module, the same idea becomes a grid that can expand in every direction, each bay joined to the next.

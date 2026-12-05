@@ -1,0 +1,9 @@
+# One line per file, in the order to show them: file name | title | caption
+woven-on-stands.jpg | Woven vessels | 3D printed earthenware, on timber stands.
+woven-bowl.jpg | Woven bowl | 3D printed earthenware. Inner and outer walls are joined by the crossing layers.
+woven-vase-80cm.jpg | Woven vase | 3D printed earthenware, 80 cm tall.
+star-weave-from-above.jpg | Star weave | Inner and outer layers connected, seen from above.
+star-weave-terracotta.jpg | Star weave, terracotta | Inner and outer layers connected.
+connected-layers.jpg | Connected layers | Glazed: the weave between the walls shows through the openings.
+glazed-collection.jpg | After glazing | A collection of the vessels after the glaze firing.
+solid-cylinder.jpg | Solid cylinder | For comparison: the same clay and volume, printed as one solid wall.

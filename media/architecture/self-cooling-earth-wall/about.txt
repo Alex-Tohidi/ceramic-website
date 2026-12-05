@@ -1,0 +1,8 @@
+Self-Cooling Earth Wall
+3D-printed cob wall segment, CAADRIA workshop, UNSW 2022
+
+A prototype of a self-cooling earthen wall, 3D printed over a three-day workshop at UNSW, and published as a paper. It draws on the vernacular architecture of hot, arid places such as Yazd in Iran, where windcatchers and qanats cool houses, on historic cob recipes, on the thermal mass of earth, and on nature: the clay nests of termites, which hold a steady temperature, and self-shading cacti.
+
+The wall is made of cob, a mix of local subsoil, water and fibre. Its section has three parts: a rectangular boundary, an infill of two crossing sine waves, half a cycle apart, that carries the load, and vertical channels on the face. The sun heats the air in the channels and it rises out of the top, drawing cooler air in behind, so the wall can cool itself. Using Ladybug and Galapagos, the angle and depth of the channels were optimised to shade the north-facing wall as much as possible at Sydney's latitude.
+
+Five 1:20 prototypes were printed first in terracotta. On the glazed one, the channels are black to soak up the sun and the body is reflective. A smoke test in the sun showed the warmed channels pulling the smoke up through them; out of the sun, it did not. The 1:1 base of the wall, 120 × 40 cm and 40 cm tall, was then printed in cob, shown in a gallery, and moved to Narara Ecovillage, which sponsored the workshop, to weather.

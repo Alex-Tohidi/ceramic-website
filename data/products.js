@@ -36,6 +36,13 @@ export const PRODUCTS = [
     tagline: "Printed in clay and lit from inside, it throws its pattern of light around the room. Configurator to come.",
     cta: "See it →",
   },
+  {
+    id: "woven-vessel",
+    name: "Woven vessel",
+    href: "products/woven-vessel.html",
+    tagline: "Two walls of clay, printed together and joined by crossing layers like a weave. Configurator to come.",
+    cta: "See it →",
+  },
 ];
 
 // attach each product's photos and clips from its media folder
