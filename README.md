@@ -42,6 +42,7 @@ and the site follows; no code to edit.
 | `media/works/` | The Works page (one-of-a-kind pieces), first four on the home page |
 | `media/architecture/<project>/` | One project on the Architecture page each: its photos and clips, and `about.txt` (first line the name, second line a subtitle, then the text, with a blank line between paragraphs) |
 | `media/home/cover.mp4` | The video at the top of the home page (keep this name) |
+| `media/architecture/order.txt` | The order of the Architecture projects, one folder name per line; a line `## Name` starts a group (now "Building in earth" and "Computation"). Folders not listed go at the end of the first group. |
 
 In each product or works folder:
 
@@ -95,6 +96,7 @@ It can be hosted as-is on GitHub Pages, Netlify, Cloudflare Pages or any web hos
 | File | What to change there |
 | --- | --- |
 | `media/` | Photos and clips (see "Changing photos and clips"). `data/media.js` is made from it. |
+| `data/about.js` | The words on the About page (`about.html`): introduction, practice, work history, education, teaching, talks, publications and links. |
 | `data/works.js` | Placeholders for the Works page until `media/works/` has files, and YouTube/Vimeo films. |
 | `data/profiles.js` | The profiles. One entry per profile; add, remove or disable profiles here. |
 | `js/config.js` | Frequency and size limits, clays, glazes, every price input, site copy, the order email (order requests go to `ORDER_EMAIL`). |

@@ -1,0 +1,8 @@
+Digital Engineering
+BIM and tools for Australian infrastructure
+
+Before the studio, I spent twenty years in architecture, structural and digital engineering on major Australian projects, including Sydney Metro, WestConnex, Quay Quarter Tower and Chatswood station in Sydney, and Vision Tower in Brisbane.
+
+Much of that work was writing the tools: Revit, Dynamo, Python and Excel systems that model, measure and check the geometry so engineers do not have to by hand. For Sydney Metro, Dynamo calculated the angle to true north of every rock anchor and stored it in the Revit models, and checked that a complex slab under the train line met its minimum thickness.
+
+For existing bridges, engineers on site fill in a spreadsheet, and Excel, Dynamo and Revit model the bridge from it. The system can be used again on similar projects, saves drafting time and cuts human error. In another tool, unsupervised machine learning (k-means clustering in Python) assigned steel members extracted from Revit to their correct levels.

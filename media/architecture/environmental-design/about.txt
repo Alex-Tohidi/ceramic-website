@@ -1,0 +1,8 @@
+Environmental Design
+Radiation, sky view and shadow studies · Architectus, Sydney
+
+As lead computational designer at Architectus, I used environmental analysis to shape buildings before they were drawn in detail: how much sun a facade takes, how a shade should turn, and how a new tower changes the light for its neighbours.
+
+The studies were built in Grasshopper with Ladybug and Skin Designer, and linked to Revit through Rhino.Inside, so results went straight back into the documentation as native Revit elements.
+
+On a Sydney tower, the facade used four types of panel. Panels with a higher window-to-wall ratio went where the radiation was lowest, and the more solid panels where it was highest: a passive way to cut the cooling load on hot Australian summer days.

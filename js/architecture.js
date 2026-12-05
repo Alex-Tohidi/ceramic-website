@@ -17,9 +17,12 @@ if (list && ARCHITECTURE_COVER) {
   fig.innerHTML = `<img src="${esc(ARCHITECTURE_COVER)}" alt="Earthen buildings and windcatchers" />`;
   list.before(fig);
 }
-if (list) {
-  list.innerHTML = ARCHITECTURE.length
-    ? ARCHITECTURE.map((p) => `<a class="product" href="${link(p)}">
+// a few words under each group's heading (groups come from order.txt)
+const GROUP_NOTES = {
+  "Building in earth": "Domes, walls and printed earth, built by hand, with communities and by robot.",
+  "Computation": "Twenty years of writing the tools: geometry, environmental analysis and digital engineering.",
+};
+const card = (p) => `<a class="product" href="${link(p)}">
         ${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy" />` : `<div class="photo-slot"><span>Photograph to come</span></div>`}
         <div>
           <div class="product-name">${esc(p.title)}</div>
@@ -27,8 +30,18 @@ if (list) {
           ${p.paragraphs[0] ? `<p>${esc(p.paragraphs[0])}</p>` : ""}
           <span class="link">See the project →</span>
         </div>
-      </a>`).join("")
-    : `<p>Projects to come.</p>`;
+      </a>`;
+if (list) {
+  const groups = [];
+  for (const p of ARCHITECTURE) {
+    const g = p.group ?? "";
+    if (!groups.length || groups.at(-1).name !== g) groups.push({ name: g, items: [] });
+    groups.at(-1).items.push(p);
+  }
+  list.innerHTML = !ARCHITECTURE.length
+    ? `<p>Projects to come.</p>`
+    : groups.map((g) => `${g.name ? `<div class="section-head arch-group"><h2>${esc(g.name)}</h2>${GROUP_NOTES[g.name] ? `<p>${esc(GROUP_NOTES[g.name])}</p>` : ""}</div>` : ""}
+      <div class="products arch-projects">${g.items.map(card).join("")}</div>`).join("");
 }
 
 const article = document.getElementById("project");

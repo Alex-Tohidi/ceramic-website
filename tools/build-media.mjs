@@ -8,7 +8,9 @@
 //                                  and clips, and about.txt (first line the
 //                                  name, second line a subtitle, then the
 //                                  text, paragraphs split by a blank line);
-//                                  media/architecture/cover.jpg heads the page
+//                                  media/architecture/cover.jpg heads the page,
+//                                  media/architecture/order.txt sets the order
+//                                  and groups of projects
 //
 // In each folder:
 //   - photos: .jpg .jpeg .png .webp      clips: .mp4 (short, silent loops)
@@ -90,7 +92,7 @@ if (existsSync(pdir)) {
 }
 const works = scan("media/works").items;
 
-// Architecture: one project per folder, in folder-name order
+// Architecture: one project per folder, in order.txt order, else by folder name
 function readAbout(dir, id) {
   const f = ["about.txt", ...(existsSync(dir) ? readdirSync(dir).filter((x) => /\.txt$/i.test(x) && x !== "captions.txt" && x !== "README.txt") : [])].map((x) => join(dir, x)).find(existsSync);
   const lines = f ? readFileSync(f, "utf8").replace(/^\uFEFF/, "").split(/\r?\n/) : [];
@@ -104,10 +106,27 @@ const architecture = [];
 // media/architecture/cover.jpg (optional): the picture at the top of the page
 const archCover = ["jpg", "jpeg", "png", "webp"].map((e) => `media/architecture/cover.${e}`).find((f) => existsSync(join(ROOT, f))) ?? null;
 const adir = join(ROOT, "media/architecture");
+// media/architecture/order.txt (optional): the order of the projects, one
+// folder name per line; a line "## Name" starts a group of projects. Folders
+// not listed are added, by name, to the end of the first group.
+function readOrder() {
+  const f = join(adir, "order.txt");
+  if (!existsSync(f)) return [];
+  let group = "";
+  return readFileSync(f, "utf8").replace(/^\uFEFF/, "").split(/\r?\n/).map((l) => l.trim())
+    .filter((l) => l && !(l.startsWith("#") && !l.startsWith("## ")))
+    .flatMap((l) => (l.startsWith("## ") ? ((group = l.slice(3).trim()), []) : [{ id: l, group }]));
+}
 if (existsSync(adir)) {
-  for (const id of readdirSync(adir).filter((d) => statSync(join(adir, d)).isDirectory()).sort()) {
+  const ids = readdirSync(adir).filter((d) => statSync(join(adir, d)).isDirectory()).sort();
+  const order = readOrder().filter((o) => ids.includes(o.id));
+  const firstGroup = order[0]?.group ?? "";
+  const unlisted = ids.filter((id) => !order.some((o) => o.id === id)).map((id) => ({ id, group: firstGroup }));
+  const lastOfFirst = order.findLastIndex((o) => o.group === firstGroup);
+  order.splice(lastOfFirst + 1, 0, ...unlisted);
+  for (const { id, group } of order) {
     const m = scan(`media/architecture/${id}`);
-    architecture.push({ id, ...readAbout(join(adir, id), id), items: m.items, cover: m.cover });
+    architecture.push({ id, ...(group ? { group } : {}), ...readAbout(join(adir, id), id), items: m.items, cover: m.cover });
   }
 }
 

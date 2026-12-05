@@ -351,116 +351,8 @@ export const WORKS_MEDIA = [
 
 export const ARCHITECTURE = [
   {
-    "id": "ceramic-domes",
-    "title": "Ceramic Domes",
-    "subtitle": "3D-printed terracotta for building",
-    "paragraphs": [
-      "Domes, arches and facade pieces 3D-printed in terracotta. Description to come."
-    ],
-    "items": [
-      {
-        "kind": "photo",
-        "image": "media/architecture/ceramic-domes/dome.jpg",
-        "title": "Dome",
-        "caption": "Printed terracotta",
-        "alt": "Dome: Printed terracotta"
-      },
-      {
-        "kind": "photo",
-        "image": "media/architecture/ceramic-domes/domes-and-arches.jpg",
-        "title": "Domes and arches",
-        "caption": "",
-        "alt": "Domes and arches"
-      },
-      {
-        "kind": "photo",
-        "image": "media/architecture/ceramic-domes/ceramic-facade.jpg",
-        "title": "Ceramic facade",
-        "caption": "900 × 1120 mm",
-        "alt": "Ceramic facade: 900 × 1120 mm"
-      },
-      {
-        "kind": "photo",
-        "image": "media/architecture/ceramic-domes/lattice-tile.jpg",
-        "title": "Lattice tile",
-        "caption": "",
-        "alt": "Lattice tile"
-      },
-      {
-        "kind": "photo",
-        "image": "media/architecture/ceramic-domes/glazed-tile.jpg",
-        "title": "Glazed tile",
-        "caption": "",
-        "alt": "Glazed tile"
-      },
-      {
-        "kind": "photo",
-        "image": "media/architecture/ceramic-domes/exhibition-1.jpg",
-        "title": "On show",
-        "caption": "",
-        "alt": "On show"
-      },
-      {
-        "kind": "photo",
-        "image": "media/architecture/ceramic-domes/exhibition-2.jpg",
-        "title": "On show",
-        "caption": "",
-        "alt": "On show"
-      }
-    ],
-    "cover": "media/architecture/ceramic-domes/dome.jpg"
-  },
-  {
-    "id": "concrete-3d-printing",
-    "title": "Concrete 3D Printing",
-    "subtitle": "ABB robots, UNSW",
-    "paragraphs": [
-      "A study in printing concrete with ABB industrial robots, carried out in the Civil Engineering facilities at UNSW.",
-      "The work centres on toolpath design. Rather than repeating the same flat layer, each toolpath is generated from a set of parameters, so the path itself shapes the wall: how it waves, how the beads sit on one another and how the layers read on the surface. Exploring those parameters, and writing the Python scripts that turn them into robot paths, was the larger part of the work.",
-      "Printing in concrete takes the questions I ask of clay to the scale of building: how a material laid down layer by layer can carry structure and texture, and how far a digital toolpath can be pushed before the material has the final say."
-    ],
-    "items": [
-      {
-        "kind": "clip",
-        "clip": "media/architecture/concrete-3d-printing/robot-clip.mp4",
-        "poster": "media/architecture/concrete-3d-printing/robot-clip.jpg",
-        "title": "The robot printing",
-        "caption": "An ABB robot laying concrete along the toolpath",
-        "alt": "The robot printing: An ABB robot laying concrete along the toolpath"
-      },
-      {
-        "kind": "photo",
-        "image": "media/architecture/concrete-3d-printing/printed-layers.jpg",
-        "title": "Printed layers",
-        "caption": "A wall printed in concrete, each layer following the toolpath",
-        "alt": "Printed layers: A wall printed in concrete, each layer following the toolpath"
-      },
-      {
-        "kind": "photo",
-        "image": "media/architecture/concrete-3d-printing/printed-walls.jpg",
-        "title": "On the print bed",
-        "caption": "Printed wall elements in the UNSW lab",
-        "alt": "On the print bed: Printed wall elements in the UNSW lab"
-      },
-      {
-        "kind": "photo",
-        "image": "media/architecture/concrete-3d-printing/robot-printing.jpg",
-        "title": "The robot at work",
-        "caption": "An ABB robot printing a wall",
-        "alt": "The robot at work: An ABB robot printing a wall"
-      },
-      {
-        "kind": "photo",
-        "image": "media/architecture/concrete-3d-printing/printed-wall-from-above.jpg",
-        "title": "From above",
-        "caption": "The printed wall on the bed",
-        "alt": "From above: The printed wall on the bed"
-      }
-    ],
-    "cover": "media/architecture/concrete-3d-printing/robot-clip.jpg"
-  },
-  {
     "id": "many-little-hands",
+    "group": "Building in earth",
     "title": "Many Little Hands",
     "subtitle": "Architecture for Kids Workshop: Claytastic",
     "paragraphs": [
@@ -530,6 +422,7 @@ export const ARCHITECTURE = [
   },
   {
     "id": "super-adobe",
+    "group": "Building in earth",
     "title": "Super Adobe",
     "subtitle": "Building with earth",
     "paragraphs": [
@@ -635,6 +528,354 @@ export const ARCHITECTURE = [
       }
     ],
     "cover": "media/architecture/super-adobe/on-site-1.jpg"
+  },
+  {
+    "id": "ceramic-domes",
+    "group": "Building in earth",
+    "title": "Ceramic Domes",
+    "subtitle": "3D-printed terracotta for building",
+    "paragraphs": [
+      "Domes, arches and facade pieces 3D-printed in terracotta. Description to come."
+    ],
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/architecture/ceramic-domes/dome.jpg",
+        "title": "Dome",
+        "caption": "Printed terracotta",
+        "alt": "Dome: Printed terracotta"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/ceramic-domes/domes-and-arches.jpg",
+        "title": "Domes and arches",
+        "caption": "",
+        "alt": "Domes and arches"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/ceramic-domes/ceramic-facade.jpg",
+        "title": "Ceramic facade",
+        "caption": "900 × 1120 mm",
+        "alt": "Ceramic facade: 900 × 1120 mm"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/ceramic-domes/lattice-tile.jpg",
+        "title": "Lattice tile",
+        "caption": "",
+        "alt": "Lattice tile"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/ceramic-domes/glazed-tile.jpg",
+        "title": "Glazed tile",
+        "caption": "",
+        "alt": "Glazed tile"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/ceramic-domes/exhibition-1.jpg",
+        "title": "On show",
+        "caption": "",
+        "alt": "On show"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/ceramic-domes/exhibition-2.jpg",
+        "title": "On show",
+        "caption": "",
+        "alt": "On show"
+      }
+    ],
+    "cover": "media/architecture/ceramic-domes/dome.jpg"
+  },
+  {
+    "id": "concrete-3d-printing",
+    "group": "Building in earth",
+    "title": "Concrete 3D Printing",
+    "subtitle": "ABB robots, UNSW",
+    "paragraphs": [
+      "A study in printing concrete with ABB industrial robots, carried out in the Civil Engineering facilities at UNSW.",
+      "The work centres on toolpath design. Rather than repeating the same flat layer, each toolpath is generated from a set of parameters, so the path itself shapes the wall: how it waves, how the beads sit on one another and how the layers read on the surface. Exploring those parameters, and writing the Python scripts that turn them into robot paths, was the larger part of the work.",
+      "Printing in concrete takes the questions I ask of clay to the scale of building: how a material laid down layer by layer can carry structure and texture, and how far a digital toolpath can be pushed before the material has the final say."
+    ],
+    "items": [
+      {
+        "kind": "clip",
+        "clip": "media/architecture/concrete-3d-printing/robot-clip.mp4",
+        "poster": "media/architecture/concrete-3d-printing/robot-clip.jpg",
+        "title": "The robot printing",
+        "caption": "An ABB robot laying concrete along the toolpath",
+        "alt": "The robot printing: An ABB robot laying concrete along the toolpath"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/concrete-3d-printing/printed-layers.jpg",
+        "title": "Printed layers",
+        "caption": "A wall printed in concrete, each layer following the toolpath",
+        "alt": "Printed layers: A wall printed in concrete, each layer following the toolpath"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/concrete-3d-printing/printed-walls.jpg",
+        "title": "On the print bed",
+        "caption": "Printed wall elements in the UNSW lab",
+        "alt": "On the print bed: Printed wall elements in the UNSW lab"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/concrete-3d-printing/robot-printing.jpg",
+        "title": "The robot at work",
+        "caption": "An ABB robot printing a wall",
+        "alt": "The robot at work: An ABB robot printing a wall"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/concrete-3d-printing/printed-wall-from-above.jpg",
+        "title": "From above",
+        "caption": "The printed wall on the bed",
+        "alt": "From above: The printed wall on the bed"
+      }
+    ],
+    "cover": "media/architecture/concrete-3d-printing/robot-clip.jpg"
+  },
+  {
+    "id": "computational-design",
+    "group": "Computation",
+    "title": "Computational Design",
+    "subtitle": "Tree canopies and experimental geometries",
+    "paragraphs": [
+      "Design competitions and studies where the form comes from an algorithm: geometry defined by rules, then built as a model.",
+      "For a design competition at Sydney Airport, I proposed roof canopies held up by trees. The branches meet the structural nodes of the roof truss: the first few branches reach the lower face of the truss, the rest reach its top layer. The number of branches comes from Voronoi cells, the pattern that appears in nature and in cell division. The canopies are made of flat panels, so they stay simple to build, and a sample was 3D-printed on an HP Jet Fusion printer.",
+      "Alongside the competitions run a set of experimental geometries: shells, ribs and lattices, some of them printed."
+    ],
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/architecture/computational-design/canopy-interior.jpg",
+        "title": "Tree canopies",
+        "caption": "Sydney Airport competition: tree branches joining the structural nodes of the roof truss",
+        "alt": "Tree canopies: Sydney Airport competition: tree branches joining the structural nodes of the roof truss"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/computational-design/canopy-span.jpg",
+        "title": "The canopy in elevation",
+        "caption": "The roof canopy along its length, carried on its trees",
+        "alt": "The canopy in elevation: The roof canopy along its length, carried on its trees"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/computational-design/printed-pavilion.jpg",
+        "title": "Printed model",
+        "caption": "An experimental geometry, 3D-printed",
+        "alt": "Printed model: An experimental geometry, 3D-printed"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/computational-design/printed-in-hand.jpg",
+        "title": "In the hand",
+        "caption": "A printed model of a ribbed shell",
+        "alt": "In the hand: A printed model of a ribbed shell"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/computational-design/ribbed-shell.jpg",
+        "title": "Ribbed shell",
+        "caption": "Experimental geometry",
+        "alt": "Ribbed shell: Experimental geometry"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/computational-design/folded-cube.jpg",
+        "title": "Folded rings",
+        "caption": "Experimental geometry",
+        "alt": "Folded rings: Experimental geometry"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/computational-design/terraced-landscape.jpg",
+        "title": "Terraces",
+        "caption": "Experimental geometry",
+        "alt": "Terraces: Experimental geometry"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/computational-design/printed-wave.jpg",
+        "title": "Printed wave",
+        "caption": "A parametric surface, 3D-printed",
+        "alt": "Printed wave: A parametric surface, 3D-printed"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/computational-design/recursive-plates.jpg",
+        "title": "Parametric objects in Dynamo",
+        "caption": "A visual tree data structure: the geometry is defined recursively, and the length of each plate is calculated so the plates never collide",
+        "alt": "Parametric objects in Dynamo: A visual tree data structure: the geometry is defined recursively, and the length of each plate is calculated so the plates never collide"
+      }
+    ],
+    "cover": "media/architecture/computational-design/canopy-interior.jpg"
+  },
+  {
+    "id": "kheper",
+    "group": "Computation",
+    "title": "Kheper",
+    "subtitle": "A Grasshopper plug-in for sacred geometry",
+    "paragraphs": [
+      "Kheper is a plug-in for Grasshopper that I wrote in C#. It draws the sacred geometries: the tetrahedron, the pyramid, the cube and the torus, and the patterns that come from them.",
+      "I used it to design lampshades, printed in one piece on an HP Jet Fusion printer, and it still draws the torus pattern behind the studio's Muqarnas pendant light and Babel in Bloom. Alongside it I have written plug-ins for Revit."
+    ],
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/architecture/kheper/lampshade-lit.jpg",
+        "title": "Lampshade, lit",
+        "caption": "A lampshade designed with Kheper and printed on an HP Jet Fusion printer",
+        "alt": "Lampshade, lit: A lampshade designed with Kheper and printed on an HP Jet Fusion printer"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/kheper/lampshade-outdoors.jpg",
+        "title": "Lampshade in the sun",
+        "caption": "The same printed lampshade, with its shadow",
+        "alt": "Lampshade in the sun: The same printed lampshade, with its shadow"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/kheper/printed-detail.jpg",
+        "title": "Printed detail",
+        "caption": "Nodes and struts of a printed Kheper geometry, close up",
+        "alt": "Printed detail: Nodes and struts of a printed Kheper geometry, close up"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/kheper/printed-sphere.jpg",
+        "title": "Printed sphere",
+        "caption": "A printed Kheper sphere in the hand",
+        "alt": "Printed sphere: A printed Kheper sphere in the hand"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/kheper/torus-knots.jpg",
+        "title": "Torus loops",
+        "caption": "Torus loops at two frequencies",
+        "alt": "Torus loops: Torus loops at two frequencies"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/kheper/torus-ring.jpg",
+        "title": "Torus lattice",
+        "caption": "A lattice wrapped on a torus",
+        "alt": "Torus lattice: A lattice wrapped on a torus"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/kheper/torus-dome.jpg",
+        "title": "Dome of loops",
+        "caption": "Torus loops laid over a dome",
+        "alt": "Dome of loops: Torus loops laid over a dome"
+      }
+    ],
+    "cover": "media/architecture/kheper/lampshade-lit.jpg"
+  },
+  {
+    "id": "environmental-design",
+    "group": "Computation",
+    "title": "Environmental Design",
+    "subtitle": "Radiation, sky view and shadow studies · Architectus, Sydney",
+    "paragraphs": [
+      "As lead computational designer at Architectus, I used environmental analysis to shape buildings before they were drawn in detail: how much sun a facade takes, how a shade should turn, and how a new tower changes the light for its neighbours.",
+      "The studies were built in Grasshopper with Ladybug and Skin Designer, and linked to Revit through Rhino.Inside, so results went straight back into the documentation as native Revit elements.",
+      "On a Sydney tower, the facade used four types of panel. Panels with a higher window-to-wall ratio went where the radiation was lowest, and the more solid panels where it was highest: a passive way to cut the cooling load on hot Australian summer days."
+    ],
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/architecture/environmental-design/shade-rotation.jpg",
+        "title": "Rotating the shades",
+        "caption": "Radiation measured through the year for a shoebox study; an optimisation algorithm found the best rotation angle for the shades",
+        "alt": "Rotating the shades: Radiation measured through the year for a shoebox study; an optimisation algorithm found the best rotation angle for the shades"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/environmental-design/fin-radiation.jpg",
+        "title": "Radiation on a fin",
+        "caption": "Horizontal fins on Sydney weather data: the radiation on the window before and after, and the solar gain saved",
+        "alt": "Radiation on a fin: Horizontal fins on Sydney weather data: the radiation on the window before and after, and the solar gain saved"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/environmental-design/shade-types.jpg",
+        "title": "Shade types",
+        "caption": "Skin Designer and Ladybug, used to measure how well each type of shade works",
+        "alt": "Shade types: Skin Designer and Ladybug, used to measure how well each type of shade works"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/environmental-design/tower-envelope.jpg",
+        "title": "Sky view factor",
+        "caption": "The sky view factor measured on the proposed tower's envelopes; the best performing envelope was chosen",
+        "alt": "Sky view factor: The sky view factor measured on the proposed tower's envelopes; the best performing envelope was chosen"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/environmental-design/sun-path.jpg",
+        "title": "Shadow analysis",
+        "caption": "The shadow of the proposed tower measured on its neighbours, and checked against the Australian design guide before and after",
+        "alt": "Shadow analysis: The shadow of the proposed tower measured on its neighbours, and checked against the Australian design guide before and after"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/environmental-design/two-hours-of-sun.jpg",
+        "title": "Two hours of sun",
+        "caption": "Results pushed back into Revit as floors: orange gets at least two hours of sun without the new tower, green still meets the criteria with it",
+        "alt": "Two hours of sun: Results pushed back into Revit as floors: orange gets at least two hours of sun without the new tower, green still meets the criteria with it"
+      }
+    ],
+    "cover": "media/architecture/environmental-design/shade-rotation.jpg"
+  },
+  {
+    "id": "digital-engineering",
+    "group": "Computation",
+    "title": "Digital Engineering",
+    "subtitle": "BIM and tools for Australian infrastructure",
+    "paragraphs": [
+      "Before the studio, I spent twenty years in architecture, structural and digital engineering on major Australian projects, including Sydney Metro, WestConnex, Quay Quarter Tower and Chatswood station in Sydney, and Vision Tower in Brisbane.",
+      "Much of that work was writing the tools: Revit, Dynamo, Python and Excel systems that model, measure and check the geometry so engineers do not have to by hand. For Sydney Metro, Dynamo calculated the angle to true north of every rock anchor and stored it in the Revit models, and checked that a complex slab under the train line met its minimum thickness.",
+      "For existing bridges, engineers on site fill in a spreadsheet, and Excel, Dynamo and Revit model the bridge from it. The system can be used again on similar projects, saves drafting time and cuts human error. In another tool, unsupervised machine learning (k-means clustering in Python) assigned steel members extracted from Revit to their correct levels."
+    ],
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/architecture/digital-engineering/tunnel-segments.jpg",
+        "title": "Tunnel segments",
+        "caption": "The tunnel's geometry and its concrete segments, modelled in Revit: over 1,200 adaptive family instances placed with Dynamo",
+        "alt": "Tunnel segments: The tunnel's geometry and its concrete segments, modelled in Revit: over 1,200 adaptive family instances placed with Dynamo"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/digital-engineering/column-reinforcement.jpg",
+        "title": "Reinforcement tonnage",
+        "caption": "Calculating the total tonnage of reinforcement in the columns, using Revit, Dynamo, Python and Excel",
+        "alt": "Reinforcement tonnage: Calculating the total tonnage of reinforcement in the columns, using Revit, Dynamo, Python and Excel"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/digital-engineering/reinforcement-model.jpg",
+        "title": "Reinforcement model",
+        "caption": "Reinforcement modelled in Revit",
+        "alt": "Reinforcement model: Reinforcement modelled in Revit"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/digital-engineering/piles.jpg",
+        "title": "Piles",
+        "caption": "Piles under a slab, modelled in Revit",
+        "alt": "Piles: Piles under a slab, modelled in Revit"
+      }
+    ],
+    "cover": "media/architecture/digital-engineering/tunnel-segments.jpg"
   }
 ];
 
