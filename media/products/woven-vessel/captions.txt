@@ -1,4 +1,5 @@
 # One line per file, in the order to show them: file name | title | caption
+# A caption starting with "?" was written by Claude, not taken from your own text: it shows in red until checked.
 cover.jpg | Woven vessel | 3D printed earthenware: an inner and an outer wall joined by crossing layers
-woven-on-stands.jpg | On stands | Three woven vessels on timber stands
-woven-vase-80cm.jpg | Woven vase | The same weave on a tall vase, 80 cm
+woven-on-stands.jpg | On stands | ? Three woven vessels on timber stands
+woven-vase-80cm.jpg | Woven vase | ? The same weave on a tall vase, 80 cm

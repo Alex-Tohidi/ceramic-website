@@ -111,6 +111,10 @@ In each folder:
 - `captions.txt` (optional) sets the order and words, one line per file:
   `file name | title | caption`. Lines starting with `#` are ignored. Files not
   listed come after, by name, titled from the file name.
+  A caption that starts with `?` shows in red: it was written by Claude, not
+  taken from the owner's own text, and waits for the owner to check it. Mark
+  every caption you write yourself this way; the owner deletes the `?` once
+  it is right. (`check: true` does the same for the About page picture.)
 - `about.txt` (Architecture only): line 1 the project name, line 2 a
   subtitle, then paragraphs separated by a blank line.
 

@@ -23,7 +23,8 @@ export const PRODUCT_MEDIA = {
         "image": "media/products/babel-in-bloom/babel-in-bloom-lit.jpg",
         "title": "Lit from inside",
         "caption": "The light in the base glows through every arch",
-        "alt": "Lit from inside: The light in the base glows through every arch"
+        "alt": "Lit from inside: The light in the base glows through every arch",
+        "check": true
       },
       {
         "kind": "clip",
@@ -148,7 +149,8 @@ export const PRODUCT_MEDIA = {
         "poster": "media/products/pendant-light-muqarnas/lit-from-below.jpg",
         "title": "Lit from below",
         "caption": "Glazed porcelain, the cells catching the light",
-        "alt": "Lit from below: Glazed porcelain, the cells catching the light"
+        "alt": "Lit from below: Glazed porcelain, the cells catching the light",
+        "check": true
       },
       {
         "kind": "clip",
@@ -156,21 +158,24 @@ export const PRODUCT_MEDIA = {
         "poster": "media/products/pendant-light-muqarnas/printing.jpg",
         "title": "Printing the shade",
         "caption": "Clay printer, layer by layer",
-        "alt": "Printing the shade: Clay printer, layer by layer"
+        "alt": "Printing the shade: Clay printer, layer by layer",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/products/pendant-light-muqarnas/lit-glow.jpg",
         "title": "Lit, from below",
         "caption": "The glow through the cells",
-        "alt": "Lit, from below: The glow through the cells"
+        "alt": "Lit, from below: The glow through the cells",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/products/pendant-light-muqarnas/on-the-printer.jpg",
         "title": "On the printer",
         "caption": "Printed in dark clay",
-        "alt": "On the printer: Printed in dark clay"
+        "alt": "On the printer: Printed in dark clay",
+        "check": true
       }
     ],
     "cover": "media/products/pendant-light-muqarnas/cover.jpg"
@@ -190,14 +195,16 @@ export const PRODUCT_MEDIA = {
         "image": "media/products/woven-vessel/woven-on-stands.jpg",
         "title": "On stands",
         "caption": "Three woven vessels on timber stands",
-        "alt": "On stands: Three woven vessels on timber stands"
+        "alt": "On stands: Three woven vessels on timber stands",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/products/woven-vessel/woven-vase-80cm.jpg",
         "title": "Woven vase",
         "caption": "The same weave on a tall vase, 80 cm",
-        "alt": "Woven vase: The same weave on a tall vase, 80 cm"
+        "alt": "Woven vase: The same weave on a tall vase, 80 cm",
+        "check": true
       }
     ],
     "cover": "media/products/woven-vessel/cover.jpg"
@@ -592,56 +599,64 @@ export const ARCHITECTURE = [
         "image": "media/architecture/many-little-hands/clay-hands.jpg",
         "title": "Many little hands",
         "caption": "The students' own hands, modelled in clay",
-        "alt": "Many little hands: The students' own hands, modelled in clay"
+        "alt": "Many little hands: The students' own hands, modelled in clay",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/many-little-hands/hands-together.jpg",
         "title": "Hands together",
         "caption": "My hand and the students' hands, covered in clay",
-        "alt": "Hands together: My hand and the students' hands, covered in clay"
+        "alt": "Hands together: My hand and the students' hands, covered in clay",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/many-little-hands/building-the-dome.jpg",
         "title": "Building the dome",
         "caption": "Small hands laying clay blocks",
-        "alt": "Building the dome: Small hands laying clay blocks"
+        "alt": "Building the dome: Small hands laying clay blocks",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/many-little-hands/shaping-the-dome.jpg",
         "title": "Shaping the dome",
         "caption": "Working on the dome together",
-        "alt": "Shaping the dome: Working on the dome together"
+        "alt": "Shaping the dome: Working on the dome together",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/many-little-hands/at-the-tables.jpg",
         "title": "At the tables",
         "caption": "Each student modelling their own piece",
-        "alt": "At the tables: Each student modelling their own piece"
+        "alt": "At the tables: Each student modelling their own piece",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/many-little-hands/working-together.jpg",
         "title": "Working together",
         "caption": "Shaping clay side by side",
-        "alt": "Working together: Shaping clay side by side"
+        "alt": "Working together: Shaping clay side by side",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/many-little-hands/the-workshop.jpg",
         "title": "The workshop",
         "caption": "38 students building with clay",
-        "alt": "The workshop: 38 students building with clay"
+        "alt": "The workshop: 38 students building with clay",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/many-little-hands/clay-dome.jpg",
         "title": "The dome",
         "caption": "A domed earthen home, built in clay",
-        "alt": "The dome: A domed earthen home, built in clay"
+        "alt": "The dome: A domed earthen home, built in clay",
+        "check": true
       }
     ],
     "cover": "media/architecture/many-little-hands/clay-hands.jpg"
@@ -825,6 +840,102 @@ export const ARCHITECTURE = [
     "cover": "media/architecture/ceramic-domes/dome.jpg"
   },
   {
+    "id": "clay-3d-printing",
+    "group": "Building in earth",
+    "title": "Clay 3D Printing",
+    "subtitle": "Experiments on the 3D Potter",
+    "paragraphs": [
+      "To understand the material's behaviour and the 3D printing process, a set of experiments was conducted. Printer: 3D Potter."
+    ],
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/architecture/clay-3d-printing/nozzle-design.jpg",
+        "title": "Nozzle design",
+        "caption": "A five-corner star-shaped nozzle, to increase adhesion between the layers.",
+        "alt": "Nozzle design: A five-corner star-shaped nozzle, to increase adhesion between the layers."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/clay-3d-printing/first-experiments.jpg",
+        "title": "Experiments",
+        "caption": "To understand the material's behaviour and the 3D printing process, a set of experiments was conducted. Printer: 3D Potter.",
+        "alt": "Experiments: To understand the material's behaviour and the 3D printing process, a set of experiments was conducted. Printer: 3D Potter."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/clay-3d-printing/printing-the-base.jpg",
+        "title": "Printing the base",
+        "caption": "",
+        "alt": "Printing the base"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/clay-3d-printing/glazed-vase.jpg",
+        "title": "Vase",
+        "caption": "A parametric definition to print vases, then fired in the kiln and glazed.",
+        "alt": "Vase: A parametric definition to print vases, then fired in the kiln and glazed."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/clay-3d-printing/dome-1.jpg",
+        "title": "Dome (1)",
+        "caption": "Earth materials favour the dome shape: low on tension and high on compression.",
+        "alt": "Dome (1): Earth materials favour the dome shape: low on tension and high on compression."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/clay-3d-printing/dome-2.jpg",
+        "title": "Dome (2)",
+        "caption": "",
+        "alt": "Dome (2)"
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/clay-3d-printing/crossing-layers.jpg",
+        "title": "Crossing layers",
+        "caption": "Layers cross each other, so the surfaces merge. Each layer cuts part of the crossing layer (0.25 of the layer height) to keep the material continuous.",
+        "alt": "Crossing layers: Layers cross each other, so the surfaces merge. Each layer cuts part of the crossing layer (0.25 of the layer height) to keep the material continuous."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/clay-3d-printing/filling-with-sand.jpg",
+        "title": "Filling the geometry with sand",
+        "caption": "To avoid buckling, the geometry was filled with sand.",
+        "alt": "Filling the geometry with sand: To avoid buckling, the geometry was filled with sand."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/clay-3d-printing/weak-points.jpg",
+        "title": "Depositing more material on weak points",
+        "caption": "A print that failed from cracks in the clay was fixed by depositing more material on its weak points.",
+        "alt": "Depositing more material on weak points: A print that failed from cracks in the clay was fixed by depositing more material on its weak points."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/clay-3d-printing/algorithmic-geometry.jpg",
+        "title": "Algorithmic geometries",
+        "caption": "To increase the surface area.",
+        "alt": "Algorithmic geometries: To increase the surface area."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/clay-3d-printing/thicker-walls.jpg",
+        "title": "Increasing the print thickness",
+        "caption": "A sine wave added on top of the normal toolpath, to make the wall thicker.",
+        "alt": "Increasing the print thickness: A sine wave added on top of the normal toolpath, to make the wall thicker."
+      },
+      {
+        "kind": "photo",
+        "image": "media/architecture/clay-3d-printing/the-vase-100cm.jpg",
+        "title": "The vase",
+        "caption": "Components printed individually, then assembled into a single piece of ceramic almost 100 cm tall. A core printed in the middle stops it buckling and carries the weight.",
+        "alt": "The vase: Components printed individually, then assembled into a single piece of ceramic almost 100 cm tall. A core printed in the middle stops it buckling and carries the weight."
+      }
+    ],
+    "cover": "media/architecture/clay-3d-printing/nozzle-design.jpg"
+  },
+  {
     "id": "concrete-3d-printing",
     "group": "Building in earth",
     "title": "Concrete 3D Printing",
@@ -841,35 +952,40 @@ export const ARCHITECTURE = [
         "poster": "media/architecture/concrete-3d-printing/robot-clip.jpg",
         "title": "The robot printing",
         "caption": "An ABB robot laying concrete along the toolpath",
-        "alt": "The robot printing: An ABB robot laying concrete along the toolpath"
+        "alt": "The robot printing: An ABB robot laying concrete along the toolpath",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/concrete-3d-printing/printed-layers.jpg",
         "title": "Printed layers",
         "caption": "A wall printed in concrete, each layer following the toolpath",
-        "alt": "Printed layers: A wall printed in concrete, each layer following the toolpath"
+        "alt": "Printed layers: A wall printed in concrete, each layer following the toolpath",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/concrete-3d-printing/printed-walls.jpg",
         "title": "On the print bed",
         "caption": "Printed wall elements in the UNSW lab",
-        "alt": "On the print bed: Printed wall elements in the UNSW lab"
+        "alt": "On the print bed: Printed wall elements in the UNSW lab",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/concrete-3d-printing/robot-printing.jpg",
         "title": "The robot at work",
         "caption": "An ABB robot printing a wall",
-        "alt": "The robot at work: An ABB robot printing a wall"
+        "alt": "The robot at work: An ABB robot printing a wall",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/concrete-3d-printing/printed-wall-from-above.jpg",
         "title": "From above",
         "caption": "The printed wall on the bed",
-        "alt": "From above: The printed wall on the bed"
+        "alt": "From above: The printed wall on the bed",
+        "check": true
       }
     ],
     "cover": "media/architecture/concrete-3d-printing/robot-clip.jpg"
@@ -1106,21 +1222,24 @@ export const ARCHITECTURE = [
         "image": "media/architecture/computational-design/canopy-span.jpg",
         "title": "The canopy in elevation",
         "caption": "The roof canopy along its length, carried on its trees",
-        "alt": "The canopy in elevation: The roof canopy along its length, carried on its trees"
+        "alt": "The canopy in elevation: The roof canopy along its length, carried on its trees",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/computational-design/printed-pavilion.jpg",
         "title": "Printed model",
         "caption": "An experimental geometry, 3D-printed",
-        "alt": "Printed model: An experimental geometry, 3D-printed"
+        "alt": "Printed model: An experimental geometry, 3D-printed",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/computational-design/printed-in-hand.jpg",
         "title": "In the hand",
         "caption": "A printed model of a ribbed shell",
-        "alt": "In the hand: A printed model of a ribbed shell"
+        "alt": "In the hand: A printed model of a ribbed shell",
+        "check": true
       },
       {
         "kind": "photo",
@@ -1148,7 +1267,8 @@ export const ARCHITECTURE = [
         "image": "media/architecture/computational-design/printed-wave.jpg",
         "title": "Printed wave",
         "caption": "A parametric surface, 3D-printed",
-        "alt": "Printed wave: A parametric surface, 3D-printed"
+        "alt": "Printed wave: A parametric surface, 3D-printed",
+        "check": true
       },
       {
         "kind": "photo",
@@ -1182,42 +1302,48 @@ export const ARCHITECTURE = [
         "image": "media/architecture/kheper/lampshade-outdoors.jpg",
         "title": "Lampshade in the sun",
         "caption": "The same printed lampshade, with its shadow",
-        "alt": "Lampshade in the sun: The same printed lampshade, with its shadow"
+        "alt": "Lampshade in the sun: The same printed lampshade, with its shadow",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/kheper/printed-detail.jpg",
         "title": "Printed detail",
         "caption": "Nodes and struts of a printed Kheper geometry, close up",
-        "alt": "Printed detail: Nodes and struts of a printed Kheper geometry, close up"
+        "alt": "Printed detail: Nodes and struts of a printed Kheper geometry, close up",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/kheper/printed-sphere.jpg",
         "title": "Printed sphere",
         "caption": "A printed Kheper sphere in the hand",
-        "alt": "Printed sphere: A printed Kheper sphere in the hand"
+        "alt": "Printed sphere: A printed Kheper sphere in the hand",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/kheper/torus-knots.jpg",
         "title": "Torus loops",
         "caption": "Torus loops at two frequencies",
-        "alt": "Torus loops: Torus loops at two frequencies"
+        "alt": "Torus loops: Torus loops at two frequencies",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/kheper/torus-ring.jpg",
         "title": "Torus lattice",
         "caption": "A lattice wrapped on a torus",
-        "alt": "Torus lattice: A lattice wrapped on a torus"
+        "alt": "Torus lattice: A lattice wrapped on a torus",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/kheper/torus-dome.jpg",
         "title": "Dome of loops",
         "caption": "Torus loops laid over a dome",
-        "alt": "Dome of loops: Torus loops laid over a dome"
+        "alt": "Dome of loops: Torus loops laid over a dome",
+        "check": true
       }
     ],
     "cover": "media/architecture/kheper/lampshade-lit.jpg"
@@ -1308,14 +1434,16 @@ export const ARCHITECTURE = [
         "image": "media/architecture/digital-engineering/reinforcement-model.jpg",
         "title": "Reinforcement model",
         "caption": "Reinforcement modelled in Revit",
-        "alt": "Reinforcement model: Reinforcement modelled in Revit"
+        "alt": "Reinforcement model: Reinforcement modelled in Revit",
+        "check": true
       },
       {
         "kind": "photo",
         "image": "media/architecture/digital-engineering/piles.jpg",
         "title": "Piles",
         "caption": "Piles under a slab, modelled in Revit",
-        "alt": "Piles: Piles under a slab, modelled in Revit"
+        "alt": "Piles: Piles under a slab, modelled in Revit",
+        "check": true
       }
     ],
     "cover": "media/architecture/digital-engineering/tunnel-segments.jpg"

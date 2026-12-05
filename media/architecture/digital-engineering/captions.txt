@@ -1,5 +1,6 @@
 # One line per file, in the order to show them: file name | title | caption
+# A caption starting with "?" was written by Claude, not taken from your own text: it shows in red until checked.
 tunnel-segments.jpg | Tunnel segments | The tunnel's geometry and its concrete segments, modelled in Revit: over 1,200 adaptive family instances placed with Dynamo
 column-reinforcement.jpg | Reinforcement tonnage | Calculating the total tonnage of reinforcement in the columns, using Revit, Dynamo, Python and Excel
-reinforcement-model.jpg | Reinforcement model | Reinforcement modelled in Revit
-piles.jpg | Piles | Piles under a slab, modelled in Revit
+reinforcement-model.jpg | Reinforcement model | ? Reinforcement modelled in Revit
+piles.jpg | Piles | ? Piles under a slab, modelled in Revit

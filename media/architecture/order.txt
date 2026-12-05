@@ -4,6 +4,7 @@
 many-little-hands
 super-adobe
 ceramic-domes
+clay-3d-printing
 concrete-3d-printing
 ## Computation
 computational-design

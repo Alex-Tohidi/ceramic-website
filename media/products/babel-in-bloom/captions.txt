@@ -1,6 +1,7 @@
 # One line per file, in the order to show them: file name | title | caption
+# A caption starting with "?" was written by Claude, not taken from your own text: it shows in red until checked.
 # Files not listed here are shown after these, titled from their file name.
 babel-in-bloom-tower.jpg | Babel in Bloom | Porcelain, printed level by level, assembled and cut by hand
 babel-in-bloom-from-above.jpg | From above | The plan: circles of the torus, one per level
-babel-in-bloom-lit.jpg | Lit from inside | The light in the base glows through every arch
+babel-in-bloom-lit.jpg | Lit from inside | ? The light in the base glows through every arch
 openings.mp4 | The openings | Arches cut by hand through the printed walls

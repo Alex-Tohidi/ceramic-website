@@ -52,6 +52,8 @@ In each product or works folder:
 - `captions.txt` (optional) sets the order and the words under each picture, one line per file:
   `file name | title | caption`. Files not listed come after, titled from their file name
   (`glaze-tests.jpg` shows as "Glaze tests").
+- A caption starting with `?` shows in **red** on the site: Claude wrote it, not you.
+  Check the words, then delete the `?` and the caption turns grey like the rest.
 
 **On GitHub, in the browser:** open the folder, then *Add file → Upload files*
 (or click a file, then the bin icon to delete it), and *Commit changes*. A

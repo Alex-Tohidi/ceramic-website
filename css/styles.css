@@ -322,6 +322,8 @@ button.work-media.play { cursor: pointer; }
 }
 .work figcaption { font-size: 12px; color: var(--muted); padding-top: 8px; background: var(--bg); }
 .work-caption { display: block; color: var(--muted); opacity: 0.8; }
+/* temporary review marker: captions written by Claude, to be checked by the owner */
+.work-caption.check, .about-figure figcaption.check { color: #ff5a4e; opacity: 1; }
 .more { margin: 20px 0 0; font-size: 14px; background: var(--bg); display: inline-block; }
 .more a { border-bottom: 1px solid var(--ink); text-decoration: none; }
 
@@ -512,7 +514,7 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
 .about-lede p { margin: 0 0 14px; }
 .about-lede p:first-child { font-family: var(--font-display); font-size: 25px; line-height: 1.35; }
 .about-figure { margin: 0; }
-.about-figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--viewer-flat); }
+.about-figure img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--viewer-flat); }
 .about-figure figcaption { font-size: 12px; color: var(--muted); padding-top: 8px; background: var(--bg); }
 
 .about-quote blockquote {

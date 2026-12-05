@@ -23,7 +23,8 @@
 //     photo
 //   - captions.txt (optional): one line per file, in the order to show them:
 //         lit-from-below.mp4 | Lit from below | Glazed porcelain, lit
-//     file name | title | caption. Files not listed come after, by name,
+//     file name | title | caption (a caption starting with "?" shows in red,
+//     to be checked). Files not listed come after, by name,
 //     titled from their file name ("glaze-tests.jpg" -> "Glaze tests").
 //
 // Run: node tools/build-media.mjs   (GitHub runs it for you on every push
@@ -74,8 +75,12 @@ function scan(rel) {
     const c = caps.find((x) => x.file === f) ?? {};
     const path = `${rel}/${f}`;
     const title = c.title || (f === coverFile ? coverTitle(rel) : titleFrom(f));
-    const caption = c.caption || "";
-    const item = { title, caption, alt: caption ? `${title}: ${caption}` : title };
+    // A caption starting with "?" was written by Claude rather than taken
+    // from the owner's own text: shown in red until the owner has checked it
+    // (a temporary review marker; delete the "?" to clear it).
+    const check = (c.caption || "").startsWith("?");
+    const caption = (c.caption || "").replace(/^\?\s*/, "");
+    const item = { title, caption, alt: caption ? `${title}: ${caption}` : title, ...(check ? { check: true } : {}) };
     if (CLIP.has(extname(f).toLowerCase())) {
       const still = [...stills].find((s) => basename(s, extname(s)) === basename(f, extname(f)));
       return { kind: "clip", clip: path, ...(still ? { poster: `${rel}/${still}` } : {}), ...item };

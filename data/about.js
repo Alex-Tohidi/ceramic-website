@@ -13,9 +13,10 @@ export const ABOUT = {
 
   // the picture beside the introduction
   image: {
-    src: "media/architecture/ceramic-domes/exhibition-2.jpg",
-    alt: "A 3D-printed earth dome and clay vessels on show, lit against a dark wall",
-    caption: "A printed earth dome with clay vessels, printed, dried and fired as one process.",
+    src: "media/about/portrait.jpg",
+    alt: "Alexander Tohidi in front of a blackboard of torus drawings, holding a printed torus",
+    caption: "Alexander Tohidi, with a printed torus.",
+    check: true, // written by Claude: shown in red until checked
   },
 
   quote: "Earth and clay are arguably the definition of matter itself: everything else we build with is ultimately extracted from them. The oldest material we have, and yet full of untapped possibility.",

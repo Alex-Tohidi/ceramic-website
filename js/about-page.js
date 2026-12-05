@@ -17,7 +17,7 @@ document.getElementById("about").innerHTML = `
     </div>
     <figure class="about-figure">
       <img src="${esc(A.image.src)}" alt="${esc(A.image.alt)}" />
-      <figcaption>${esc(A.image.caption)}</figcaption>
+      <figcaption${A.image.check ? ' class="check"' : ""}>${esc(A.image.caption)}</figcaption>
     </figure>
   </section>
 
