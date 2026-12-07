@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flower Fold · Lab · A.T. 3D Earth</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../brand/logo/favicon-32.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a botanist's bench: precise, calm, a little tender
+   IDEA: a pressed-flower plate that comes alive and blooms
+   PICTURE: the live folding flower, large and orbitable, over a faint construction drawing
+   COLOUR and TYPE: petal magenta, leaf green, pollen yellow on paper white; Fraunces + Inter
+   LAYOUT: viewport left, control strip right; stacks under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3f4,#0f0b10);--panel:light-dark(#ffffff,#19131b);--ink:light-dark(#1d1320,#f1e9f2);--mute:light-dark(#6a5870,#b3a3b8);--line:light-dark(#e6dbe6,#30253a);--petal:#b3236b;--leaf:#2f7d4f;--mtn:#d1263b;--val:#1d6fe0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(3vw,16px);background:#12110f;color:#ebe5da;font:500 14px/1.4 'Hanken Grotesk',system-ui,sans-serif"><a href="../lab.html" style="color:inherit;text-decoration:none">&larr; Lab</a><a href="../index.html" style="color:inherit;text-decoration:none;opacity:.8">A.T. 3D Earth</a></div>
+<style>
+.strip{background:var(--petal);color:#fff;padding:14px max(3vw,16px);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.strip h1{font-size:clamp(22px,3vw,32px);line-height:1.1}
+.strip p{margin:0;opacity:.9;font-size:14px;max-width:80ch}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;padding:14px max(3vw,16px) 28px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.view{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:580px;overflow:hidden}
+@media(max-width:600px){.view{min-height:420px}}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tag{position:absolute;left:10px;top:10px;background:var(--petal);color:#fff;font:600 13px Inter;padding:3px 8px;border-radius:3px}
+.hud{position:absolute;left:10px;bottom:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px 18px;font:500 13px Inter;pointer-events:none}
+.hud b{font-variant-numeric:tabular-nums}
+.legend{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px;font:500 13px Inter;background:color-mix(in srgb,var(--panel) 85%,transparent);padding:6px 10px;border-radius:4px;border:1px solid var(--line)}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+</style>
+<header class="strip">
+  <h1>Flower fold: from bud to bloom</h1>
+  <p>A folding flower built on your construction drawing, with six round petals. Drag to rotate in any direction, right-drag to pan, scroll to zoom.</p>
+</header>
+<main class="wrap">
+<section class="view" id="view">
+  <div class="load" id="load">Loading the 3D viewer…</div>
+  <div class="tag">Perspective</div>
+  <div class="legend">
+    <span><i style="background:var(--mtn)"></i>Mountain folds</span>
+    <span><i style="background:var(--val)"></i>Valley folds</span>
+    <span><i style="background:#e0a21b"></i>Curved hinges (petal base, tip)</span>
+    <span><i style="background:var(--ink)"></i>Petal edge</span>
+  </div>
+  <div class="hud">
+    <span>Stage <b id="hStage">bud</b></span>
+    <span>Flower height <b id="hH">0</b> mm</span>
+    <span>Spread <b id="hW">0</b> mm</span>
+    <span>Avg stretch <b id="hStr">0.0</b>%</span>
+  </div>
+</section>
+<style>
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:14px;align-self:start}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.row label{font-weight:500;font-size:14px}
+.row output{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);white-space:nowrap}
+.row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--petal);height:28px}
+.row small{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.35}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button,select{font:600 14px Inter;min-height:44px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--petal);border-color:var(--petal);color:#fff}
+select{width:100%;font-weight:500;font-size:16px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--petal);outline-offset:2px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:14px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:32px}
+.checks input{width:18px;height:18px;accent-color:var(--petal)}
+</style>
+<aside class="panel" aria-label="Controls">
+  <div class="btns">
+    <button class="pri" id="bPlay">Pause</button>
+    <button id="bAnim">Auto-bloom: on</button>
+    <button id="bReset">Reset</button>
+    <button id="bSpin">Spin view: off</button>
+    <button id="bView">Reset view</button>
+  </div>
+  <div class="row"><label for="sBloom">Bloom</label><output id="oBloom"></output>
+    <input type="range" id="sBloom" min="0" max="100" step="1" value="20">
+    <small>0% is a closed bud: petals raised at their base hinge and pleats folded. 100% is fully open with the petals bent slightly back. Auto-bloom cycles through it.</small></div>
+  <div class="row"><label for="sCurl">Petal tip curl</label><output id="oCurl"></output>
+    <input type="range" id="sCurl" min="0" max="90" step="1" value="35">
+    <small>A curved crease near each tip. It tucks the tips inward in the bud and rolls them outward in full bloom, like a lily.</small></div>
+  <div class="row"><label for="sGrav">Gravity load</label><output id="oGrav"></output>
+    <input type="range" id="sGrav" min="0" max="100" step="1" value="25"></div>
+  <div class="row"><label for="sCrease">Hinge strength</label><output id="oCrease"></output>
+    <input type="range" id="sCrease" min="0" max="100" step="1" value="80"></div>
+  <div class="row"><label for="sFlat">Petal stiffness</label><output id="oFlat"></output>
+    <input type="range" id="sFlat" min="0" max="100" step="1" value="35">
+    <small>Low lets the petals sag and cup like soft tissue. High keeps each panel flat like card.</small></div>
+  <div class="row"><label for="sLen">Edge length strength</label><output id="oLen"></output>
+    <input type="range" id="sLen" min="5" max="100" step="1" value="100"></div>
+  <div class="row"><label for="sAnc">Support</label><span></span>
+    <select id="sAnc" style="grid-column:1/-1">
+      <option value="sepal" selected>Stem with sepals underneath</option>
+      <option value="stem">Stem only (petals can hang)</option>
+      <option value="tips">Petal tips held</option>
+      <option value="floor">Lying on a floor</option>
+    </select></div>
+  <div class="checks">
+    <label><input type="checkbox" id="cHinge" checked>Load on hinges only</label>
+    <label><input type="checkbox" id="cFace" checked>Petals</label>
+    <label><input type="checkbox" id="cM" checked>Mountain folds</label>
+    <label><input type="checkbox" id="cV" checked>Valley folds</label>
+    <label><input type="checkbox" id="cC" checked>Curved hinges</label>
+    <label><input type="checkbox" id="cB" checked>Petal edge</label>
+    <label><input type="checkbox" id="cG" checked>Base drawing</label>
+    <label><input type="checkbox" id="cE">Mesh edges</label>
+  </div>
+</aside>
+</main>
+<style>
+.notes{padding:0 max(3vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.card h2{font-size:18px;margin-bottom:6px}
+.card p{margin:0 0 8px;max-width:68ch}
+</style>
+<section class="notes">
+  <div class="card">
+    <h2>From your drawing</h2>
+    <p>Let <i>a</i> = 40 mm. The six petal circles from your sketch (radius <i>a</i>, centred 2<i>a</i> out on the 60° lines) give the round petals. The notches between them stop at 1.75<i>a</i>. The radial lines of the drawing become the hinges. The faint grey construction lines in the viewer show your base drawing.</p>
+  </div>
+  <div class="card">
+    <h2>How it folds</h2>
+    <p>Real flowers open by growth at the base of each petal, which acts as a hinge. Here a circular hinge around the centre (the receptacle) raises all six petals together. Twelve radial pleats take up the shortened edge as they rise: each petal's midrib is a valley fold and the seam between two petals is a mountain fold.</p>
+    <p>A curved crease near each tip tucks the tips in for the bud and rolls them back in full bloom. The six petals move with the same symmetry as a real flower, and the bud closes with a slight twist, like a morning glory. Sepals support the base, and gravity pulls the hinge points down.</p>
+  </div>
+  <div class="card">
+    <h2>Reading the result</h2>
+    <p>This is an experiment, solved with a Kangaroo-style position solver: edge lengths, hinge angles and gravity. The stretch readout gives the average stretch the sheet needs to reach each pose. About 1% or less means the pose could be made from card. The closed bud needs about 3%, so a physical model would need a little give, such as fabric or thin polypropylene.</p>
+  </div>
+</section>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/TrackballControls.js"></script>
+<script>
+{
+// ---- geometry ----
+function buildModel(opt){
+  const s=41, R=72.3346, base=Math.atan2(71.014084,-13.666668);
+  const twist=(opt&&opt.twist!=null)?opt.twist:0.45, ir=(opt&&opt.ir)||0.32;
+  const centers=[[0,0]];
+  const p0=[-s/3,s*Math.sqrt(3)];
+  for(let k=0;k<6;k++){const a=k*Math.PI/3,ca=Math.cos(a),sa=Math.sin(a);centers.push([p0[0]*ca-p0[1]*sa,p0[0]*sa+p0[1]*ca]);}
+  const hexes=centers.map(c=>{const C=[];for(let k=0;k<6;k++){const a=k*Math.PI/3;C.push([c[0]+s*Math.cos(a),c[1]+s*Math.sin(a)]);}
+    const M=C.map((p,k)=>{const q=C[(k+1)%6];return[(p[0]+q[0])/2,(p[1]+q[1])/2];});
+    const I=[];for(let k=0;k<6;k++){const a=k*Math.PI/3+twist;I.push([c[0]+ir*s*Math.cos(a),c[1]+ir*s*Math.sin(a)]);}
+    return {c,C,M,I};});
+  const key=[];hexes.forEach(h=>{key.push(...h.C,...h.M);});
+  const V=[],tol=1e-2;
+  const vid=p=>{for(let i=0;i<V.length;i++)if(Math.abs(V[i][0]-p[0])<tol&&Math.abs(V[i][1]-p[1])<tol)return i;V.push([p[0],p[1]]);return V.length-1;};
+  const T=[],crease=new Map(); // edge key -> 'M'|'V'
+  const ek=(a,b)=>a<b?a+'_'+b:b+'_'+a;
+  const onSeg=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy;const t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L2;
+    if(t<=1e-6||t>=1-1e-6)return -1;const cx=a[0]+t*dx-p[0],cy=a[1]+t*dy-p[1];return (cx*cx+cy*cy<1e-4)?t:-1;};
+  const chain=(a,b)=>{const pts=[];key.forEach(p=>{const t=onSeg(p,a,b);if(t>0&&!pts.some(q=>Math.abs(q.t-t)<1e-6))pts.push({t,p});});
+    pts.sort((u,v)=>u.t-v.t);return [a,...pts.map(q=>q.p),b];};
+  hexes.forEach(h=>{
+    const cid=vid(h.c), Ii=h.I.map(vid);
+    for(let k=0;k<6;k++){T.push([cid,Ii[k],Ii[(k+1)%6]]);}
+    for(let k=0;k<6;k++){
+      const ia=Ii[k],ib=Ii[(k+1)%6];
+      const c1=chain(h.C[k],h.M[k]).map(vid), c2=chain(h.M[k],h.C[(k+1)%6]).map(vid);
+      for(let j=0;j<c1.length-1;j++)T.push([ia,c1[j],c1[j+1]]);
+      T.push([ia,vid(h.M[k]),ib]);
+      for(let j=0;j<c2.length-1;j++)T.push([ib,c2[j],c2[j+1]]);
+      crease.set(ek(ia,ib),'M'); crease.set(ek(ia,vid(h.C[k])),'M'); crease.set(ek(ib,vid(h.M[k])),'V');
+    }
+  });
+  // fill small gap holes between hexes (pinwheel gaps)
+  {const em=new Map();T.forEach(t=>{for(let j=0;j<3;j++){const a=t[j],b=t[(j+1)%3],k=ek(a,b);em.set(k,(em.get(k)||0)+1);}});
+   const bnd=[];T.forEach(t=>{for(let j=0;j<3;j++){const a=t[j],b=t[(j+1)%3];if(em.get(ek(a,b))===1)bnd.push([a,b]);}});
+   const adj=new Map();bnd.forEach(([a,b])=>{(adj.get(a)||adj.set(a,[]).get(a)).push(b);(adj.get(b)||adj.set(b,[]).get(b)).push(a);});
+   const seen=new Set();
+   bnd.forEach(([a,b])=>{const n=adj.get(b)||[];n.forEach(c=>{if(c!==a&&(adj.get(c)||[]).includes(a)){const k=[a,b,c].sort((x,y)=>x-y).join();if(!seen.has(k)){seen.add(k);T.push([a,b,c]);}}});});}
+  // orient CCW
+  T.forEach(t=>{const[a,b,c]=t.map(i=>V[i]);if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])<0){const x=t[1];t[1]=t[2];t[2]=x;}});
+  const edges=new Map();
+  T.forEach((t,ti)=>{for(let j=0;j<3;j++){const a=t[j],b=t[(j+1)%3],k=ek(a,b);if(!edges.has(k))edges.set(k,{a,b,tris:[]});edges.get(k).tris.push({ti,opp:t[(j+2)%3],a,b});}});
+  const E=[],H=[],B=[];
+  for(const [k,e] of edges){E.push([e.a,e.b]);
+    if(e.tris.length===1)B.push([e.tris[0].a,e.tris[0].b]);
+    else if(e.tris.length===2){const t1=e.tris[0],t2=e.tris[1];// t1 has a->b CCW with opp x2 on left
+      H.push({a:t1.a,b:t1.b,c:t1.opp,d:t2.opp,type:crease.get(k)||'F'});}
+    else console.warn('nonmanifold',k);}
+  return {V,T,E,H,B,hexes};
+}
+// ---- solver ----
+function dihedral(P,h){
+  const x0=P[h.a],x1=P[h.b],x2=P[h.c],x3=P[h.d];
+  const e=sub(x1,x0),n1=cross(e,sub(x2,x0)),n2=cross(sub(x3,x0),e);
+  const le=len(e);const ln1=len(n1),ln2=len(n2);if(ln1<1e-12||ln2<1e-12)return 0;
+  const c=dot(n1,n2)/(ln1*ln2), sv=dot(cross(n1,n2),e)/(ln1*ln2*le);
+  return Math.atan2(sv,c);
+}
+function dgrad(P,h){const x0=P[h.a],x1=P[h.b],x2=P[h.c],x3=P[h.d];const e=sub(x1,x0),le=len(e)||1e-9;
+ const n1=cross(e,sub(x2,x0)),n2=cross(sub(x3,x0),e);const q1=dot(n1,n1)||1e-12,q2=dot(n2,n2)||1e-12;
+ const s0a=dot(sub(x1,x2),e)/le,s0b=dot(sub(x1,x3),e)/le,s1a=dot(sub(x2,x0),e)/le,s1b=dot(sub(x3,x0),e)/le;
+ const G=[[0,0,0],[0,0,0],[0,0,0],[0,0,0]];
+ for(let d=0;d<3;d++){const a1=n1[d]/q1,a2=n2[d]/q2;G[0][d]=s0a*a1+s0b*a2;G[1][d]=s1a*a1+s1b*a2;G[2][d]=-le*a1;G[3][d]=-le*a2;}
+ return G;}
+function sub(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function len(a){return Math.hypot(a[0],a[1],a[2])}
+if(typeof module!=='undefined')module.exports={buildModel,dihedral};
+function makeSim(m){
+  const n=m.V.length;
+  const P=m.V.map(v=>[v[0],v[1],0]),Q=P.map(p=>p.slice()),W=new Float64Array(n).fill(1);
+  const rest=m.E.map(([a,b])=>len(sub(P[a],P[b])));
+  return {m,P,Q,W,rest,anchors:[]};
+}
+function symmetrize(S){const{P,Q,sym}=S,N=sym.length,cs=[],sn=[];for(let k=0;k<N;k++){cs.push(Math.cos(2*Math.PI*k/N));sn.push(Math.sin(2*Math.PI*k/N));}
+  for(const A of [P,Q]){const out=new Array(A.length);
+    for(let i=0;i<A.length;i++){let x=0,y=0,z=0;for(let k=0;k<N;k++){const p=A[sym[k][i]];// rotate back by -k
+        x+=p[0]*cs[k]+p[1]*sn[k];y+=-p[0]*sn[k]+p[1]*cs[k];z+=p[2];}out[i]=[x/N,y/N,z/N];}
+    for(let i=0;i<A.length;i++)if(S.W[i]){A[i][0]=out[i][0];A[i][1]=out[i][1];A[i][2]=out[i][2];}}}
+function setAnchors(S,ids){S.W.fill(1);ids.forEach(i=>S.W[i]=0);S.anchors=ids.map(i=>[i,S.m.V[i][0],S.m.V[i][1],0]);}
+function reset(S){S.m.V.forEach((v,i)=>{S.P[i]=[v[0],v[1],0];S.Q[i]=[v[0],v[1],0];});}
+function step(S,prm){
+  const {P,Q,W,m,rest}=S,n=P.length,dt=1/60,sub_=prm.substeps||3,h=dt/sub_;
+  const g=prm.gravity, damp=prm.damping??0.985;
+  for(let s=0;s<sub_;s++){
+    for(let i=0;i<n;i++){if(!W[i])continue;const p=P[i],q=Q[i];
+      const vx=(p[0]-q[0])*damp,vy=(p[1]-q[1])*damp,vz=(p[2]-q[2])*damp;
+      q[0]=p[0];q[1]=p[1];q[2]=p[2];p[0]+=vx;p[1]+=vy;p[2]+=vz-g*(S.L?S.L[i]:1)*h*h;}
+    for(let it=0;it<(prm.iters||10);it++){
+      if(prm.floor!=null)for(let i=0;i<n;i++)if(P[i][2]<prm.floor){P[i][2]=prm.floor;}
+      if(S.Sepal)for(const i of S.Sepal)if(P[i][2]<0)P[i][2]=0;
+      // hinges
+      for(const hg of m.H){
+        const tgt=hg.type==='M'?prm.fold*(prm.mr??1):hg.type==='V'?-prm.fold*(prm.vr??1):hg.type==='C'?(prm.curl||0):hg.type==='R'?-(prm.lift||0):0;
+        const k=hg.type==='F'?prm.flat:hg.type==='V'?prm.crease*(prm.vk??1):hg.type==='M'?prm.crease*(prm.mk??1):prm.crease; if(k<=0)continue;
+        let C=dihedral(P,hg)-tgt;if(C>Math.PI)C-=2*Math.PI;if(C<-Math.PI)C+=2*Math.PI; if(Math.abs(C)<1e-6)continue;
+        const ids=[hg.a,hg.b,hg.c,hg.d],G=dgrad(P,hg);let den=0;
+        for(let j=0;j<4;j++)if(W[ids[j]])den+=dot(G[j],G[j]);
+        if(den<1e-10)continue;let sc=-k*C/den;
+        let mx=0;for(let j=0;j<4;j++)mx=Math.max(mx,Math.abs(sc)*len(G[j]));const lim=prm.maxMove||1.5;if(mx>lim)sc*=lim/mx;
+        ids.forEach((i,j)=>{if(!W[i])return;P[i][0]+=sc*G[j][0];P[i][1]+=sc*G[j][1];P[i][2]+=sc*G[j][2];});
+      }
+      // lengths
+      for(let e=0;e<m.E.length;e++){const[a,b]=m.E[e],wa=W[a],wb=W[b],ws=wa+wb;if(!ws)continue;
+        const d=sub(P[b],P[a]),L=len(d)||1e-9,c=(L-rest[e])/L*prm.stiff/ws;
+        P[a][0]+=wa*c*d[0];P[a][1]+=wa*c*d[1];P[a][2]+=wa*c*d[2];P[b][0]-=wb*c*d[0];P[b][1]-=wb*c*d[1];P[b][2]-=wb*c*d[2];}
+    }
+    if(S.sym)symmetrize(S);
+  }
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{makeSim,setAnchors,reset,step,symmetrize});
+
+function buildFlower(o){
+  o=o||{};const a=o.a||40,NA=o.na||48,NR=o.nr||8,kc=o.kc||6,curlHalf=(o.curlHalf||22)*Math.PI/180;
+  const R=th=>{let best=1.75*a;for(let k=0;k<6;k++){let ps=th-k*Math.PI/3;ps=Math.atan2(Math.sin(ps),Math.cos(ps));const s=Math.sin(ps);
+      if(Math.abs(s)<0.5){const r=2*a*Math.cos(ps)+Math.sqrt(a*a-4*a*a*s*s);if(r>best)best=r;}}return best;};
+  const V=[[0,0]],T=[],TT=[];const id=(k,j)=>k===0?0:1+(k-1)*NA+((j%NA)+NA)%NA;
+  for(let k=1;k<=NR;k++)for(let j=0;j<NA;j++){const th=2*Math.PI*j/NA,t=k/NR,r=t*R(th);V.push([r*Math.cos(th),r*Math.sin(th)]);}
+  for(let j=0;j<NA;j++)T.push([0,id(1,j),id(1,j+1)]);
+  for(let k=1;k<NR;k++)for(let j=0;j<NA;j++){const a0=id(k,j),a1=id(k,j+1),b0=id(k+1,j),b1=id(k+1,j+1);
+    if((j+k)%2){T.push([a0,b0,b1]);T.push([a0,b1,a1]);}else{T.push([a0,b0,a1]);T.push([a1,b0,b1]);}}
+  const ek=(p,q)=>p<q?p+'_'+q:q+'_'+p,crease=new Map(),step=NA/12;
+  for(let j=0;j<NA;j+=step){const typ=(j/step)%2===0?'V':'M';for(let k=(o.kr||2);k<NR;k++)crease.set(ek(id(k,j),id(k+1,j)),typ);}
+  for(let j=0;j<NA;j++){const th=2*Math.PI*(j+0.5)/NA;let ps=th;ps=Math.atan2(Math.sin(ps*6)/1,Math.cos(ps*6))/6;
+    if(Math.abs(ps)<curlHalf)crease.set(ek(id(kc,j),id(kc,j+1)),'C');}
+  const kr=o.kr||2;for(let j=0;j<NA;j++)crease.set(ek(id(kr,j),id(kr,j+1)),'R');
+  T.forEach(t=>{const[p,q,r]=t.map(i=>V[i]);if((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0])<0){const x=t[1];t[1]=t[2];t[2]=x;}});
+  const edges=new Map();
+  T.forEach((t,ti)=>{for(let j=0;j<3;j++){const p=t[j],q=t[(j+1)%3],k=ek(p,q);if(!edges.has(k))edges.set(k,{a:p,b:q,tris:[]});edges.get(k).tris.push({opp:t[(j+2)%3],a:p,b:q});}});
+  const E=[],H=[],B=[];
+  for(const[k,e]of edges){E.push([e.a,e.b]);if(e.tris.length===1)B.push([e.tris[0].a,e.tris[0].b]);
+    else{const t1=e.tris[0],t2=e.tris[1];H.push({a:t1.a,b:t1.b,c:t1.opp,d:t2.opp,type:crease.get(k)||'F'});}}
+  const tpar=V.map((v,i)=>i===0?0:Math.floor((i-1)/NA+1)/NR);
+  const sym=[];for(let r=0;r<6;r++){const mp=new Int32Array(V.length);mp[0]=0;for(let k=1;k<=NR;k++)for(let j=0;j<NA;j++)mp[id(k,j)]=id(k,j+r*NA/6);sym.push(mp);}
+  return {V,T,E,H,B,tpar,a,NA,NR,sym};
+}
+if(typeof module!=='undefined')module.exports={buildFlower};
+
+const $=id=>document.getElementById(id);
+const m=buildFlower(),S=makeSim(m),n=m.V.length,a=m.a;S.sym=m.sym;
+const hingeV=new Set();m.H.forEach(h=>{if(h.type!=='F'){hingeV.add(h.a);hingeV.add(h.b);}});
+S.L=new Float64Array(n);
+const nx=new Map();m.B.forEach(([p,q])=>nx.set(p,q));const loop=[];{let s=m.B[0][0],k=s;do{loop.push(k);k=nx.get(k);}while(k!==s&&loop.length<2000);}
+const rad=i=>Math.hypot(m.V[i][0],m.V[i][1]);
+const tips=[];for(let k=0;k<6;k++){const th=k*Math.PI/3;let best=-1,bd=1e9;loop.forEach(i=>{const d=Math.hypot(m.V[i][0]-3*a*Math.cos(th),m.V[i][1]-3*a*Math.sin(th));if(d<bd){bd=d;best=i;}});tips.push(best);}
+const sepal=[...Array(n).keys()].filter(i=>i>0&&m.tpar[i]<=0.375);
+const st={run:true,anim:true,t:0,spin:false,bloom:20};
+
+function applySupports(){const sup=$('sAnc').value;
+  setAnchors(S,sup==='tips'?tips:sup==='floor'?[]:[0]);reset(S);
+  S.Sepal=sup==='sepal'?sepal:null;
+  // start slightly cupped upward so the bud forms on top
+  S.P.forEach((p,i)=>{if(!S.W[i])return;const r=Math.hypot(p[0],p[1]);p[2]=(sup==='floor'?0.05:0)+0.02*r;S.Q[i][2]=p[2];});
+  buildMarkers();}
+function loadMask(){const only=$('cHinge').checked;for(let i=0;i<n;i++)S.L[i]=only?(hingeV.has(i)?1:0):1;}
+
+// ---- three.js ----
+const view=$('view');
+let renderer,scene,camera,controls,petals,lines={},markers,stem,base;
+try{
+renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+view.prepend(renderer.domElement);$('load').remove();
+scene=new THREE.Scene();
+camera=new THREE.PerspectiveCamera(35,1,1,5000);camera.up.set(0,0,1);camera.position.set(300,-360,260);
+controls=new THREE.TrackballControls(camera,renderer.domElement);controls.target.set(0,0,10);controls.rotateSpeed=3.2;controls.zoomSpeed=1.2;controls.panSpeed=0.8;controls.dynamicDampingFactor=0.15;controls.update();
+scene.add(new THREE.HemisphereLight(0xfff6f8,0x6d6070,0.8));
+const dl=new THREE.DirectionalLight(0xffffff,0.65);dl.position.set(180,-120,420);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffe8f0,0.25);dl2.position.set(-200,200,-150);scene.add(dl2);
+// faded grid
+{const pts=[],Hh=300,stp=20;for(let x=-Hh;x<=Hh;x+=stp){pts.push(x,-Hh,0,x,Hh,0,-Hh,x,0,Hh,x,0);}
+ const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+ const gm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{col:{value:new THREE.Color(0x8a8090)},op:{value:0.2},r0:{value:60},r1:{value:300}},
+  vertexShader:'varying vec2 vp;void main(){vp=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader:'uniform vec3 col;uniform float op,r0,r1;varying vec2 vp;void main(){float al=op*(1.0-smoothstep(r0,r1,length(vp)));if(al<0.003)discard;gl_FragColor=vec4(col,al);}'});
+ const grid=new THREE.LineSegments(gg,gm);grid.position.z=-160;scene.add(grid);}
+// base drawing (construction geometry from the sketch), on the ground plane
+base=new THREE.Group();{const mat=new THREE.LineBasicMaterial({color:0x8a7a90,transparent:true,opacity:.45});
+ const circ=(cx,cy,r)=>{const p=[];for(let i=0;i<=96;i++){const t=i/96*2*Math.PI;p.push(new THREE.Vector3(cx+r*Math.cos(t),cy+r*Math.sin(t),0));}base.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p),mat));};
+ circ(0,0,a/2);circ(0,0,a);circ(0,0,2*a);for(let k=0;k<6;k++){const t=k*Math.PI/3;circ(2*a*Math.cos(t),2*a*Math.sin(t),a);
+  base.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0),new THREE.Vector3(3*a*Math.cos(t),3*a*Math.sin(t),0)]),mat));}
+ base.position.z=-159;scene.add(base);}
+// stem + sepals
+stem=new THREE.Group();
+{const sm=new THREE.MeshPhongMaterial({color:0x2f7d4f,shininess:20});
+ const c=new THREE.Mesh(new THREE.CylinderGeometry(3.2,4.2,158,16),sm);c.rotation.x=Math.PI/2;c.position.z=-79-1;stem.add(c);
+ const sg=new THREE.ConeGeometry(0.375*1.75*a,10,6,1,true);const s=new THREE.Mesh(sg,new THREE.MeshPhongMaterial({color:0x3a8f5c,side:THREE.DoubleSide,transparent:true,opacity:.85}));
+ s.rotation.x=-Math.PI/2;s.rotation.y=Math.PI/6;s.position.z=-5.5;s.name='sepal';stem.add(s);}
+scene.add(stem);
+// petals with vertex colours: pollen yellow centre to magenta to pale tips
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));
+const col=new Float32Array(n*3),cA=new THREE.Color(0xf2c230),cB=new THREE.Color(0xa3155c),cC=new THREE.Color(0xf6b8d2),tmp=new THREE.Color();
+for(let i=0;i<n;i++){const t=m.tpar[i];if(t<0.2)tmp.copy(cA).lerp(cB,t/0.2);else tmp.copy(cB).lerp(cC,(t-0.2)/0.8);col.set([tmp.r,tmp.g,tmp.b],3*i);}
+pg.setAttribute('color',new THREE.BufferAttribute(col,3));pg.setIndex(m.T.flat());
+petals=new THREE.Mesh(pg,new THREE.MeshPhongMaterial({vertexColors:true,side:THREE.DoubleSide,shininess:18,transparent:true,opacity:.93}));scene.add(petals);
+const mkLines=(pairs,color,op)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pairs.length*6),3));
+  const l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color,transparent:op<1,opacity:op}));l.userData.pairs=pairs;scene.add(l);return l;};
+lines.M=mkLines(m.H.filter(h=>h.type==='M').map(h=>[h.a,h.b]),0xd1263b,1);
+lines.V=mkLines(m.H.filter(h=>h.type==='V').map(h=>[h.a,h.b]),0x1d6fe0,1);
+lines.C=mkLines(m.H.filter(h=>h.type==='C'||h.type==='R').map(h=>[h.a,h.b]),0xe0a21b,1);
+lines.B=mkLines(loop.map((i,j)=>[i,loop[(j+1)%loop.length]]),0x2a1830,1);
+lines.E=mkLines(m.E,0x6b4060,.3);lines.E.visible=false;
+}catch(err){const l=$('load');if(l)l.textContent='3D view could not start in this browser ('+err.message+').';}
+
+function buildMarkers(){if(!scene)return;if(markers)scene.remove(markers);
+  markers=new THREE.Group();const geo=new THREE.SphereGeometry(2.4,10,8),mat=new THREE.MeshBasicMaterial({color:0x2f7d4f});
+  if($('sAnc').value==='tips')S.anchors.forEach(an=>{const s=new THREE.Mesh(geo,mat);s.position.set(an[1],an[2],0);markers.add(s);});
+  scene.add(markers);stem.visible=$('sAnc').value==='sepal'||$('sAnc').value==='stem';
+  stem.getObjectByName('sepal').visible=$('sAnc').value==='sepal';}
+
+function sync(){if(!petals)return;const pa=petals.geometry.attributes.position.array;
+  for(let i=0;i<n;i++){pa[3*i]=S.P[i][0];pa[3*i+1]=S.P[i][1];pa[3*i+2]=S.P[i][2];}
+  petals.geometry.attributes.position.needsUpdate=true;petals.geometry.computeVertexNormals();petals.geometry.computeBoundingSphere();
+  for(const k in lines){const l=lines[k];if(!l.visible)continue;const ar=l.geometry.attributes.position.array;l.userData.pairs.forEach(([p,q],j)=>{ar.set(S.P[p],6*j);ar.set(S.P[q],6*j+3);});l.geometry.attributes.position.needsUpdate=true;l.geometry.computeBoundingSphere();}
+  if(stem){const c=S.P[0];stem.position.set(c[0],c[1],c[2]);}}
+
+function resize(){if(!renderer)return;const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(controls&&controls.handleResize)controls.handleResize();}
+const ro=new ResizeObserver(resize);ro.observe(view);
+
+// ---- controls ----
+const lab={sBloom:v=>v+'%',sCurl:v=>v+'°',sGrav:v=>v,sCrease:v=>v,sFlat:v=>v,sLen:v=>v};
+function readUI(){for(const k in lab)$('o'+k.slice(1)).textContent=lab[k]($(k).value);}
+Object.keys(lab).forEach(id=>$(id).addEventListener('input',readUI));
+$('sBloom').addEventListener('input',()=>{if(st.anim){st.anim=false;$('bAnim').textContent='Auto-bloom: off';}});
+$('sAnc').addEventListener('change',applySupports);
+$('cHinge').addEventListener('change',loadMask);
+[['cFace',()=>petals],['cM',()=>lines.M],['cV',()=>lines.V],['cC',()=>lines.C],['cB',()=>lines.B],['cE',()=>lines.E],['cG',()=>base]].forEach(([id,o])=>$(id).addEventListener('change',e=>{if(o())o().visible=e.target.checked;}));
+$('bPlay').addEventListener('click',()=>{st.run=!st.run;$('bPlay').textContent=st.run?'Pause':'Play';});
+$('bAnim').addEventListener('click',()=>{st.anim=!st.anim;$('bAnim').textContent='Auto-bloom: '+(st.anim?'on':'off');if(st.anim)st.t=Math.acos(1-2*(+$('sBloom').value/100))/(2*Math.PI/12);});
+$('bReset').addEventListener('click',()=>{st.t=0;applySupports();});
+$('bSpin').addEventListener('click',()=>{st.spin=!st.spin;$('bSpin').textContent='Spin view: '+(st.spin?'on':'off');});
+$('bView').addEventListener('click',()=>{if(!controls)return;controls.reset();camera.up.set(0,0,1);camera.position.set(300,-360,260);controls.target.set(0,0,10);controls.update();});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){st.anim=false;$('bAnim').textContent='Auto-bloom: off';}
+
+readUI();loadMask();applySupports();resize();
+
+const FMAX=110,LIFT=85;let frame=0;
+function tick(){
+  if(st.run){
+    let bloom=+$('sBloom').value;
+    if(st.anim){st.t+=1/60;bloom=Math.round(50-50*Math.cos(st.t*2*Math.PI/12));$('sBloom').value=bloom;$('oBloom').textContent=bloom+'%';}
+    const u=bloom/100,fold=(1-u)*FMAX,lift=(1-u)*LIFT-u*15,sup=$('sAnc').value;
+    step(S,{gravity:+$('sGrav').value*10,fold:fold*Math.PI/180,lift:lift*Math.PI/180,mk:0.5,vk:1,curl:+$('sCurl').value*Math.PI/180*(-0.9*(1-u)+u),
+      crease:+$('sCrease').value/100,flat:+$('sFlat').value/100*0.8,stiff:+$('sLen').value/100,iters:8,substeps:2,floor:sup==='floor'?0:null,maxMove:1.5});
+    if(++frame%10===0){let z0=1e9,z1=-1e9,w=0,str=0;S.P.forEach(p=>{z0=Math.min(z0,p[2]);z1=Math.max(z1,p[2]);w=Math.max(w,Math.hypot(p[0]-S.P[0][0],p[1]-S.P[0][1]));});
+      m.E.forEach(([p,q],e)=>{str+=Math.abs(Math.hypot(S.P[p][0]-S.P[q][0],S.P[p][1]-S.P[q][1],S.P[p][2]-S.P[q][2])-S.rest[e])/S.rest[e];});str/=m.E.length;
+      $('hStage').textContent=bloom<20?'bud':bloom<55?'opening':bloom<85?'in bloom':'fully open';
+      $('hH').textContent=(z1-z0).toFixed(0);$('hW').textContent=(2*w).toFixed(0);$('hStr').textContent=(str*100).toFixed(1);}
+  }
+  if(st.spin&&camera){const T=controls.target,an=2*Math.PI/600,dx=camera.position.x-T.x,dy=camera.position.y-T.y,c=Math.cos(an),s=Math.sin(an);camera.position.x=T.x+dx*c-dy*s;camera.position.y=T.y+dx*s+dy*c;camera.lookAt(T);}
+  sync();if(controls)controls.update();if(renderer)renderer.render(scene,camera);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

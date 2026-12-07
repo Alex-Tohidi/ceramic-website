@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triangle Disk Drape · Lab · A.T. 3D Earth</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../brand/logo/favicon-32.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise design-studio tool, calm
+   IDEA: a Flower of Life plate that becomes a hinged, draping sheet
+   PICTURE: the live 3D disk of equal triangles, large and orbitable
+   COLOUR and TYPE: coral panels, red/blue live fold colours, ink on white; Space Grotesk + Inter
+   LAYOUT: viewport left, control strip right; stacks under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f6,#0d0e12);--panel:light-dark(#ffffff,#16181f);--ink:light-dark(#14161c,#eceef4);--mute:light-dark(#5c6070,#a2a7b8);--line:light-dark(#e1e3ea,#2a2e3a);--acc:#d23a3a;--up:#d1263b;--down:#1d6fe0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(3vw,16px);background:#12110f;color:#ebe5da;font:500 14px/1.4 'Hanken Grotesk',system-ui,sans-serif"><a href="../lab.html" style="color:inherit;text-decoration:none">&larr; Lab</a><a href="../index.html" style="color:inherit;text-decoration:none;opacity:.8">A.T. 3D Earth</a></div>
+<style>
+.strip{padding:16px max(3vw,16px) 6px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline}
+.strip h1{font-size:clamp(22px,3vw,32px);line-height:1.1}
+.strip p{margin:0;color:var(--mute);font-size:14px;max-width:80ch}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;padding:10px max(3vw,16px) 28px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.view{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:600px;overflow:hidden}
+@media(max-width:600px){.view{min-height:430px}}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:12px;bottom:10px;right:12px;display:flex;flex-wrap:wrap;gap:4px 18px;font:500 13px Inter;pointer-events:none}
+.hud b{font-variant-numeric:tabular-nums}
+.legend{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px;font:500 13px Inter;background:color-mix(in srgb,var(--panel) 85%,transparent);padding:6px 10px;border-radius:6px;border:1px solid var(--line)}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+</style>
+<header class="strip">
+  <h1>Triangle disk drape</h1>
+  <p>Equal triangles from the Flower of Life grid fill a round disk. Every edge is a hinge and gravity does the folding. Drag to rotate in any direction, right-drag to pan, scroll to zoom.</p>
+</header>
+<main class="wrap">
+<section class="view" id="view">
+  <div class="load" id="load">Loading the 3D viewer…</div>
+  <div class="legend" id="legend">
+    <span><i style="background:var(--up)"></i>Mountain fold (ridge up)</span>
+    <span><i style="background:var(--down)"></i>Valley fold</span>
+    <span><i style="background:var(--mute)"></i>Flat or edge</span>
+  </div>
+  <div class="hud">
+    <span><b id="hT">0</b> triangles</span>
+    <span><b id="hH">0</b> hinges</span>
+    <span>Drop <b id="hZ">0</b> mm</span>
+    <span>Spread <b id="hW">0</b> mm</span>
+    <span>Max stretch <b id="hS">0.0</b>%</span>
+  </div>
+</section>
+<style>
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:14px;align-self:start}
+.panel h2{font-size:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.row label{font-weight:500;font-size:14px}
+.row output{font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute);white-space:nowrap}
+.row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--acc);height:28px}
+.row small{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.35}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button,select{font:600 14px Inter;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+select{width:100%;font-weight:500;font-size:16px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:14px}
+.checks label{display:flex;gap:8px;align-items:center;min-height:32px}
+.checks input{width:18px;height:18px;accent-color:var(--acc)}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+</style>
+<aside class="panel" aria-label="Controls">
+  <div class="btns">
+    <button class="pri" id="bPlay">Pause</button>
+    <button id="bDrop">Drop again</button>
+    <button id="bSpin">Spin view: off</button>
+    <button id="bView">Reset view</button>
+  </div>
+  <h2>Sheet</h2>
+  <div class="row"><label for="sR">Disk radius</label><output id="oR"></output>
+    <input type="range" id="sR" min="100" max="400" step="10" value="270"></div>
+  <div class="row"><label for="sE">Triangle side</label><output id="oE"></output>
+    <input type="range" id="sE" min="20" max="80" step="5" value="50">
+    <small>The red triangles of your drawing have 50 mm sides.</small></div>
+  <hr>
+  <h2>Physics</h2>
+  <div class="row"><label for="sG">Gravity</label><output id="oG"></output>
+    <input type="range" id="sG" min="0" max="100" step="1" value="60"></div>
+  <div class="row"><label for="sK">Hinge stiffness</label><output id="oK"></output>
+    <input type="range" id="sK" min="0" max="100" step="1" value="20">
+    <small>0 means free hinges. Higher values resist folding, like thicker card.</small></div>
+  <div class="row"><label for="sL">Edge stiffness</label><output id="oL"></output>
+    <input type="range" id="sL" min="10" max="100" step="1" value="100">
+    <small>100 keeps every triangle rigid. Lower values let the panels stretch like fabric.</small></div>
+  <div class="row"><label for="sA">Support</label><span></span>
+    <select id="sA" style="grid-column:1/-1">
+      <option value="centre" selected>Centre point only</option>
+      <option value="hex">Centre hexagon (7 points)</option>
+      <option value="three">Three points on the rim</option>
+      <option value="six">Six points on the rim</option>
+    </select></div>
+  <div class="row"><label for="sY">Symmetry</label><span></span>
+    <select id="sY" style="grid-column:1/-1">
+      <option value="3" selected>3-fold (folds alternate)</option>
+      <option value="2">2-fold</option>
+      <option value="1">None (free)</option>
+    </select>
+    <small>Six triangles meet at every inner point, so the folds have to alternate up and down. With full 6-fold symmetry the sheet locks flat, so it isn't offered.</small></div>
+  <div class="checks">
+    <label><input type="checkbox" id="cF" checked>Panels</label>
+    <label><input type="checkbox" id="cH" checked>Fold colours</label>
+    <label><input type="checkbox" id="cC" checked>Flower of Life</label>
+    <label><input type="checkbox" id="cZ">Colour by height</label>
+  </div>
+  <hr>
+  <div class="btns"><button id="bCopy">Copy points for Rhino</button></div>
+  <small style="color:var(--mute);font-size:13px">Copies the current vertex positions as {x, y, z} lines. Paste them into a Grasshopper panel to rebuild the draped shape.</small>
+</aside>
+</main>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/TrackballControls.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(a[0],a[1],a[2]);
+function dih(P,h){const x0=P[h.a],e=sub(P[h.b],x0),n1=cr(e,sub(P[h.c],x0)),n2=cr(sub(P[h.d],x0),e),l1=len(n1),l2=len(n2),le=len(e);if(l1<1e-9||l2<1e-9)return 0;return Math.atan2(dot(cr(n1,n2),e)/(l1*l2*le),dot(n1,n2)/(l1*l2));}
+function grad(P,h){const x0=P[h.a],x1=P[h.b],x2=P[h.c],x3=P[h.d],e=sub(x1,x0),le=len(e),n1=cr(e,sub(x2,x0)),n2=cr(sub(x3,x0),e),q1=dot(n1,n1)||1e-9,q2=dot(n2,n2)||1e-9;
+ const s0a=dot(sub(x1,x2),e)/le,s0b=dot(sub(x1,x3),e)/le,s1a=dot(sub(x2,x0),e)/le,s1b=dot(sub(x3,x0),e)/le,G=[[0,0,0],[0,0,0],[0,0,0],[0,0,0]];
+ for(let d=0;d<3;d++){const a1=n1[d]/q1,a2=n2[d]/q2;G[0][d]=s0a*a1+s0b*a2;G[1][d]=s1a*a1+s1b*a2;G[2][d]=-le*a1;G[3][d]=-le*a2;}return G;}
+
+// ---- model ----
+let M,P,Q;
+function build(RD,r){let V=[];const N=Math.ceil(RD/r)+2;
+ for(let q=-N;q<=N;q++)for(let t=-N;t<=N;t++){const x=r*(q+t/2),y=r*t*Math.sqrt(3)/2;if(Math.hypot(x,y)<=RD+1e-6)V.push([x,y]);}
+ V.sort((a,b)=>Math.hypot(a[0],a[1])-Math.hypot(b[0],b[1])||Math.atan2(a[1],a[0])-Math.atan2(b[1],b[0]));
+ let n=V.length;const key=(x,y)=>Math.round(x*100)+'_'+Math.round(y*100),idx=new Map(V.map((v,i)=>[key(v[0],v[1]),i]));
+ const at=(x,y)=>idx.get(key(x,y));let T=[];
+ V.forEach((v,i)=>{const j=at(v[0]+r,v[1]),k=at(v[0]+r/2,v[1]+r*Math.sqrt(3)/2),l=at(v[0]-r/2,v[1]+r*Math.sqrt(3)/2);
+   if(j!=null&&k!=null)T.push([i,j,k]);if(k!=null&&l!=null)T.push([i,k,l]);});
+ const used=new Set(T.flat()),map=new Map(),V2=[];V.forEach((v,i)=>{if(used.has(i)){map.set(i,V2.length);V2.push(v);}});V=V2;n=V.length;T=T.map(t=>t.map(i=>map.get(i)));
+ const em=new Map();T.forEach(t=>{for(let j=0;j<3;j++){const a=t[j],b=t[(j+1)%3],k=a<b?a+'_'+b:b+'_'+a;if(!em.has(k))em.set(k,{a,b,o:[]});em.get(k).o.push({a,b,c:t[(j+2)%3]});}});
+ const E=[],H=[],eH=[];for(const e of em.values()){E.push([e.a,e.b]);if(e.o.length===2){eH.push(H.length);H.push({a:e.o[0].a,b:e.o[0].b,c:e.o[0].c,d:e.o[1].c});}else eH.push(-1);}
+ const k2=new Map(V.map((v,i)=>[key(v[0],v[1]),i]));
+ const rotMap=ang=>{const c=Math.cos(ang),s=Math.sin(ang);return V.map(v=>{const i=k2.get(key(v[0]*c-v[1]*s,v[0]*s+v[1]*c));return i==null?-1:i;});};
+ const rmax=Math.max(...V.map(v=>Math.hypot(v[0],v[1])));
+ const bnd=new Set();for(const e of em.values())if(e.o.length===1){bnd.add(e.a);bnd.add(e.b);}
+ return{V,n,T,E,H,eH,rotMap,rest:E.map(([a,b])=>Math.hypot(V[a][0]-V[b][0],V[a][1]-V[b][1])),rmax,bnd:[...bnd],r};}
+let W,symMaps=[],symN=3;
+function setupSym(){symN=+$('sY').value;symMaps=[];for(let k=0;k<symN;k++)symMaps.push(M.rotMap(k*2*Math.PI/symN));if(symMaps.some(m=>m.includes(-1)))symMaps=[];}
+function setupSupports(){W=new Float64Array(M.n).fill(1);const s=$('sA').value,V=M.V,r=M.r;
+ if(s==='centre')W[0]=0;
+ else if(s==='hex')V.forEach((v,i)=>{if(Math.hypot(v[0],v[1])<r*1.01)W[i]=0;});
+ else{const cnt=s==='three'?3:6,rb=M.bnd;for(let k=0;k<cnt;k++){const a=Math.PI/2+k*2*Math.PI/cnt;let best=-1,bd=1e9;
+   rb.forEach(i=>{const d=Math.hypot(V[i][0]-M.rmax*Math.cos(a),V[i][1]-M.rmax*Math.sin(a));if(d<bd){bd=d;best=i;}});W[best]=0;}}
+ drawPins();}
+function sym(A){if(symMaps.length<2)return;const N=symMaps.length,out=new Array(A.length);
+ for(let i=0;i<A.length;i++){let x=0,y=0,z=0;for(let k=0;k<N;k++){const p=A[symMaps[k][i]],an=k*2*Math.PI/N,c=Math.cos(an),s=Math.sin(an);x+=p[0]*c+p[1]*s;y+=-p[0]*s+p[1]*c;z+=p[2];}out[i]=[x/N,y/N,z/N];}
+ for(let i=0;i<A.length;i++)if(W[i])A[i]=out[i];}
+function drop(){P=M.V.map((v,i)=>{const R=Math.hypot(v[0],v[1]),th=Math.atan2(v[1],v[0]);return[v[0],v[1],W[i]?(-0.01*R+0.5*R/M.r*Math.cos(3*th)+(symN===1?0.05*Math.sin(i*12.9898):0)):0];});Q=P.map(p=>p.slice());}
+function step(){const{n,E,H,rest}=M,g=+$('sG').value*100,s=+$('sK').value/100,hk=0.006*s*s,ek=+$('sL').value/100,h=1/180;
+ for(let ss=0;ss<3;ss++){for(let i=0;i<n;i++){if(!W[i])continue;const p=P[i],q=Q[i],vx=(p[0]-q[0])*.985,vy=(p[1]-q[1])*.985,vz=(p[2]-q[2])*.985;q[0]=p[0];q[1]=p[1];q[2]=p[2];p[0]+=vx;p[1]+=vy;p[2]+=vz-g*h*h;}
+  for(let it=0;it<10;it++){
+   if(hk>0)for(const hg of H){const C=dih(P,hg);if(Math.abs(C)<1e-6)continue;const G=grad(P,hg),ids=[hg.a,hg.b,hg.c,hg.d];let den=0;for(let j=0;j<4;j++)if(W[ids[j]])den+=dot(G[j],G[j]);if(den<1e-10)continue;let sc=-hk*0.3*C/den;
+    let mx=0;for(const gg of G)mx=Math.max(mx,Math.abs(sc)*len(gg));if(mx>1)sc/=mx;for(let j=0;j<4;j++){const i=ids[j];if(W[i]){P[i][0]+=sc*G[j][0];P[i][1]+=sc*G[j][1];P[i][2]+=sc*G[j][2];}}}
+   for(let k=0;k<E.length;k++){const[a,b]=E[k],ws=W[a]+W[b];if(!ws)continue;const d=sub(P[b],P[a]),L=len(d)||1e-9,c=(L-rest[k])/L*ek/ws;for(let x=0;x<3;x++){P[a][x]+=W[a]*c*d[x];P[b][x]-=W[b]*c*d[x];}}}
+  sym(P);sym(Q);}}
+
+// ---- view ----
+const view=$('view');let rd,sc,cam,ctl,mesh,lines,fg,lg,flower,rim,pins;
+const st={run:true,spin:false};
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;};
+try{
+ if(typeof THREE==='undefined')throw new Error('3D library did not load');
+ rd=new THREE.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));view.prepend(rd.domElement);$('load').remove();
+ sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(35,1,1,8000);cam.up.set(0,0,1);
+ ctl=new THREE.TrackballControls(cam,rd.domElement);ctl.rotateSpeed=3.2;ctl.zoomSpeed=1.2;ctl.panSpeed=.8;ctl.dynamicDampingFactor=.15;
+ sc.add(new THREE.HemisphereLight(0xffffff,0x707482,.85));const dl=new THREE.DirectionalLight(0xffffff,.55);dl.position.set(200,-150,450);sc.add(dl);
+ const dl2=new THREE.DirectionalLight(0xffffff,.2);dl2.position.set(-200,200,-300);sc.add(dl2);
+}catch(err){const l=$('load');if(l)l.textContent='3D view could not start in this browser ('+err.message+').';}
+function homeView(){if(!cam)return;const R=+$('sR').value;ctl.reset&&ctl.reset();cam.up.set(0,0,1);cam.position.set(R*2.3,-R*2.9,R*0.5);ctl.target.set(0,0,-R*0.6);ctl.update();}
+function circleLine(cx,cy,R,mat){const p=[];for(let i=0;i<=128;i++){const t=i/128*2*Math.PI;p.push(new THREE.Vector3(cx+R*Math.cos(t),cy+R*Math.sin(t),0));}return new THREE.Line(new THREE.BufferGeometry().setFromPoints(p),mat);}
+function buildFlower(){if(!sc)return;if(flower)sc.remove(flower);if(rim)sc.remove(rim);flower=new THREE.Group();
+ const mat=new THREE.LineBasicMaterial({color:isDark()?0x9a9eae:0x5a5e6c,transparent:true,opacity:.3}),r=M.r;
+ const c19=[[0,0]];for(let k=0;k<6;k++){const a=k*Math.PI/3,b=a+Math.PI/6;c19.push([r*Math.cos(a),r*Math.sin(a)],[2*r*Math.cos(a),2*r*Math.sin(a)],[r*Math.sqrt(3)*Math.cos(b),r*Math.sqrt(3)*Math.sin(b)]);}
+ c19.forEach(c=>flower.add(circleLine(c[0],c[1],r,mat)));flower.add(circleLine(0,0,3*r,mat));flower.add(circleLine(0,0,3.12*r,mat));
+ flower.visible=$('cC').checked;sc.add(flower);rim=circleLine(0,0,+$('sR').value,mat);sc.add(rim);}
+function drawPins(){if(!sc)return;if(pins)sc.remove(pins);pins=new THREE.Group();const g=new THREE.SphereGeometry(Math.max(3,M.r*0.08),12,10),m=new THREE.MeshBasicMaterial({color:isDark()?0xf2f2f2:0x1a1a1a});
+ for(let i=0;i<M.n;i++)if(!W[i]){const s=new THREE.Mesh(g,m);s.position.set(M.V[i][0],M.V[i][1],0);pins.add(s);}sc.add(pins);}
+function rebuild(){M=build(+$('sR').value,+$('sE').value);setupSym();setupSupports();drop();
+ $('hT').textContent=M.T.length;$('hH').textContent=M.H.length;
+ if(!sc)return;if(mesh){sc.remove(mesh);sc.remove(lines);fg.dispose();lg.dispose();}
+ fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(M.n*3),3));fg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(M.n*3).fill(1),3));fg.setIndex(M.T.flat());
+ mesh=new THREE.Mesh(fg,new THREE.MeshPhongMaterial({color:0xf09595,side:THREE.DoubleSide,transparent:true,opacity:.82,shininess:22}));mesh.visible=$('cF').checked;sc.add(mesh);setColourMode();
+ lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(M.E.length*6),3));lg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(M.E.length*6),3));
+ lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({vertexColors:true}));sc.add(lines);buildFlower();}
+function setColourMode(){if(!mesh)return;const on=$('cZ').checked;mesh.material.vertexColors=on;mesh.material.color.set(on?0xffffff:0xf09595);mesh.material.needsUpdate=true;}
+const hasT=typeof THREE!=='undefined',mkC=c=>hasT?new THREE.Color(c):null,cUp=mkC(0xd1263b),cDn=mkC(0x1d6fe0),cFl=mkC(0xd23a3a),cB=mkC(0x8a8e9c),tmp=mkC(0);
+let frame=0;
+function sync(){if(!mesh)return;const pa=fg.attributes.position.array;for(let i=0;i<M.n;i++){pa[3*i]=P[i][0];pa[3*i+1]=P[i][1];pa[3*i+2]=P[i][2];}
+ fg.attributes.position.needsUpdate=true;fg.computeVertexNormals();fg.computeBoundingSphere();
+ if($('cZ').checked){let z0=1e9,z1=-1e9;P.forEach(p=>{z0=Math.min(z0,p[2]);z1=Math.max(z1,p[2]);});const ca=fg.attributes.color.array,lo=new THREE.Color(0x3b5bdb),hi=new THREE.Color(0xf08c8c);
+  for(let i=0;i<M.n;i++){const t=(P[i][2]-z0)/((z1-z0)||1);tmp.copy(lo).lerp(hi,t);ca[3*i]=tmp.r;ca[3*i+1]=tmp.g;ca[3*i+2]=tmp.b;}fg.attributes.color.needsUpdate=true;}
+ const la=lg.attributes.position.array,lc=lg.attributes.color.array,fc=$('cH').checked;
+ M.E.forEach(([a,b],k)=>{la.set(P[a],6*k);la.set(P[b],6*k+3);let c=cFl;const hi=M.eH[k];
+  if(hi<0)c=cB;else if(fc){const d=dih(P,M.H[hi]);c=d>0.05?cUp:d<-0.05?cDn:cB;}lc[6*k]=lc[6*k+3]=c.r;lc[6*k+1]=lc[6*k+4]=c.g;lc[6*k+2]=lc[6*k+5]=c.b;});
+ lg.attributes.position.needsUpdate=true;lg.attributes.color.needsUpdate=true;lg.computeBoundingSphere();}
+function hud(){let z0=0,w=0,s=0;P.forEach(p=>{z0=Math.min(z0,p[2]);w=Math.max(w,Math.hypot(p[0],p[1]));});
+ M.E.forEach(([a,b],k)=>{s=Math.max(s,Math.abs(len(sub(P[a],P[b]))-M.rest[k])/M.rest[k]);});
+ $('hZ').textContent=(-z0).toFixed(0);$('hW').textContent=(2*w).toFixed(0);$('hS').textContent=(s*100).toFixed(1);}
+function resize(){if(!rd)return;const w=view.clientWidth,h=view.clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();ctl.handleResize&&ctl.handleResize();}
+const ro=new ResizeObserver(resize);ro.observe(view);
+
+// ---- controls ----
+const fmt={sR:v=>v+' mm',sE:v=>v+' mm',sG:v=>v,sK:v=>v,sL:v=>v};
+const readUI=()=>{for(const k in fmt)$('o'+k.slice(1)).textContent=fmt[k]($(k).value);};
+Object.keys(fmt).forEach(id=>$(id).addEventListener('input',readUI));
+['sR','sE'].forEach(id=>$(id).addEventListener('change',()=>{rebuild();homeView();}));
+$('sA').addEventListener('change',()=>{setupSupports();drop();});
+$('sY').addEventListener('change',()=>{setupSym();drop();});
+$('cF').addEventListener('change',e=>{if(mesh)mesh.visible=e.target.checked;});
+$('cC').addEventListener('change',e=>{if(flower)flower.visible=e.target.checked;});
+$('cZ').addEventListener('change',setColourMode);
+$('bPlay').addEventListener('click',()=>{st.run=!st.run;$('bPlay').textContent=st.run?'Pause':'Play';});
+$('bDrop').addEventListener('click',drop);
+$('bSpin').addEventListener('click',()=>{st.spin=!st.spin;$('bSpin').textContent='Spin view: '+(st.spin?'on':'off');});
+$('bView').addEventListener('click',homeView);
+$('bCopy').addEventListener('click',async e=>{const txt=P.map(p=>'{'+p.map(v=>v.toFixed(4)).join(', ')+'}').join('\n'),b=e.currentTarget;
+ try{await navigator.clipboard.writeText(txt);b.textContent='Copied '+P.length+' points';}catch(_){b.textContent='Copy was blocked by the browser';}setTimeout(()=>b.textContent='Copy points for Rhino',2000);});
+
+readUI();rebuild();resize();homeView();
+function tick(){if(st.run&&M){step();if(++frame%10===0)hud();}
+ if(st.spin&&cam){const T=ctl.target,an=2*Math.PI/720,dx=cam.position.x-T.x,dy=cam.position.y-T.y,c=Math.cos(an),s=Math.sin(an);cam.position.x=T.x+dx*c-dy*s;cam.position.y=T.y+dx*s+dy*c;cam.lookAt(T);}
+ sync();if(ctl)ctl.update();if(rd)rd.render(sc,cam);requestAnimationFrame(tick);}
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

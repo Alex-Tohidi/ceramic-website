@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab · A.T. 3D Earth</title>
+  <meta name="description" content="Design experiments by A.T. 3D Earth: folding and draping studies from the Flower of Life, solved live in the browser, and the clay prints made from them." />
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/logo/favicon-32.png" />
+  <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .lab-files { list-style: none; padding: 0; margin: 10px 0 14px; display: grid; gap: 6px; font-size: 14px; }
+    .lab-files a { border-bottom: 1px solid var(--line); text-decoration: none; }
+    .lab-files a:hover { border-color: var(--ink); }
+    .lab-files span { color: var(--muted); }
+    .lab-specs { color: var(--muted); font-size: 13px; margin: 0 0 6px; }
+    .product.static { cursor: default; }
+  </style>
+</head>
+<body class="works-page">
+  <header class="site-header">
+    <a class="wordmark" href="index.html"><img src="brand/logo/vault-lockup-dark.svg" alt="A.T. 3D Earth" width="103" height="40" /></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#products">Products</a>
+      <a href="works.html">Works</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="lab.html" aria-current="page">Lab</a>
+      <a href="index.html#studio">Studio</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="basket.html">Basket <span data-basket-count></span></a>
+    </nav>
+  </header>
+
+  <main class="section works-main">
+    <div class="section-head">
+      <h1>Lab</h1>
+      <p>Design experiments that start from the Flower of Life: hinged sheets folded by gravity, solved live in your browser, and the clay prints made from them.</p>
+    </div>
+
+    <div class="products">
+      <a class="product" href="lab/flower-fold.html">
+        <img src="lab/images/flower-fold.jpg" alt="A six-petal folded flower at three stages, from closed bud to fully open" loading="lazy" />
+        <div>
+          <div class="product-name">Flower fold</div>
+          <p>Six round petals drawn from the Flower of Life open from a closed bud to full bloom. A curved hinge at the base of the petals lifts them, twelve radial pleats take up the folds, and gravity does the rest.</p>
+          <span class="link">Open the simulator →</span>
+        </div>
+      </a>
+
+      <a class="product" href="lab/triangle-disk-drape.html">
+        <img src="lab/images/triangle-disk-drape.jpg" alt="A disk of equal triangles hanging from its centre, folded along every edge" loading="lazy" />
+        <div>
+          <div class="product-name">Triangle disk drape</div>
+          <p>The triangle grid inside the Flower of Life, grown into a round disk. Every edge is a hinge. Hold it at the centre and let it fall: the folds have to alternate up and down, and the sheet finds its own form.</p>
+          <span class="link">Open the simulator →</span>
+        </div>
+      </a>
+
+      <div class="product static">
+        <img src="lab/images/flower-disk-shell.jpg" alt="The spiral clay toolpath of the draped disk, turned upright into a six-lobed vessel" loading="lazy" />
+        <div>
+          <div class="product-name">Flower disk shell</div>
+          <p>The draped disk, turned upright and printed in clay. The hexagon it hung from becomes the base, and one continuous spiral follows the folds, crossing itself where the petals meet so the wall never breaks.</p>
+          <p class="lab-specs">15 cm base · 33 cm wide · 25.7 cm tall · 214 layers at 1.2 mm</p>
+          <ul class="lab-files">
+            <li><a href="lab/files/Flower-Disk-Shell-base15cm.gcode" download>Clay G-code</a> <span>8 MB</span></li>
+            <li><a href="lab/files/Flower-Disk-Shell-base15cm.obj" download>Trimmed shell, OBJ</a> <span>mm, Z up</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div>
+      <div class="wordmark"><img src="brand/logo/vault-lockup-dark.svg" alt="A.T. 3D Earth" width="129" height="50" /></div>
+      <p>Ceramics and lighting, 3D-printed in clay and glazed by hand.</p>
+    </div>
+    <div>
+      <div class="label">Contact</div>
+      <p><a href="mailto:alex.tohidi@outlook.com">alex.tohidi@outlook.com</a></p>
+    </div>
+    <div class="footer-au"><span class="au-mark"><span class="au-logo" data-slot="australian-made-logo" aria-hidden="true"></span><span>Designed and made in Australia</span></span></div>
+    <p class="fineprint">© <span data-year></span> A.T. 3D Earth. Prices in AUD.</p>
+  </footer>
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>

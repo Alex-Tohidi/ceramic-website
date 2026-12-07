@@ -13,6 +13,12 @@ The studio site has two halves:
   commission and not sold as products. Slots are placeholders until photographs
   are added.
 
+- **Lab** (`lab.html`, `lab/`): design experiments. Two simulators that fold
+  and drape Flower of Life sheets live in the browser (`lab/flower-fold.html`,
+  `lab/triangle-disk-drape.html`, each a single self-contained page with
+  three.js from a CDN), and the clay print made from the drape: its G-code
+  and trimmed OBJ in `lab/files/`. Card pictures are in `lab/images/`.
+
 The home page (`index.html`) opens on a real clip of a lit pendant, then lists
 the products, a few works and the studio. The basket is `basket.html`.
 
@@ -94,6 +100,7 @@ It can be hosted as-is on GitHub Pages, Netlify, Cloudflare Pages or any web hos
 
 | File | What to change there |
 | --- | --- |
+| `lab.html`, `lab/` | The Lab page, its two simulators, card pictures and print files. |
 | `media/` | Photos and clips (see "Changing photos and clips"). `data/media.js` is made from it. |
 | `data/works.js` | Placeholders for the Works page until `media/works/` has files, and YouTube/Vimeo films. |
 | `data/profiles.js` | The profiles. One entry per profile; add, remove or disable profiles here. |
