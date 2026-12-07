@@ -132,6 +132,19 @@ export const PRODUCT_MEDIA = {
     ],
     "cover": "media/products/candle-holder/20250924_192914.jpg"
   },
+  "frequency-flower": {
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/products/frequency-flower/cover.jpg",
+        "title": "Frequency Flower",
+        "caption": "Frequency 18, hung from the centre and folded by gravity in the browser",
+        "alt": "Frequency Flower: Frequency 18, hung from the centre and folded by gravity in the browser",
+        "lead": true
+      }
+    ],
+    "cover": "media/products/frequency-flower/cover.jpg"
+  },
   "pendant-light-muqarnas": {
     "items": [
       {

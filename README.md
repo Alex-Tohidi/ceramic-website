@@ -7,8 +7,9 @@ The studio site has two halves:
 - **Products** (`data/products.js`): pieces anyone can design and order, each
   with its own configurator, live price and its own photographs and films,
   shown under the configurator. Now: the Pendant light Muqarnas
-  (`products/pendant-light-muqarnas.html`) and Babel in Bloom
-  (`products/babel-in-bloom.html`). Add a product by adding an entry there.
+  (`products/pendant-light-muqarnas.html`), Babel in Bloom
+  (`products/babel-in-bloom.html`) and the Frequency Flower
+  (`products/frequency-flower.html`). Add a product by adding an entry there.
 - **Works** (`works.html`, `data/works.js`): one-of-a-kind art pieces, made to
   commission and not sold as products. Slots are placeholders until photographs
   are added.
@@ -39,6 +40,7 @@ and the site follows; no code to edit.
 | --- | --- |
 | `media/products/pendant-light-muqarnas/` | Under the Muqarnas pendant configurator, and its home page card |
 | `media/products/babel-in-bloom/` | Under the Babel in Bloom configurator, and its home page card |
+| `media/products/frequency-flower/` | The Frequency Flower's home page card |
 | `media/works/` | The Works page (one-of-a-kind pieces), first four on the home page |
 | `media/architecture/<project>/` | One project on the Architecture page each: its photos and clips, and `about.txt` (first line the name, second line a subtitle, then the text, with a blank line between paragraphs) |
 | `media/home/cover.mp4` | The video at the top of the home page (keep this name) |
@@ -187,3 +189,23 @@ the mesh are computed from the chosen design:
 - GST is off until `gstRegistered` is set to `true`
 
 Change any of these in `js/config.js`.
+
+## The Frequency Flower
+
+`products/frequency-flower.html` takes the idea of the Lab's triangle disk
+drape (a Flower of Life sheet, every edge a hinge, folded by gravity) and uses
+the pendant's frequency pattern instead. The visitor chooses the frequency
+(3 to 31, the Rhino flat-pattern sets), the diameter, where it hangs from, the
+fold rhythm and the clay, and the sheet folds live.
+
+- Pattern (`js/flower-drape.js`): ring k of the pattern sits at
+  R sin^2(pi k / 2n) with n points, odd rings turned half a step, as in
+  `js/geometry.js`. The centre joins ring 1 in a ring of n equal triangles,
+  one per petal; each band between rings holds 2n triangles, all different
+  in size. The sheet is cut at ring n - 1, as the pendant is.
+- Physics: position-based dynamics as in the Lab simulator (rigid or
+  stretchy panels, hinge stiffness, gravity), plus tethers that stop the
+  many small triangles from stretching. Fold rhythms are the divisors of n:
+  n-fold would lock the sheet flat.
+- No price yet: the page shows "On request" and an email button with the
+  design filled in. "Copy the folded points for Rhino" copies the vertices.
