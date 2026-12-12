@@ -460,7 +460,7 @@ dialog pre {
     background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
-  .viewer { height: 42vh; height: 42svh; min-height: 220px; max-height: 460px; }
+  .viewer { height: 50vh; height: 50svh; min-height: 240px; max-height: 540px; }
   .view-btn { padding: 8px 10px; }
   .panel input[type="range"] { height: 32px; margin: 4px 0; }
   .dims { top: auto; bottom: 12px; }
