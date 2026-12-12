@@ -35,6 +35,9 @@ export const PRODUCTS = [
     href: "products/candle-holder.html",
     tagline: "Printed in clay and lit from inside, it throws its pattern of light around the room. Configurator to come.",
     cta: "See it →",
+    // the home page card picture (the product page keeps its own order)
+    cover: "media/products/candle-holder/lit-flower.jpg",
+    coverAlt: "Candle holder lit from inside, glowing through the flower pattern",
   },
   {
     id: "wall-pieces",

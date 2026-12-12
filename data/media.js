@@ -40,42 +40,14 @@ export const PRODUCT_MEDIA = {
     "items": [
       {
         "kind": "photo",
-        "image": "media/products/candle-holder/20250924_192914.jpg",
-        "title": "Candle holder",
-        "caption": "Lit from inside",
-        "alt": "Candle holder: Lit from inside"
+        "image": "media/products/candle-holder/20260327_030611.jpg",
+        "title": "Light on the wall",
+        "caption": "A candle holder in use, throwing its pattern of light across the wall",
+        "alt": "Light on the wall: A candle holder in use, throwing its pattern of light across the wall"
       },
       {
         "kind": "photo",
-        "image": "media/products/candle-holder/20250924_192956.jpg",
-        "title": "Candle holder",
-        "caption": "",
-        "alt": "Candle holder"
-      },
-      {
-        "kind": "photo",
-        "image": "media/products/candle-holder/20250924_193059.jpg",
-        "title": "Candle holder",
-        "caption": "",
-        "alt": "Candle holder"
-      },
-      {
-        "kind": "photo",
-        "image": "media/products/candle-holder/20250924_193554.jpg",
-        "title": "Candle holder",
-        "caption": "",
-        "alt": "Candle holder"
-      },
-      {
-        "kind": "photo",
-        "image": "media/products/candle-holder/20260424_012524.jpg",
-        "title": "Lit, from above",
-        "caption": "",
-        "alt": "Lit, from above"
-      },
-      {
-        "kind": "photo",
-        "image": "media/products/candle-holder/20260424_012542.jpg",
+        "image": "media/products/candle-holder/20260424_012748.jpg",
         "title": "Lit, from above",
         "caption": "",
         "alt": "Lit, from above"
@@ -89,17 +61,17 @@ export const PRODUCT_MEDIA = {
       },
       {
         "kind": "photo",
-        "image": "media/products/candle-holder/20260424_012748.jpg",
-        "title": "Lit, from above",
-        "caption": "",
-        "alt": "Lit, from above"
+        "image": "media/products/candle-holder/DSCF6253.jpg",
+        "title": "Candle holder",
+        "caption": "Round openwork, ochre glaze",
+        "alt": "Candle holder: Round openwork, ochre glaze"
       },
       {
         "kind": "photo",
-        "image": "media/products/candle-holder/20260327_030611.jpg",
-        "title": "Light on the wall",
+        "image": "media/products/candle-holder/20260424_012542.jpg",
+        "title": "Lit, from above",
         "caption": "",
-        "alt": "Light on the wall"
+        "alt": "Lit, from above"
       },
       {
         "kind": "photo",
@@ -107,13 +79,6 @@ export const PRODUCT_MEDIA = {
         "title": "Towers",
         "caption": "",
         "alt": "Towers"
-      },
-      {
-        "kind": "photo",
-        "image": "media/products/candle-holder/20260520_005830.jpg",
-        "title": "Towers, lit",
-        "caption": "",
-        "alt": "Towers, lit"
       },
       {
         "kind": "photo",
@@ -125,9 +90,9 @@ export const PRODUCT_MEDIA = {
       {
         "kind": "photo",
         "image": "media/products/candle-holder/20260521_141805.jpg",
-        "title": "Before firing",
-        "caption": "",
-        "alt": "Before firing"
+        "title": "The whole set",
+        "caption": "A whole set of candle holders, before firing",
+        "alt": "The whole set: A whole set of candle holders, before firing"
       },
       {
         "kind": "photo",
@@ -145,27 +110,13 @@ export const PRODUCT_MEDIA = {
       },
       {
         "kind": "photo",
-        "image": "media/products/candle-holder/DSCF6241.jpg",
-        "title": "Candle holder",
-        "caption": "Six-petal openwork, turquoise glaze",
-        "alt": "Candle holder: Six-petal openwork, turquoise glaze"
-      },
-      {
-        "kind": "photo",
         "image": "media/products/candle-holder/lit-flower.jpg",
         "title": "Lit from inside",
         "caption": "Candle glowing through the flower pattern",
         "alt": "Lit from inside: Candle glowing through the flower pattern"
-      },
-      {
-        "kind": "photo",
-        "image": "media/products/candle-holder/DSCF6253.jpg",
-        "title": "Candle holder",
-        "caption": "Round openwork, ochre glaze",
-        "alt": "Candle holder: Round openwork, ochre glaze"
       }
     ],
-    "cover": "media/products/candle-holder/20250924_192914.jpg"
+    "cover": "media/products/candle-holder/20260327_030611.jpg"
   },
   "pendant-light-muqarnas": {
     "items": [
@@ -214,10 +165,45 @@ export const PRODUCT_MEDIA = {
     "items": [
       {
         "kind": "photo",
+        "image": "media/products/wall-pieces/20250924_192956.jpg",
+        "title": "Frequency 3",
+        "caption": "Three-sided openwork, blue-edged glaze",
+        "alt": "Frequency 3: Three-sided openwork, blue-edged glaze"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/20250924_193554.jpg",
+        "title": "Frequency 4",
+        "caption": "Four-pointed openwork, green glaze",
+        "alt": "Frequency 4: Four-pointed openwork, green glaze"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/DSCF6241.jpg",
+        "title": "Turquoise",
+        "caption": "Six-petal openwork, turquoise glaze",
+        "alt": "Turquoise: Six-petal openwork, turquoise glaze"
+      },
+      {
+        "kind": "photo",
         "image": "media/products/wall-pieces/DSCF6162.jpg",
         "title": "On the wall",
         "caption": "Two green openwork pieces, hung in front of a pattern drawing",
         "alt": "On the wall: Two green openwork pieces, hung in front of a pattern drawing"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/20250924_193059.jpg",
+        "title": "Frequency 5",
+        "caption": "Round five-lobed openwork, honey glaze",
+        "alt": "Frequency 5: Round five-lobed openwork, honey glaze"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/20250924_192914.jpg",
+        "title": "Frequency 6",
+        "caption": "Six-lobed openwork, amber glaze",
+        "alt": "Frequency 6: Six-lobed openwork, amber glaze"
       },
       {
         "kind": "photo",
@@ -229,9 +215,9 @@ export const PRODUCT_MEDIA = {
       {
         "kind": "photo",
         "image": "media/products/wall-pieces/DSCF6169.jpg",
-        "title": "Turquoise",
+        "title": "Turquoise, among others",
         "caption": "A turquoise six-petal piece among larger wall pieces",
-        "alt": "Turquoise: A turquoise six-petal piece among larger wall pieces"
+        "alt": "Turquoise, among others: A turquoise six-petal piece among larger wall pieces"
       },
       {
         "kind": "photo",
@@ -248,7 +234,7 @@ export const PRODUCT_MEDIA = {
         "alt": "Against the drawings: A green openwork piece hung in front of blue and white line drawings"
       }
     ],
-    "cover": "media/products/wall-pieces/DSCF6162.jpg"
+    "cover": "media/products/wall-pieces/20250924_192956.jpg"
   },
   "woven-vessel": {
     "items": [
