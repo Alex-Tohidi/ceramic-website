@@ -203,8 +203,18 @@ down: 9 layers of pattern, then the wall grows up from it.
   always room for a belly).
 - **Printable**: no part of the wall leans more than 35° from upright
   (`maxOverhangDeg` in `js/candle-config.js`).
-- **One piece**: face and wall are one mesh, one clay (porcelain or
-  terracotta) and one glaze, the pendant's glazes.
+- **Air holes**: two rings of 2 × frequency holes, 8 mm across, one under
+  the face and one near the foot. Half sit in line with the outermost points
+  of the pattern, half halfway between, so air flows and light shows.
+- **Base**: as in the base toolpath for candle holder 7, a 6 mm clay slab with
+  two low printed walls that follow the foot of the shell, 11 mm high inside
+  it and 7 mm high outside it, so the shell drops into place and the candle
+  stands on the slab. The wall height includes the slab.
+- **One piece, dipped glaze**: face and wall are one mesh in one clay
+  (porcelain or terracotta). Only the top is glazed: the face and a band under
+  it, with drips running down; the rest stays bare clay
+  (`js/candle-material.js`; the glaze line and drip lengths are in
+  `CANDLE_GEOMETRY`).
 
 The price is the pendant's price build-up (`js/pricing.js`) with the candle
 holder's own hours (finishing 0.25 h, glazing 0.5 h, packing 0.25 h,

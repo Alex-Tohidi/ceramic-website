@@ -12,6 +12,7 @@ import { candlePrice, roundPrice } from "./candle-pricing.js";
 import { setBackgroundTint } from "./site.js";
 import { basket } from "./basket.js";
 import { addLayerLines } from "./layerLines.js";
+import { candleMaterial } from "./candle-material.js";
 
 const $ = (id) => document.getElementById(id);
 const aud = (x) => "$" + Math.round(x).toLocaleString("en-AU");
@@ -140,24 +141,27 @@ scene.add(hemi, key, rim);
 
 const layer = CANDLE_PRICING.print.layerHeightMm;
 // One piece of clay under one glaze: a single mesh and a single material.
-const glazeMat = addLayerLines(new THREE.MeshPhysicalMaterial({ roughness: 0.34, metalness: 0, clearcoat: 0.4, clearcoatRoughness: 0.3, side: THREE.DoubleSide, shadowSide: THREE.FrontSide }), { layerMm: layer, strength: 0.35 });
-const body = new THREE.Mesh(new THREE.BufferGeometry(), glazeMat);
+// Bare clay below, the dipped glaze on top (js/candle-material.js).
+const { material: bodyMat, uniforms: look } = candleMaterial();
+addLayerLines(bodyMat, { layerMm: layer, strength: 0.45 });
+const body = new THREE.Mesh(new THREE.BufferGeometry(), bodyMat);
 body.castShadow = true;
 body.receiveShadow = true;
 scene.add(body);
 
 // the candle: a tea light, its flame and the light it gives
+const SLAB = CANDLE_GEOMETRY.base.slabMm; // the candle stands on the base slab
 const candle = new THREE.Group();
 const cup = new THREE.Mesh(new THREE.CylinderGeometry(19, 19, 16, 40), new THREE.MeshStandardMaterial({ color: 0xc9c6c0, metalness: 0.8, roughness: 0.35 }));
-cup.position.y = 8;
+cup.position.y = 8 + SLAB;
 const wax = new THREE.Mesh(new THREE.CylinderGeometry(17.5, 17.5, 1, 40), new THREE.MeshStandardMaterial({ color: 0xf3eee4, roughness: 0.7, emissive: 0xffb060, emissiveIntensity: 0 }));
-wax.position.y = 15.6;
+wax.position.y = 15.6 + SLAB;
 const flame = new THREE.Mesh(new THREE.SphereGeometry(3, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffd28a }));
 flame.scale.set(1, 2.6, 1);
-flame.position.y = 25;
+flame.position.y = 25 + SLAB;
 const FLAME = 30000; // candela, in millimetre units
 const flameLight = new THREE.PointLight(0xffa64d, 0, 0, 2);
-flameLight.position.y = 26;
+flameLight.position.y = 26 + SLAB;
 flameLight.castShadow = true;
 flameLight.shadow.mapSize.set(1024, 1024);
 flameLight.shadow.bias = -0.002;
@@ -244,9 +248,10 @@ renderer.setAnimationLoop(() => {
   renderer.render(scene, camera);
 });
 
-function toGeometry({ positions, indices }) { // one indexed mesh
+function toGeometry({ positions, indices, glaze }) { // one indexed mesh
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  g.setAttribute("glaze", new THREE.Float32BufferAttribute(glaze, 1));
   g.setIndex(indices);
   g.computeVertexNormals();
   return g;
@@ -263,7 +268,8 @@ function update() {
   body.geometry = toGeometry(model);
 
   // the glaze over the clay: a little of the body shows through
-  glazeMat.color.set(state.glaze.color).lerp(new THREE.Color(state.clay.color), 0.05);
+  look.uClay.value.set(state.clay.color);
+  look.uGlaze.value.set(state.glaze.color);
   setBackgroundTint(state.glaze.color);
   document.documentElement.style.setProperty("--glaze", state.glaze.color);
   document.documentElement.style.setProperty("--clay", state.clay.color);
@@ -275,7 +281,7 @@ function update() {
   $("bulge-out").textContent = state.bulge < 0.005 ? "straight" : pct(state.bulge);
   $("lean-out").textContent = Math.abs(state.lean) < 0.005 ? "upright" : state.lean > 0 ? `${pct(state.lean)} out` : `${pct(-state.lean)} in`;
   $("printable").textContent = `Printable: the wall leans at most ${Math.round(s.overhangDeg)}° from upright. The full curve is the deepest belly that prints at this height.`;
-  $("dims").innerHTML = `Ø ${cm(state.diameter)} face · ${cm(s.maxDiameterMm)} widest · H ${cm(state.height)}<br>${state.frequency} circles · about ${(s.volumeCm3 * 1.9 / 1000).toFixed(1)} kg of clay`;
+  $("dims").innerHTML = `Ø ${cm(state.diameter)} face · ${cm(s.maxDiameterMm)} widest · H ${cm(state.height)}<br>${state.frequency} circles · ${s.holes} air holes · base included · about ${(s.volumeCm3 * 1.9 / 1000).toFixed(1)} kg of clay`;
 
   const pb = candlePrice(s, state.clay, state.glaze, CANDLE_PRICING);
   current = { model, pb };

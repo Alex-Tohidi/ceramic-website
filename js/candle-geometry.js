@@ -146,97 +146,213 @@ function offsetLoop(pts, d) {
   });
 }
 
+/** A small repeatable random number from an integer seed, 0 to 1. */
+const hash = (k) => {
+  const x = Math.sin(k * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+/**
+ * Where the glaze stops on the outside of the wall: a wavy line just under
+ * the face, with drips running down here and there, as when the top is
+ * dipped. Returns the height of the glaze edge for each direction.
+ */
+export function glazeEdge(frequency, yLine, G) {
+  const drips = [];
+  const count = 2 * frequency + 3;
+  for (let k = 0; k < count; k++) {
+    drips.push({
+      at: TWO_PI * hash(k + frequency * 31),
+      len: G.dripMinMm + (G.dripMaxMm - G.dripMinMm) * hash(k * 7 + frequency) ** 1.6,
+      width: 0.025 + 0.03 * hash(k * 13 + 5),
+    });
+  }
+  return (theta) => {
+    let d = 0;
+    for (const dr of drips) {
+      let dt = Math.abs(theta - dr.at) % TWO_PI;
+      if (dt > Math.PI) dt = TWO_PI - dt;
+      const x = dt / dr.width;
+      if (x < 2.5) d = Math.max(d, dr.len * Math.exp(-x * x) );
+    }
+    const wave = 1.2 * Math.sin(theta * 3 + frequency) + 0.8 * Math.sin(theta * 11 + 2 * frequency);
+    return yLine - d + wave;
+  };
+}
+
 /**
  * @param {object} o  frequency, diameter, height, bulge, lean
  * @param {object} W  CANDLE_WALL
  * @param {object} G  CANDLE_GEOMETRY
- * @returns {{ positions:number[], indices:number[], stats: object }}
+ * @returns {{ positions:number[], indices:number[], glaze:number[], stats: object }}
+ *   glaze: per vertex, 1 glazed, 0 bare clay
  */
 export function buildCandle(o, W, G) {
   const n = o.frequency;
-  const H = o.height;
+  const H = o.height; // table to the top of the face, base included
   const T = G.wallMm;
   const w = G.ribWidthMm;
+  const B = G.base;
+  const y0 = B.slabMm; // the shell stands on the slab
+  const Hs = H - y0; // height of the shell
   const outline = patternOutline(n);
   // The outside of the wall at the face reaches diameter / 2. The ribs run
   // 1 mm into the wall so they print as one piece with it.
   const S = (o.diameter / 2 - T - w / 2 + 1) / outline.max; // pattern scale
   const innerAt = (theta) => S * outline.at(theta) + w / 2 - 1;
-  const prof = wallProfile({ height: H, radius: o.diameter / 2, bulge: o.bulge, lean: o.lean }, W);
+  const prof = wallProfile({ height: Hs, radius: o.diameter / 2, bulge: o.bulge, lean: o.lean }, W);
 
-  const positions = [], indices = [];
-  const P = positions, I = indices;
+  const positions = [], indices = [], glaze = [];
+  const P = positions, I = indices, Gz = glaze;
+  const vert = (x, y, z, g) => { P.push(x, y, z); Gz.push(g); return Gz.length - 1; };
+
+  const rOut = (theta, y) => (innerAt(theta) + T) * prof.scale((y - y0) / Hs);
+  const rIn = (theta, y) => rOut(theta, y) - T;
+
+  // ------------------------------------------------------- glaze line
+  const faceBot = H - G.faceDepthMm;
+  const edge = glazeEdge(n, faceBot - G.glazeBelowFaceMm, G);
+  const soft = 1.2;
+  const gOut = (theta, y) => {
+    const e = edge(theta);
+    return Math.min(1, Math.max(0, (y - e + soft) / (2 * soft)));
+  };
+  const gIn = (theta, y) => Math.min(1, Math.max(0, (y - (faceBot - 3) + soft) / (2 * soft)));
+
+  // ------------------------------------------------------- air holes
+  // Two rings of 2n holes: n in line with the outermost points of the
+  // pattern, n halfway between them, one ring under the face, one near the
+  // foot.
+  let peak = 0, best = -1;
+  for (let i = 0; i < 360; i++) {
+    const t = (TWO_PI / n) * (i / 360);
+    const v = outline.at(t);
+    if (v > best) { best = v; peak = t; }
+  }
+  const hr = G.holeMm / 2;
+  const rowsY = [faceBot - G.holeTopBelowFaceMm, y0 + G.holeBottomAboveFootMm];
+  const holes = [];
+  for (const yh of rowsY) for (let k = 0; k < 2 * n; k++) {
+    const th = peak + (Math.PI / n) * k;
+    holes.push({ th, yh, r: rOut(th, yh) });
+  }
+  const inHole = (theta, y) => {
+    for (const h of holes) {
+      let dt = theta - h.th;
+      dt = ((dt % TWO_PI) + 3 * Math.PI) % TWO_PI - Math.PI;
+      const dx = dt * h.r, dy = y - h.yh;
+      if (dx * dx + dy * dy < hr * hr) return true;
+    }
+    return false;
+  };
 
   // ------------------------------------------------------------- wall
-  const segs = 360;
-  const rows = Math.max(24, Math.min(90, Math.round(H / 2)));
-  const rOut = (theta, y) => (innerAt(theta) + T) * prof.scale(y / H);
-  const rIn = (theta, y) => rOut(theta, y) - T;
-  const ring = (y, fn) => {
-    const start = P.length / 3;
+  // fine rows and columns where the holes are, so they come out round
+  const ys = new Set();
+  const coarse = Math.max(16, Math.round(Hs / 2.5));
+  for (let i = 0; i <= coarse; i++) ys.add(+(y0 + (Hs * i) / coarse).toFixed(3));
+  for (const yh of rowsY) for (let d = -hr - 1.5; d <= hr + 1.5; d += 0.6) {
+    const y = yh + d;
+    if (y > y0 && y < H) ys.add(+y.toFixed(3));
+  }
+  const rowY = [...ys].sort((a, b) => a - b);
+  const segs = 720;
+  const grid = (fn, gfn) => rowY.map((y) => {
+    const start = Gz.length;
     for (let j = 0; j < segs; j++) {
       const t = (TWO_PI * j) / segs;
       const r = fn(t, y);
-      P.push(r * Math.cos(t), y, r * Math.sin(t));
+      vert(r * Math.cos(t), y, r * Math.sin(t), gfn(t, y));
     }
     return start;
-  };
-  const strip = (a, b, flip) => {
+  });
+  const outer = grid(rOut, gOut), inner = grid(rIn, gIn);
+  for (let i = 0; i < rowY.length - 1; i++) {
+    const yc = (rowY[i] + rowY[i + 1]) / 2;
+    const a = outer[i], b = outer[i + 1], c = inner[i], d = inner[i + 1];
     for (let j = 0; j < segs; j++) {
       const j1 = (j + 1) % segs;
-      if (flip) I.push(a + j, a + j1, b + j, b + j, a + j1, b + j1);
-      else I.push(a + j, b + j, a + j1, b + j, b + j1, a + j1);
+      if (inHole((TWO_PI * (j + 0.5)) / segs, yc)) continue;
+      I.push(a + j, b + j, a + j1, b + j, b + j1, a + j1); // outside, facing out
+      I.push(c + j, c + j1, d + j, d + j, c + j1, d + j1); // inside, facing in
+    }
+  }
+  // rims at the foot and the top: separate rings so their edges stay sharp
+  const rim = (y, g, flip) => {
+    const a = Gz.length;
+    for (let j = 0; j < segs; j++) {
+      const t = (TWO_PI * j) / segs;
+      const ro = rOut(t, y), ri = rIn(t, y);
+      vert(ro * Math.cos(t), y, ro * Math.sin(t), g);
+      vert(ri * Math.cos(t), y, ri * Math.sin(t), g);
+    }
+    for (let j = 0; j < segs; j++) {
+      const j1 = (j + 1) % segs;
+      const o0 = a + 2 * j, i0 = o0 + 1, o1 = a + 2 * j1, i1 = o1 + 1;
+      if (flip) I.push(o0, o1, i0, i0, o1, i1);
+      else I.push(o0, i0, o1, i0, i1, o1);
     }
   };
-  const outer = [], inner = [];
-  for (let i = 0; i <= rows; i++) outer.push(ring((H * i) / rows, rOut));
-  for (let i = 0; i <= rows; i++) inner.push(ring((H * i) / rows, rIn));
-  for (let i = 0; i < rows; i++) {
-    strip(outer[i], outer[i + 1], false); // faces out
-    strip(inner[i], inner[i + 1], true); // faces in
+  rim(y0, 0, true); // foot, facing down
+  rim(H, 1, false); // top, facing up
+  // the side of each hole, through the wall
+  for (const h of holes) {
+    const m = 28, a = Gz.length;
+    for (let j = 0; j < m; j++) {
+      const ang = (TWO_PI * j) / m;
+      const th = h.th + (Math.cos(ang) * hr) / h.r, y = h.yh + Math.sin(ang) * hr;
+      const ro = rOut(th, y), ri = rIn(th, y), g = gOut(th, y);
+      vert(ro * Math.cos(th), y, ro * Math.sin(th), g);
+      vert(ri * Math.cos(th), y, ri * Math.sin(th), g);
+    }
+    for (let j = 0; j < m; j++) {
+      const j1 = (j + 1) % m;
+      const o0 = a + 2 * j, i0 = o0 + 1, o1 = a + 2 * j1, i1 = o1 + 1;
+      I.push(o0, o1, i0, i0, o1, i1);
+    }
   }
-  // rims at the floor and the top: separate rings so their edges stay sharp
-  const floorRim = [ring(0, rOut), ring(0, rIn)];
-  const topRim = [ring(H, rOut), ring(H, rIn)];
-  strip(floorRim[0], floorRim[1], true); // faces down
-  strip(topRim[0], topRim[1], false); // faces up
 
   // area and volume of the wall, from its plan at each row
-  let wallVol = 0, wallArea = 0;
-  for (let i = 0; i <= rows; i++) {
-    const y = (H * i) / rows;
-    let aOut = 0, aIn = 0, per = 0;
-    for (let j = 0; j < segs; j++) {
-      const t0 = (TWO_PI * j) / segs, t1 = (TWO_PI * (j + 1)) / segs;
+  let wallVol = 0, wallOuterArea = 0, glazedOuter = 0;
+  const vrows = 60;
+  for (let i = 0; i <= vrows; i++) {
+    const y = y0 + (Hs * i) / vrows;
+    let aOut = 0, aIn = 0, per = 0, perG = 0;
+    for (let j = 0; j < 180; j++) {
+      const t0 = (TWO_PI * j) / 180, t1 = (TWO_PI * (j + 1)) / 180;
       const o0 = rOut(t0, y), o1 = rOut(t1, y);
       aOut += 0.5 * o0 * o1 * Math.sin(t1 - t0);
       aIn += 0.5 * (o0 - T) * (o1 - T) * Math.sin(t1 - t0);
-      per += Math.hypot(o1 * Math.cos(t1) - o0 * Math.cos(t0), o1 * Math.sin(t1) - o0 * Math.sin(t0));
+      const seg = Math.hypot(o1 * Math.cos(t1) - o0 * Math.cos(t0), o1 * Math.sin(t1) - o0 * Math.sin(t0));
+      per += seg;
+      perG += seg * gOut(t0, y);
     }
-    const k = i === 0 || i === rows ? 0.5 : 1;
-    wallVol += k * (aOut - aIn) * (H / rows);
-    wallArea += k * 2 * per * (H / rows); // inside and out
+    const k = i === 0 || i === vrows ? 0.5 : 1;
+    wallVol += k * (aOut - aIn) * (Hs / vrows);
+    wallOuterArea += k * per * (Hs / vrows);
+    glazedOuter += k * perG * (Hs / vrows);
   }
+  wallVol -= holes.length * Math.PI * hr * hr * T;
 
   // ------------------------------------------------------------- face
-  const yTop = H - 0.4, yBot = H - G.faceDepthMm; // just under the rim: no flicker where they meet
+  const yTop = H - 0.4, yBot = faceBot; // just under the rim: no flicker where they meet
   let ribVol = 0, ribArea = 0;
   for (const loop of patternLoops(n)) {
     const pts = loop.map(([x, y]) => [x * S, y * S]);
     const a = offsetLoop(pts, w / 2), b = offsetLoop(pts, -w / 2);
     const m = pts.length;
     // one band of quads between two loops at given heights
-    const band = (l0, y0, l1, y1, flip) => {
-      const s = P.length / 3;
-      for (let j = 0; j < m; j++) P.push(l0[j][0], y0, l0[j][1], l1[j][0], y1, l1[j][1]);
+    const band = (l0, ya, l1, yb, flip) => {
+      const s0 = Gz.length;
+      for (let j = 0; j < m; j++) { vert(l0[j][0], ya, l0[j][1], 1); vert(l1[j][0], yb, l1[j][1], 1); }
       for (let j = 0; j < m; j++) {
         const j1 = (j + 1) % m;
-        const a0 = s + 2 * j, b0 = a0 + 1, a1 = s + 2 * j1, b1 = a1 + 1;
+        const a0 = s0 + 2 * j, b0 = a0 + 1, a1 = s0 + 2 * j1, b1 = a1 + 1;
         if (flip) I.push(a0, a1, b0, b0, a1, b1);
         else I.push(a0, b0, a1, b0, b1, a1);
       }
     };
-    // orientation: make "a" the outside of a counter-clockwise loop
+    // orientation: make "out" the outside of a counter-clockwise loop
     let area2 = 0;
     for (let j = 0; j < m; j++) { const p = pts[j], q = pts[(j + 1) % m]; area2 += p[0] * q[1] - q[0] * p[1]; }
     const ccw = area2 > 0;
@@ -251,45 +367,102 @@ export function buildCandle(o, W, G) {
     ribArea += len * (2 * G.faceDepthMm + 2 * w);
   }
   // the hub where every loop meets: a solid disc, as printed
-  {
-    const hr = w * 1.6, hs = 40;
-    const c0 = P.length / 3;
-    P.push(0, yTop, 0, 0, yBot, 0);
-    const rim = P.length / 3;
-    for (let j = 0; j < hs; j++) {
-      const t = (TWO_PI * j) / hs;
-      P.push(hr * Math.cos(t), yTop, hr * Math.sin(t), hr * Math.cos(t), yBot, hr * Math.sin(t));
-    }
-    const side = P.length / 3;
-    for (let j = 0; j < hs; j++) {
-      const t = (TWO_PI * j) / hs;
-      P.push(hr * Math.cos(t), yTop, hr * Math.sin(t), hr * Math.cos(t), yBot, hr * Math.sin(t));
-    }
-    for (let j = 0; j < hs; j++) {
-      const j1 = (j + 1) % hs;
-      const at = rim + 2 * j, at1 = rim + 2 * j1;
+  const disc = (cx, cz, rad, ya, yb, g, segsN = 40) => {
+    const c0 = vert(cx, ya, cz, g); vert(cx, yb, cz, g);
+    const ring0 = Gz.length;
+    for (let j = 0; j < segsN; j++) { const t = (TWO_PI * j) / segsN; vert(cx + rad * Math.cos(t), ya, cz + rad * Math.sin(t), g); vert(cx + rad * Math.cos(t), yb, cz + rad * Math.sin(t), g); }
+    const side = Gz.length;
+    for (let j = 0; j < segsN; j++) { const t = (TWO_PI * j) / segsN; vert(cx + rad * Math.cos(t), ya, cz + rad * Math.sin(t), g); vert(cx + rad * Math.cos(t), yb, cz + rad * Math.sin(t), g); }
+    for (let j = 0; j < segsN; j++) {
+      const j1 = (j + 1) % segsN;
+      const at = ring0 + 2 * j, at1 = ring0 + 2 * j1;
       I.push(c0, at1, at); // top, facing up
       I.push(c0 + 1, at + 1, at1 + 1); // underside
       const s0 = side + 2 * j, s1 = side + 2 * j1;
       I.push(s0 + 1, s0, s1 + 1, s0, s1, s1 + 1); // side, facing out
     }
-  }
+  };
+  disc(0, 0, w * 1.6, yTop, yBot, 1);
+
+  // ------------------------------------------------------------- base
+  // A clay slab with two low printed walls that follow the foot of the
+  // shell, one just inside it and one just outside, so the shell drops into
+  // place. The candle stands on the slab. Proportions from the owner's base
+  // toolpath for candle holder 7.
+  const footOut = (t) => rOut(t, y0), footIn = (t) => rIn(t, y0);
+  const bsegs = 240;
+  // a closed band between two outlines (radius functions) from ya to yb
+  const ringWall = (rA, rB, ya, yb) => {
+    const surf = (rf, flip) => {
+      const s0 = Gz.length;
+      for (let j = 0; j < bsegs; j++) {
+        const t = (TWO_PI * j) / bsegs, r = rf(t);
+        vert(r * Math.cos(t), ya, r * Math.sin(t), 0); vert(r * Math.cos(t), yb, r * Math.sin(t), 0);
+      }
+      for (let j = 0; j < bsegs; j++) {
+        const j1 = (j + 1) % bsegs;
+        const a0 = s0 + 2 * j, b0 = a0 + 1, a1 = s0 + 2 * j1, b1 = a1 + 1;
+        if (flip) I.push(a0, a1, b0, b0, a1, b1);
+        else I.push(a0, b0, a1, b0, b1, a1);
+      }
+    };
+    const cap = (y, flip) => {
+      const s0 = Gz.length;
+      for (let j = 0; j < bsegs; j++) {
+        const t = (TWO_PI * j) / bsegs, ra = rA(t), rb = rB(t);
+        vert(rb * Math.cos(t), y, rb * Math.sin(t), 0); vert(ra * Math.cos(t), y, ra * Math.sin(t), 0);
+      }
+      for (let j = 0; j < bsegs; j++) {
+        const j1 = (j + 1) % bsegs;
+        const o0 = s0 + 2 * j, i0 = o0 + 1, o1 = s0 + 2 * j1, i1 = o1 + 1;
+        if (flip) I.push(o0, o1, i0, i0, o1, i1);
+        else I.push(o0, i0, o1, i0, i1, o1);
+      }
+    };
+    surf(rB, false); // outside
+    if (rA) surf(rA, true); // inside
+    cap(yb, false); // top
+    cap(ya, true); // bottom
+  };
+  const innerWallOut = (t) => footIn(t) - B.innerGapMm;
+  const innerWallIn = (t) => innerWallOut(t) - B.wallMm;
+  const outerWallIn = (t) => footOut(t) + B.outerGapMm;
+  const outerWallOut = (t) => outerWallIn(t) + B.wallMm;
+  const slabOut = (t) => outerWallOut(t) + B.slabMarginMm;
+  ringWall(innerWallIn, innerWallOut, y0, y0 + B.innerWallMm);
+  ringWall(outerWallIn, outerWallOut, y0, y0 + B.outerWallMm);
+  ringWall(() => 0.001, slabOut, 0, y0); // the slab, a solid plate
+  const perim = (rf) => {
+    let p = 0;
+    for (let j = 0; j < 180; j++) {
+      const t0 = (TWO_PI * j) / 180, t1 = (TWO_PI * (j + 1)) / 180;
+      p += Math.hypot(rf(t1) * Math.cos(t1) - rf(t0) * Math.cos(t0), rf(t1) * Math.sin(t1) - rf(t0) * Math.sin(t0));
+    }
+    return p;
+  };
+  let slabArea = 0;
+  for (let j = 0; j < 180; j++) { const r = slabOut((TWO_PI * j) / 180); slabArea += 0.5 * r * r * (TWO_PI / 180); }
+  const baseVol = slabArea * y0 + perim(innerWallOut) * B.wallMm * B.innerWallMm + perim(outerWallIn) * B.wallMm * B.outerWallMm;
 
   // widest point, for the dimensions
   let maxR = 0;
-  for (let i = 0; i <= 60; i++) for (let j = 0; j < 72; j++) maxR = Math.max(maxR, rOut((TWO_PI * j) / 72, (H * i) / 60));
+  for (let i = 0; i <= 60; i++) for (let j = 0; j < 72; j++) maxR = Math.max(maxR, rOut((TWO_PI * j) / 72, y0 + (Hs * i) / 60));
+  for (let j = 0; j < 72; j++) maxR = Math.max(maxR, slabOut((TWO_PI * j) / 72));
 
-  const volume = wallVol + ribVol; // mm³
+  const volume = wallVol + ribVol + baseVol; // mm³
   return {
     positions,
     indices,
+    glaze,
     stats: {
       frequency: n,
       // as the pendant's price expects: surface that, at the wall thickness,
       // holds this much clay (cm²), and the area glazed (cm², one side)
       areaCm2: volume / T / 100,
       volumeCm3: volume / 1000,
-      glazeAreaCm2: (wallArea / 2 + ribArea / 2) / 100,
+      glazeAreaCm2: (glazedOuter + ribArea / 2) / 100,
+      wallAreaCm2: wallOuterArea / 100,
+      holes: holes.length,
       maxDiameterMm: 2 * maxR,
       overhangDeg: prof.overhangDeg,
       bellAmp: prof.amp,

@@ -12,7 +12,7 @@ export const CANDLE_LIMITS = {
   frequency: { min: 4, max: 8, default: 7 },
   // across the patterned face
   diameterMm: { min: 110, max: 200, step: 5, default: 180 },
-  // floor to the top of the face
+  // table to the top of the face, base included
   heightMm: { min: 60, max: 160, step: 5, default: 100 },
 };
 
@@ -40,8 +40,30 @@ export const CANDLE_PRESETS = [
 
 export const CANDLE_GEOMETRY = {
   faceDepthMm: 15, // depth of the patterned face, as printed in 9 layers
-  ribWidthMm: 5, // width of each circle of the pattern
+  ribWidthMm: 5, // width of each loop of the pattern
   wallMm: 4, // wall thickness
+  // Air holes: two rings of 2 × frequency, in line with the outermost points
+  // of the pattern and halfway between them
+  holeMm: 8,
+  holeTopBelowFaceMm: 9, // centre of the top ring, under the face
+  holeBottomAboveFootMm: 22, // centre of the bottom ring, above the foot
+  // Glaze: the top is dipped. The edge sits this far under the face, with
+  // drips running down between these lengths.
+  glazeBelowFaceMm: 2,
+  dripMinMm: 3,
+  dripMaxMm: 26,
+  // The base, from the owner's base toolpath for candle holder 7: a clay slab
+  // and two low printed walls, one inside the foot of the shell and one
+  // outside it, so the shell drops into place and the candle stands inside.
+  base: {
+    slabMm: 6, // slab thickness; the shell stands on it
+    wallMm: 3, // thickness of the two little walls
+    innerWallMm: 11, // height of the inside wall
+    outerWallMm: 7, // height of the outside wall
+    innerGapMm: 5, // gap between the inside wall and the shell
+    outerGapMm: 7, // gap between the shell and the outside wall
+    slabMarginMm: 6, // slab beyond the outside wall
+  },
 };
 
 // The pendant's price rules, with the hand work of a candle holder and a
