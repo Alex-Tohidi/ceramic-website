@@ -192,76 +192,104 @@ export const PRODUCT_MEDIA = {
     "items": [
       {
         "kind": "photo",
-        "image": "media/products/wall-pieces/20250924_192956.jpg",
+        "image": "media/products/wall-pieces/alter-8-cover.jpg",
+        "title": "Alter 8",
+        "caption": "A frequency 8 wall hanger in green glaze, in front of its pattern drawn in light",
+        "alt": "Alter 8: A frequency 8 wall hanger in green glaze, in front of its pattern drawn in light"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/frequency-3.jpg",
         "title": "Frequency 3",
-        "caption": "Three-sided openwork, blue-edged glaze",
-        "alt": "Frequency 3: Three-sided openwork, blue-edged glaze"
+        "caption": "The frequency of the geometry is 3: the pattern repeats three times around the centre",
+        "alt": "Frequency 3: The frequency of the geometry is 3: the pattern repeats three times around the centre"
       },
       {
         "kind": "photo",
-        "image": "media/products/wall-pieces/20250924_193554.jpg",
+        "image": "media/products/wall-pieces/frequency-4.jpg",
         "title": "Frequency 4",
-        "caption": "Four-pointed openwork, green glaze",
-        "alt": "Frequency 4: Four-pointed openwork, green glaze"
+        "caption": "The frequency of the geometry is 4: the pattern repeats four times around the centre",
+        "alt": "Frequency 4: The frequency of the geometry is 4: the pattern repeats four times around the centre"
       },
       {
         "kind": "photo",
-        "image": "media/products/wall-pieces/DSCF6241.jpg",
-        "title": "Turquoise",
-        "caption": "Six-petal openwork, turquoise glaze",
-        "alt": "Turquoise: Six-petal openwork, turquoise glaze"
+        "image": "media/products/wall-pieces/frequency-5.jpg",
+        "title": "Frequency 5",
+        "caption": "The frequency of the geometry is 5: the pattern repeats five times around the centre",
+        "alt": "Frequency 5: The frequency of the geometry is 5: the pattern repeats five times around the centre"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/frequency-6.jpg",
+        "title": "Frequency 6",
+        "caption": "The frequency of the geometry is 6: the pattern repeats six times around the centre",
+        "alt": "Frequency 6: The frequency of the geometry is 6: the pattern repeats six times around the centre"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/glazed-6.jpg",
+        "title": "Glazed 6",
+        "caption": "Frequency 6, in turquoise glaze",
+        "alt": "Glazed 6: Frequency 6, in turquoise glaze"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/13-and-8.jpg",
+        "title": "Frequencies 13 and 8",
+        "caption": "Two pieces on the wall: the elements repeat 13 times in one and 8 times in the other",
+        "alt": "Frequencies 13 and 8: Two pieces on the wall: the elements repeat 13 times in one and 8 times in the other"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/alter-8.jpg",
+        "title": "Alter 8, on the wall",
+        "caption": "Frequency 8, with a smaller piece held beside it for scale",
+        "alt": "Alter 8, on the wall: Frequency 8, with a smaller piece held beside it for scale"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/17-on-brick-wall.jpg",
+        "title": "Frequency 17",
+        "caption": "Frequency 17 on the brick wall",
+        "alt": "Frequency 17: Frequency 17 on the brick wall"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/wall-installation-glaze-6.jpg",
+        "title": "Wall installation",
+        "caption": "Glazed frequency 6 pieces, hung together as one installation",
+        "alt": "Wall installation: Glazed frequency 6 pieces, hung together as one installation"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/20260522_193614.jpg",
+        "title": "Wall hangers and candle holders",
+        "caption": "A variety of wall hangers and candle holders, shown together",
+        "alt": "Wall hangers and candle holders: A variety of wall hangers and candle holders, shown together"
       },
       {
         "kind": "photo",
         "image": "media/products/wall-pieces/DSCF6162.jpg",
-        "title": "On the wall",
-        "caption": "Two green openwork pieces, hung in front of a pattern drawing",
-        "alt": "On the wall: Two green openwork pieces, hung in front of a pattern drawing"
-      },
-      {
-        "kind": "photo",
-        "image": "media/products/wall-pieces/20250924_193059.jpg",
-        "title": "Frequency 5",
-        "caption": "Round five-lobed openwork, honey glaze",
-        "alt": "Frequency 5: Round five-lobed openwork, honey glaze"
-      },
-      {
-        "kind": "photo",
-        "image": "media/products/wall-pieces/20250924_192914.jpg",
-        "title": "Frequency 6",
-        "caption": "Six-lobed openwork, amber glaze",
-        "alt": "Frequency 6: Six-lobed openwork, amber glaze"
+        "title": "Wall hangers",
+        "caption": "Decorative frequencies of wall hangers",
+        "alt": "Wall hangers: Decorative frequencies of wall hangers"
       },
       {
         "kind": "photo",
         "image": "media/products/wall-pieces/DSCF6166.jpg",
-        "title": "Peach and dark glaze",
-        "caption": "A peach piece with a dark spiral glaze",
-        "alt": "Peach and dark glaze: A peach piece with a dark spiral glaze"
+        "title": "Wall hangers",
+        "caption": "Decorative frequencies of wall hangers",
+        "alt": "Wall hangers: Decorative frequencies of wall hangers"
       },
       {
         "kind": "photo",
         "image": "media/products/wall-pieces/DSCF6169.jpg",
-        "title": "Turquoise, among others",
-        "caption": "A turquoise six-petal piece among larger wall pieces",
-        "alt": "Turquoise, among others: A turquoise six-petal piece among larger wall pieces"
-      },
-      {
-        "kind": "photo",
-        "image": "media/products/wall-pieces/DSCF6420.jpg",
-        "title": "Dark green, from the side",
-        "caption": "A round dark green piece, showing its printed layers",
-        "alt": "Dark green, from the side: A round dark green piece, showing its printed layers"
-      },
-      {
-        "kind": "photo",
-        "image": "media/products/wall-pieces/DSCF6087.jpg",
-        "title": "Against the drawings",
-        "caption": "A green openwork piece hung in front of blue and white line drawings",
-        "alt": "Against the drawings: A green openwork piece hung in front of blue and white line drawings"
+        "title": "Wall hangers",
+        "caption": "Decorative frequencies of wall hangers",
+        "alt": "Wall hangers: Decorative frequencies of wall hangers"
       }
     ],
-    "cover": "media/products/wall-pieces/20250924_192956.jpg"
+    "cover": "media/products/wall-pieces/alter-8-cover.jpg"
   },
   "woven-vessel": {
     "items": [

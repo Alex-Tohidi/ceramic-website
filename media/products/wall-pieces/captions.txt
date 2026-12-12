@@ -1,11 +1,15 @@
 # One line per file, in the order to show them: file name | title | caption
-20250924_192956.jpg | Frequency 3 | Three-sided openwork, blue-edged glaze
-20250924_193554.jpg | Frequency 4 | Four-pointed openwork, green glaze
-DSCF6241.jpg | Turquoise | Six-petal openwork, turquoise glaze
-DSCF6162.jpg | On the wall | Two green openwork pieces, hung in front of a pattern drawing
-20250924_193059.jpg | Frequency 5 | Round five-lobed openwork, honey glaze
-20250924_192914.jpg | Frequency 6 | Six-lobed openwork, amber glaze
-DSCF6166.jpg | Peach and dark glaze | A peach piece with a dark spiral glaze
-DSCF6169.jpg | Turquoise, among others | A turquoise six-petal piece among larger wall pieces
-DSCF6420.jpg | Dark green, from the side | A round dark green piece, showing its printed layers
-DSCF6087.jpg | Against the drawings | A green openwork piece hung in front of blue and white line drawings
+alter-8-cover.jpg | Alter 8 | A frequency 8 wall hanger in green glaze, in front of its pattern drawn in light
+frequency-3.jpg | Frequency 3 | The frequency of the geometry is 3: the pattern repeats three times around the centre
+frequency-4.jpg | Frequency 4 | The frequency of the geometry is 4: the pattern repeats four times around the centre
+frequency-5.jpg | Frequency 5 | The frequency of the geometry is 5: the pattern repeats five times around the centre
+frequency-6.jpg | Frequency 6 | The frequency of the geometry is 6: the pattern repeats six times around the centre
+glazed-6.jpg | Glazed 6 | Frequency 6, in turquoise glaze
+13-and-8.jpg | Frequencies 13 and 8 | Two pieces on the wall: the elements repeat 13 times in one and 8 times in the other
+alter-8.jpg | Alter 8, on the wall | Frequency 8, with a smaller piece held beside it for scale
+17-on-brick-wall.jpg | Frequency 17 | Frequency 17 on the brick wall
+wall-installation-glaze-6.jpg | Wall installation | Glazed frequency 6 pieces, hung together as one installation
+20260522_193614.jpg | Wall hangers and candle holders | A variety of wall hangers and candle holders, shown together
+DSCF6162.jpg | Wall hangers | Decorative frequencies of wall hangers
+DSCF6166.jpg | Wall hangers | Decorative frequencies of wall hangers
+DSCF6169.jpg | Wall hangers | Decorative frequencies of wall hangers
