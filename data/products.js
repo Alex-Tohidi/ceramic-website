@@ -43,6 +43,13 @@ export const PRODUCTS = [
     tagline: "Two walls of clay, printed together and joined by crossing layers like a weave. Configurator to come.",
     cta: "See it →",
   },
+  {
+    id: "wall-pieces",
+    name: "Wall pieces",
+    href: "products/wall-pieces.html",
+    tagline: "Openwork discs printed in clay and glazed by hand, made to hang on the wall.",
+    cta: "See it →",
+  },
 ];
 
 // attach each product's photos and clips from its media folder
