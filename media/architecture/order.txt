@@ -1,0 +1,13 @@
+# The order of projects on the Architecture page. "## " starts a group.
+# Project folders not listed here are added to the end of the first group.
+## Building in earth
+many-little-hands
+super-adobe
+ceramic-domes
+clay-3d-printing
+concrete-3d-printing
+## Computation
+computational-design
+kheper
+environmental-design
+digital-engineering

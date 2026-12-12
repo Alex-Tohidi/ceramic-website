@@ -1,0 +1,6 @@
+3D Printed Vessels
+From my PhD: printing, firing and glazing
+
+Many vessels were printed during my research to learn what clay, machine and toolpath can do together. Each one tested something: a steeper curve, a crossing toolpath, more clay laid on a weak corner, a core printed inside to stop a tall form buckling, or sand poured in to hold it up in the kiln.
+
+The tallest grew from the Fibonacci sequence: segments in the proportions 1, 1, 2, 3, 5, stacked up to 120 cm, as tall as the kiln allowed.

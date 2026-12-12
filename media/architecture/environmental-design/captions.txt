@@ -1,0 +1,7 @@
+# One line per file, in the order to show them: file name | title | caption
+shade-rotation.jpg | Rotating the shades | Radiation measured through the year for a shoebox study; an optimisation algorithm found the best rotation angle for the shades
+fin-radiation.jpg | Radiation on a fin | Horizontal fins on Sydney weather data: the radiation on the window before and after, and the solar gain saved
+shade-types.jpg | Shade types | Skin Designer and Ladybug, used to measure how well each type of shade works
+tower-envelope.jpg | Sky view factor | The sky view factor measured on the proposed tower's envelopes; the best performing envelope was chosen
+sun-path.jpg | Shadow analysis | The shadow of the proposed tower measured on its neighbours, and checked against the Australian design guide before and after
+two-hours-of-sun.jpg | Two hours of sun | Results pushed back into Revit as floors: orange gets at least two hours of sun without the new tower, green still meets the criteria with it

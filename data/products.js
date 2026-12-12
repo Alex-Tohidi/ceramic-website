@@ -33,11 +33,17 @@ export const PRODUCTS = [
     id: "candle-holder",
     name: "Candle holder",
     href: "products/candle-holder.html",
-    tagline: "Printed in clay and lit from inside, it throws its pattern of light around the room. Configurator to come.",
-    cta: "See it →",
+    tagline: "Casts a beautiful light at night and keeps tea, coffee and food warm while you serve. Choose the pattern, size, wall shape, clay and glaze.",
     // the home page card picture (the product page keeps its own order)
     cover: "media/products/candle-holder/lit-flower.jpg",
     coverAlt: "Candle holder lit from inside, glowing through the flower pattern",
+  },
+  {
+    id: "woven-vessel",
+    name: "Woven vessel",
+    href: "products/woven-vessel.html",
+    tagline: "Two walls of clay, printed together and joined by crossing layers like a weave. Configurator to come.",
+    cta: "See it →",
   },
   {
     id: "wall-pieces",

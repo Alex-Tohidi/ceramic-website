@@ -55,7 +55,7 @@ export function renderWorks(el, { limit = Infinity, base = "", items: list = WOR
     <figure class="work ${w.size && grid ? `work-${w.size}` : ""} ${w.lead ? "work-lead" : ""} kind-${w.kind}">
       ${media(w, base)}
       <figcaption><span class="label">${String(i + 1).padStart(2, "0")}</span> ${esc(w.title)}${w.year ? `, ${esc(w.year)}` : ""}
-        ${w.caption ? `<span class="work-caption">${esc(w.caption)}</span>` : ""}</figcaption>
+        ${w.caption ? `<span class="work-caption${w.check ? " check" : ""}"${w.check ? ' title="Written by Claude: to be checked"' : ""}>${esc(w.caption)}</span>` : ""}</figcaption>
     </figure>`).join("");
 
   // clips: play while visible

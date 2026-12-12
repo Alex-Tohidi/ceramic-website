@@ -1,0 +1,8 @@
+Yarning Circle
+A plant nursery shaped by Country, La Perouse
+
+A design studio project from my PhD for a plant nursery in La Perouse, Sydney. How can vernacular architecture in arid climates, material science and biomimicry inform 3D printing, to design and build in earth where heat is becoming extreme?
+
+The limestone on the coast here has eroded over millions of years into circular hollows, as if Yarning Circles were carved into the rock, and the same circles appear at a larger scale in the topography of the site. The five-cornered flower of the Bush Lolly gave the building five clusters of spaces. So the design is circular, with a fire and Yarning Circle at its heart: a place to hold ceremonial fire and to gather.
+
+The model moved from hand-built clay to a parametric Grasshopper model that can adjust the height and number of floors, the floor area, the openings for daylight and ocean view, and the number of clusters, and on to a model 3D printed in terracotta from custom G-code.

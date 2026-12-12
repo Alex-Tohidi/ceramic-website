@@ -21,7 +21,7 @@ export function priceBreakdown(stats, clay, glaze, P, profile = {}) {
   const g = P.glazeMaterialsReference;
   const sides = P.glazeSides ?? 1;
   add("Materials", "Glaze materials", ((stats.glazeAreaCm2 * sides) / g.areaCm2) * g.cost,
-    `${Math.round(stats.glazeAreaCm2).toLocaleString("en-AU")} cm² of ${stats.glazeOn === "walls" ? "wall" : "roof"} faces${sides === 2 ? ", inside and outside" : ""}`, true);
+    `${Math.round(stats.glazeAreaCm2).toLocaleString("en-AU")} cm² of ${stats.glazeLabel ?? `${stats.glazeOn === "walls" ? "wall" : "roof"} faces`}${sides === 2 ? ", inside and outside" : ""}`, true);
   for (const [label, amount] of Object.entries(P.hardware)) add("Materials", label, amount, "", false);
 
   // 2. Labour
@@ -37,10 +37,11 @@ export function priceBreakdown(stats, clay, glaze, P, profile = {}) {
 
   // 3. Firing
   const k = P.kiln;
-  add("Firing", "Bisque and glaze firing", (k.bisque + k.glaze) / k.pendantsPerLoad,
-    `$${k.bisque} + $${k.glaze} per load, shared by ${k.pendantsPerLoad} pendants`, true);
+  const perLoad = k.piecesPerLoad ?? k.pendantsPerLoad; // pieces sharing one kiln load
+  add("Firing", "Bisque and glaze firing", (k.bisque + k.glaze) / perLoad,
+    `$${k.bisque} + $${k.glaze} per load, shared by ${perLoad} ${k.pieceName ?? "pendants"}`, true);
   if (glaze.surchargePerLoad) {
-    add("Firing", `${glaze.name} surcharge`, glaze.surchargePerLoad / k.pendantsPerLoad,
+    add("Firing", `${glaze.name} surcharge`, glaze.surchargePerLoad / perLoad,
       `$${glaze.surchargePerLoad} per load, shared`, true);
   }
 
