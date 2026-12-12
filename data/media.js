@@ -128,6 +128,41 @@ export const PRODUCT_MEDIA = {
         "title": "Before firing",
         "caption": "",
         "alt": "Before firing"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/DSCF6219.jpg",
+        "title": "Candle holder",
+        "caption": "Four-lobed openwork, honey glaze",
+        "alt": "Candle holder: Four-lobed openwork, honey glaze"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/DSCF6235.jpg",
+        "title": "Candle holder",
+        "caption": "Round drum, dark brown glaze on the face",
+        "alt": "Candle holder: Round drum, dark brown glaze on the face"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/DSCF6241.jpg",
+        "title": "Candle holder",
+        "caption": "Six-petal openwork, turquoise glaze",
+        "alt": "Candle holder: Six-petal openwork, turquoise glaze"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/lit-flower.jpg",
+        "title": "Lit from inside",
+        "caption": "Candle glowing through the flower pattern",
+        "alt": "Lit from inside: Candle glowing through the flower pattern"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/DSCF6253.jpg",
+        "title": "Candle holder",
+        "caption": "Round openwork, ochre glaze",
+        "alt": "Candle holder: Round openwork, ochre glaze"
       }
     ],
     "cover": "media/products/candle-holder/20250924_192914.jpg"
@@ -174,6 +209,46 @@ export const PRODUCT_MEDIA = {
       }
     ],
     "cover": "media/products/pendant-light-muqarnas/cover.jpg"
+  },
+  "wall-pieces": {
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/DSCF6162.jpg",
+        "title": "On the wall",
+        "caption": "Two green openwork pieces, hung in front of a pattern drawing",
+        "alt": "On the wall: Two green openwork pieces, hung in front of a pattern drawing"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/DSCF6166.jpg",
+        "title": "Peach and dark glaze",
+        "caption": "A peach piece with a dark spiral glaze",
+        "alt": "Peach and dark glaze: A peach piece with a dark spiral glaze"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/DSCF6169.jpg",
+        "title": "Turquoise",
+        "caption": "A turquoise six-petal piece among larger wall pieces",
+        "alt": "Turquoise: A turquoise six-petal piece among larger wall pieces"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/DSCF6420.jpg",
+        "title": "Dark green, from the side",
+        "caption": "A round dark green piece, showing its printed layers",
+        "alt": "Dark green, from the side: A round dark green piece, showing its printed layers"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/DSCF6087.jpg",
+        "title": "Against the drawings",
+        "caption": "A green openwork piece hung in front of blue and white line drawings",
+        "alt": "Against the drawings: A green openwork piece hung in front of blue and white line drawings"
+      }
+    ],
+    "cover": "media/products/wall-pieces/DSCF6162.jpg"
   },
   "woven-vessel": {
     "items": [

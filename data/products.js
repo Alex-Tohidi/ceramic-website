@@ -37,6 +37,13 @@ export const PRODUCTS = [
     cta: "See it →",
   },
   {
+    id: "wall-pieces",
+    name: "Wall pieces",
+    href: "products/wall-pieces.html",
+    tagline: "Openwork discs printed in clay and glazed by hand, made to hang on the wall.",
+    cta: "See it →",
+  },
+  {
     id: "woven-vessel",
     name: "Woven vessel",
     href: "products/woven-vessel.html",
