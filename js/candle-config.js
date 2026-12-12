@@ -17,30 +17,25 @@ export const CANDLE_LIMITS = {
 };
 
 // The wall, as the two graph mappers in the Grasshopper script: a bell curve
-// that pushes the wall out, and a straight line that leans it.
+// that bellies the wall out, and a straight line that leans it.
 export const CANDLE_WALL = {
-  // Curve: 0 is a straight wall, 1 the deepest bulge, this share of the radius
-  bulgeMaxRatio: 0.18,
-  bulgeWidth: 0.2, // width of the bell, as a share of the wall height
-  // Curve height: where the widest point sits, as a share of the wall height
-  bulgeAt: { min: 0.2, max: 0.7, default: 0.45 },
+  // Curve: 0 is a straight wall, 1 the deepest belly that still prints, never
+  // more than this share of the radius
+  bulgeMaxRatio: 0.3,
+  bulgeWidth: 0.24, // width of the bell, as a share of the wall height
+  bulgeAt: 0.45, // the widest point, as a share of the wall height
   // Lean: -1 narrower at the base, +1 wider at the base, by this share
-  leanMaxRatio: 0.12,
-  // Shallow lobes, one per circle of the pattern, deeper on a curved wall
-  lobeRatio: 0.02,
-  lobeCurveRatio: 0.05,
+  leanMaxRatio: 0.3,
   // Printed face down, so the wall grows upward from the face. Clay holds
-  // an overhang up to about this angle from vertical; steeper curves are
-  // eased back automatically so every design can be printed.
+  // an overhang up to about this angle from vertical.
   maxOverhangDeg: 35,
 };
 
 // One-tap starting points; the sliders fine-tune from there.
 export const CANDLE_PRESETS = [
-  { id: "straight", name: "Straight", bulge: 0, bulgeAt: 0.45, lean: 0 },
-  { id: "gentle", name: "A little curve", bulge: 0.35, bulgeAt: 0.45, lean: 0.15 },
-  { id: "bell", name: "Bell", bulge: 0.75, bulgeAt: 0.42, lean: 0.2 },
-  { id: "tapered", name: "Tapered", bulge: 0, bulgeAt: 0.45, lean: 0.8 },
+  { id: "straight", name: "Straight", bulge: 0, lean: 0 },
+  { id: "curved", name: "Curved", bulge: 0.85, lean: 0.15 },
+  { id: "tapered", name: "Tapered", bulge: 0, lean: 1 },
 ];
 
 export const CANDLE_GEOMETRY = {
@@ -48,12 +43,6 @@ export const CANDLE_GEOMETRY = {
   ribWidthMm: 5, // width of each circle of the pattern
   wallMm: 4, // wall thickness
 };
-
-// Where the glaze goes
-export const CANDLE_GLAZE_ON = [
-  { id: "face", name: "Face", note: "glaze on the pattern, the wall stays bare clay", rec: "Recommended: the pattern stands out", hours: 0 },
-  { id: "all", name: "All over", note: "the face and the outside of the wall", hours: 0.5 },
-];
 
 // The pendant's price rules, with the hand work of a candle holder and a
 // kiln load shared by more pieces.
@@ -64,7 +53,7 @@ export const CANDLE_PRICING = {
   hardware: {}, // no cord or bulb; the candle is the customer's own
   labour: [
     { label: "Finishing", detail: "Trimming, sponging, cleaning before bisque", hours: 0.25 },
-    { label: "Glazing the face", detail: "Glazing the pattern by hand", hours: 0.5 },
+    { label: "Glazing", detail: "Glazing the whole piece by hand", hours: 0.5 },
     { label: "Packing", hours: 0.25 },
     { label: "Ordering and file prep", detail: "Customer contact, rebuilding the order in Grasshopper, slicing", hours: 0.5 },
   ],

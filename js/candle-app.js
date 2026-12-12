@@ -4,10 +4,10 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import {
-  CANDLE_LIMITS as L, CANDLE_WALL, CANDLE_GEOMETRY, CANDLE_PRESETS, CANDLE_GLAZE_ON,
+  CANDLE_LIMITS as L, CANDLE_WALL, CANDLE_GEOMETRY, CANDLE_PRESETS,
   CANDLE_PRICING, CANDLE_COPY, CLAYS, GLAZES,
 } from "./candle-config.js";
-import { buildCandle, wallShape } from "./candle-geometry.js";
+import { buildCandle, wallProfile } from "./candle-geometry.js";
 import { candlePrice, roundPrice } from "./candle-pricing.js";
 import { setBackgroundTint } from "./site.js";
 import { basket } from "./basket.js";
@@ -18,20 +18,17 @@ const aud = (x) => "$" + Math.round(x).toLocaleString("en-AU");
 const cm = (mm) => `${(mm / 10).toFixed(1).replace(/\.0$/, "")} cm`;
 const pct = (x) => `${Math.round(x * 100)}%`;
 
-// Opens on the shape of candle holder 7, as in the owner's toolpath.
-const start = CANDLE_PRESETS.find((p) => p.id === "gentle");
+// Opens on candle holder 7, as in the owner's toolpath: a curved wall.
+const start = CANDLE_PRESETS.find((p) => p.id === "curved");
 const state = {
   frequency: L.frequency.default,
   diameter: L.diameterMm.default,
   height: L.heightMm.default,
-  bulge: 0.55,
-  bulgeAt: 0.45,
-  lean: 0.2,
+  bulge: start.bulge,
+  lean: start.lean,
   clay: CLAYS[0],
   glaze: GLAZES.find((g) => g.id === "brown") ?? GLAZES[0],
-  glazeOn: CANDLE_GLAZE_ON[0],
 };
-void start;
 
 $("variability-checkout").textContent = CANDLE_COPY.variability;
 $("shipping").textContent = CANDLE_COPY.shipping;
@@ -55,25 +52,21 @@ $("h-min").textContent = cm(L.heightMm.min);
 $("h-max").textContent = cm(L.heightMm.max);
 
 const bulge = slider("bulge", { min: 0, max: 1, step: 0.01 }, "bulge", renderShapes);
-const bulgeAt = slider("bulge-at", { ...CANDLE_WALL.bulgeAt, step: 0.01 }, "bulgeAt", renderShapes);
 const lean = slider("lean", { min: -1, max: 1, step: 0.01 }, "lean", renderShapes);
 
-// Each preset is drawn from the real wall: the half-section, floor to face.
+// Each preset is drawn from the real wall: the section, floor to face.
 function silhouette(p) {
-  const H = 100, R = 60;
-  const s = wallShape({ frequency: 1e-9, radius: R, height: H, bulge: p.bulge, bulgeAt: p.bulgeAt, lean: p.lean }, { ...CANDLE_WALL, lobeRatio: 0, lobeCurveRatio: 0 });
+  const H = 100, R = 50;
+  const prof = wallProfile({ height: H, radius: R, bulge: p.bulge, lean: p.lean }, CANDLE_WALL);
   const pts = [];
-  for (let i = 0; i <= 40; i++) {
-    const y = (H * i) / 40;
-    pts.push([s.r(0, y), y]);
-  }
-  const W = 90, ox = 45, sc = 0.5;
-  const right = pts.map(([r, y]) => `${(ox + r * sc).toFixed(1)},${(64 - y * sc - 6).toFixed(1)}`);
-  const left = pts.slice().reverse().map(([r, y]) => `${(ox - r * sc).toFixed(1)},${(64 - y * sc - 6).toFixed(1)}`);
-  const top = 64 - H * sc - 6;
-  return `<svg viewBox="0 0 ${W} 64" aria-hidden="true"><path d="M${right.join(" L")} L${left.join(" L")} Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.2"/><line x1="${ox - R * sc}" y1="${top}" x2="${ox + R * sc}" y2="${top}" stroke="currentColor" stroke-width="3"/></svg>`;
+  for (let i = 0; i <= 40; i++) pts.push([R * prof.scale(i / 40), (H * i) / 40]);
+  const ox = 45, sc = 0.5, base = 60;
+  const right = pts.map(([r, y]) => `${(ox + r * sc).toFixed(1)},${(base - y * sc).toFixed(1)}`);
+  const left = pts.slice().reverse().map(([r, y]) => `${(ox - r * sc).toFixed(1)},${(base - y * sc).toFixed(1)}`);
+  const top = base - H * sc;
+  return `<svg viewBox="0 0 90 64" aria-hidden="true"><path d="M${right.join(" L")} L${left.join(" L")} Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.2"/><line x1="${ox - R * sc}" y1="${top}" x2="${ox + R * sc}" y2="${top}" stroke="currentColor" stroke-width="3"/></svg>`;
 }
-const near = (p) => Math.abs(p.bulge - state.bulge) < 0.005 && Math.abs(p.bulgeAt - state.bulgeAt) < 0.005 && Math.abs(p.lean - state.lean) < 0.005;
+const near = (p) => Math.abs(p.bulge - state.bulge) < 0.005 && Math.abs(p.lean - state.lean) < 0.005;
 function renderShapes() {
   const box = $("shapes");
   box.innerHTML = "";
@@ -87,8 +80,8 @@ function renderShapes() {
     b.setAttribute("aria-checked", String(p === match));
     b.innerHTML = `${silhouette(p)}<div class="p-name">${p.name}</div>`;
     b.addEventListener("click", () => {
-      Object.assign(state, { bulge: p.bulge, bulgeAt: p.bulgeAt, lean: p.lean });
-      bulge.value = p.bulge; bulgeAt.value = p.bulgeAt; lean.value = p.lean;
+      Object.assign(state, { bulge: p.bulge, lean: p.lean });
+      bulge.value = p.bulge; lean.value = p.lean;
       renderShapes();
       update();
     });
@@ -109,23 +102,6 @@ function renderSwatches(boxId, items, key) {
     const extra = item.surchargePerLoad ? ` <span class="extra">+${aud(item.surchargePerLoad / CANDLE_PRICING.kiln.piecesPerLoad)}</span>` : "";
     b.innerHTML = `<span class="dot" style="background:${item.color}"></span>${item.name}${extra}`;
     b.addEventListener("click", () => { state[key] = item; renderSwatches(boxId, items, key); update(); });
-    box.appendChild(b);
-  }
-}
-
-function renderGlazeOn() {
-  const box = $("glaze-on");
-  box.innerHTML = "";
-  for (const m of CANDLE_GLAZE_ON) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "mode-btn";
-    b.setAttribute("role", "radio");
-    b.setAttribute("aria-checked", String(m === state.glazeOn));
-    const wallCls = m.id === "all" ? "g" : "c";
-    const icon = `<svg viewBox="0 0 40 28" aria-hidden="true"><path class="${wallCls}" d="M9 9h22v17H9z"/><path class="g" d="M7 4h26v5H7z"/></svg>`;
-    b.innerHTML = `${icon}<span>${m.name}<small>${m.note}</small>${m.rec ? `<small class="rec">${m.rec}</small>` : ""}</span>`;
-    b.addEventListener("click", () => { state.glazeOn = m; renderGlazeOn(); update(); });
     box.appendChild(b);
   }
 }
@@ -163,12 +139,12 @@ rim.position.set(1.2, 0.5, -1);
 scene.add(hemi, key, rim);
 
 const layer = CANDLE_PRICING.print.layerHeightMm;
-const clayMat = addLayerLines(new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0 }), { layerMm: layer, strength: 0.6 });
-const glazeMat = addLayerLines(new THREE.MeshPhysicalMaterial({ roughness: 0.32, metalness: 0, clearcoat: 0.4, clearcoatRoughness: 0.3 }), { layerMm: layer, strength: 0.3 });
-
-const wallMesh = new THREE.Mesh(new THREE.BufferGeometry(), [clayMat, clayMat]);
-const faceMesh = new THREE.Mesh(new THREE.BufferGeometry(), glazeMat);
-for (const m of [wallMesh, faceMesh]) { m.castShadow = true; m.receiveShadow = true; scene.add(m); }
+// One piece of clay under one glaze: a single mesh and a single material.
+const glazeMat = addLayerLines(new THREE.MeshPhysicalMaterial({ roughness: 0.34, metalness: 0, clearcoat: 0.4, clearcoatRoughness: 0.3, side: THREE.DoubleSide, shadowSide: THREE.FrontSide }), { layerMm: layer, strength: 0.35 });
+const body = new THREE.Mesh(new THREE.BufferGeometry(), glazeMat);
+body.castShadow = true;
+body.receiveShadow = true;
+scene.add(body);
 
 // the candle: a tea light, its flame and the light it gives
 const candle = new THREE.Group();
@@ -268,7 +244,7 @@ renderer.setAnimationLoop(() => {
   renderer.render(scene, camera);
 });
 
-function toGeometry({ positions, indices }) {
+function toGeometry({ positions, indices }) { // one indexed mesh
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   g.setIndex(indices);
@@ -281,19 +257,13 @@ let current = null;
 function update() {
   const model = buildCandle({
     frequency: state.frequency, diameter: state.diameter, height: state.height,
-    bulge: state.bulge, bulgeAt: state.bulgeAt, lean: state.lean,
+    bulge: state.bulge, lean: state.lean,
   }, CANDLE_WALL, CANDLE_GEOMETRY);
-  const wallGeo = toGeometry(model.wall);
-  wallGeo.addGroup(0, model.wall.outerIndexCount, 0);
-  wallGeo.addGroup(model.wall.outerIndexCount, model.wall.indices.length - model.wall.outerIndexCount, 1);
-  wallMesh.geometry.dispose();
-  wallMesh.geometry = wallGeo;
-  faceMesh.geometry.dispose();
-  faceMesh.geometry = toGeometry(model.face);
+  body.geometry.dispose();
+  body.geometry = toGeometry(model);
 
-  clayMat.color.set(state.clay.color);
-  glazeMat.color.set(state.glaze.color);
-  wallMesh.material = [state.glazeOn.id === "all" ? glazeMat : clayMat, clayMat];
+  // the glaze over the clay: a little of the body shows through
+  glazeMat.color.set(state.glaze.color).lerp(new THREE.Color(state.clay.color), 0.05);
   setBackgroundTint(state.glaze.color);
   document.documentElement.style.setProperty("--glaze", state.glaze.color);
   document.documentElement.style.setProperty("--clay", state.clay.color);
@@ -303,16 +273,11 @@ function update() {
   $("dia-out").textContent = cm(state.diameter);
   $("h-out").textContent = cm(state.height);
   $("bulge-out").textContent = state.bulge < 0.005 ? "straight" : pct(state.bulge);
-  $("bulge-at-out").textContent = pct(state.bulgeAt) + " up";
   $("lean-out").textContent = Math.abs(state.lean) < 0.005 ? "upright" : state.lean > 0 ? `${pct(state.lean)} out` : `${pct(-state.lean)} in`;
-  const p = $("printable");
-  p.classList.toggle("eased", s.limited);
-  p.textContent = s.limited
-    ? `Curve eased back to ${pct(s.bulgeApplied)} so it prints: steeper than ${CANDLE_WALL.maxOverhangDeg}° the clay would slump.`
-    : `Printable: the wall leans at most ${Math.round(s.overhangDeg)}° from upright.`;
+  $("printable").textContent = `Printable: the wall leans at most ${Math.round(s.overhangDeg)}° from upright. The full curve is the deepest belly that prints at this height.`;
   $("dims").innerHTML = `Ø ${cm(state.diameter)} face · ${cm(s.maxDiameterMm)} widest · H ${cm(state.height)}<br>${state.frequency} circles · about ${(s.volumeCm3 * 1.9 / 1000).toFixed(1)} kg of clay`;
 
-  const pb = candlePrice(s, state.clay, state.glaze, state.glazeOn, CANDLE_PRICING);
+  const pb = candlePrice(s, state.clay, state.glaze, CANDLE_PRICING);
   current = { model, pb };
   $("price").textContent = `${aud(roundPrice(pb.total))} AUD`;
   $("price-sub").textContent = CANDLE_PRICING.gstRegistered ? "incl. GST, plus delivery" : "plus delivery";
@@ -339,7 +304,7 @@ function renderBreakdown(pb) {
 function wallWords() {
   const m = CANDLE_PRESETS.find(near);
   if (m) return `${m.name} wall`;
-  return `Wall: curve ${pct(state.bulge)} at ${pct(state.bulgeAt)} up, lean ${state.lean.toFixed(2)}`;
+  return `Wall: curve ${pct(state.bulge)}, lean ${state.lean.toFixed(2)}`;
 }
 
 function specs() {
@@ -348,7 +313,7 @@ function specs() {
     `Ø ${cm(state.diameter)} × ${cm(state.height)} high`,
     wallWords(),
     state.clay.name,
-    `${state.glaze.name} glaze, ${state.glazeOn.id === "all" ? "all over" : "on the face"}`,
+    `${state.glaze.name} glaze`,
   ];
 }
 
@@ -370,7 +335,7 @@ let addedTimer = 0;
 $("add").addEventListener("click", () => {
   const r2 = (x) => Math.round(x * 100);
   basket.add({
-    code: `candle/f${state.frequency}/d${state.diameter}/h${state.height}/c${r2(state.bulge)}-${r2(state.bulgeAt)}-${r2(state.lean)}/${state.clay.id}/${state.glaze.id}/${state.glazeOn.id}`,
+    code: `candle/f${state.frequency}/d${state.diameter}/h${state.height}/c${r2(state.bulge)}-${r2(state.lean)}/${state.clay.id}/${state.glaze.id}`,
     title: "Candle holder",
     price: roundPrice(current.pb.total),
     thumb: thumbnail(),
@@ -387,7 +352,6 @@ $("add").addEventListener("click", () => {
 renderShapes();
 renderSwatches("clays", CLAYS, "clay");
 renderSwatches("glazes", GLAZES, "glaze");
-renderGlazeOn();
 resize();
 frame();
 update();

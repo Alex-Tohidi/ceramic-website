@@ -10,22 +10,13 @@ export { roundPrice };
  * @param {object} stats    buildCandle(...).stats
  * @param {object} clay     entry of CLAYS
  * @param {object} glaze    entry of GLAZES
- * @param {object} glazeOn  entry of CANDLE_GLAZE_ON
  * @param {object} P        CANDLE_PRICING
  */
-export function candlePrice(stats, clay, glaze, glazeOn, P) {
-  const all = glazeOn.id === "all";
-  const labour = all && glazeOn.hours
-    ? [...P.labour, { label: "Glazing the wall", detail: "Glazing the outside of the wall", hours: glazeOn.hours }]
-    : P.labour;
+export function candlePrice(stats, clay, glaze, P) {
   return priceBreakdown(
-    {
-      areaCm2: stats.areaCm2,
-      glazeAreaCm2: stats.faceGlazeCm2 + (all ? stats.wallGlazeCm2 : 0),
-      glazeLabel: all ? "face and wall" : "the face",
-    },
+    { areaCm2: stats.areaCm2, glazeAreaCm2: stats.glazeAreaCm2, glazeLabel: "the whole piece" },
     clay,
     glaze,
-    { ...P, labour },
+    P,
   );
 }

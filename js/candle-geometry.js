@@ -2,123 +2,181 @@
 // the browser and in Node tests alike. Millimetres, y up, the holder as it
 // stands on the table: open at the floor, the patterned face on top.
 //
-// It follows the owner's Grasshopper toolpath for candle holder 7
-// (ToolPath.3dm): the piece is printed face down, first 9 layers of the
-// pattern, then the wall grows up from it.
+// It follows the owner's Rhino and Grasshopper files: the face patterns from
+// "Flat patterns.3dm" and the toolpath of candle holder 7. The piece is
+// printed face down: first the pattern, then the wall grows up from it.
 //
-// 1. Face. The plan of the Kheper torus: n circles that all pass through
-//    the centre, each turned 360/n degrees from the last and just reaching
-//    the wall. Each circle is a rib ribWidthMm wide and faceDepthMm deep.
-// 2. Wall. Round at the face. Lower down its radius follows the two graph
-//    mappers of the script: a bell curve (the bulge) and a straight line
-//    (the lean). Shallow lobes, one per circle, swell out of the wall and
-//    fade before the face, so the face stays round.
-// 3. Printable. Printed face down, every bit of wall sits on the layer
-//    below it. Where a curve would lean out further than maxOverhangDeg,
-//    the bulge is eased back until it prints.
+// 1. Face. The Kheper torus loops for the chosen frequency, projected flat
+//    (data/candle-patterns.js). Each loop is a rib ribWidthMm wide and
+//    faceDepthMm deep, all meeting at a solid hub in the centre.
+// 2. Wall. In plan it follows the outermost loops of the pattern, lobe by
+//    lobe, with the inward corners between the lobes softened so they print.
+//    Lower down the whole outline is scaled by the two graph mappers of the
+//    Grasshopper script: a bell curve (the belly) and a straight line (the
+//    lean). At the face the outline is exactly the pattern's.
+// 3. Printable. Printed face down, every bit of wall sits on the layer below
+//    it. The Curve slider runs from straight to the deepest belly that still
+//    leans no more than maxOverhangDeg from upright, so the whole slider
+//    always does something and every design prints.
+// Face and wall are one mesh: one piece of clay, one glaze.
+
+import { CANDLE_PATTERNS } from "../data/candle-patterns.js";
 
 const TWO_PI = Math.PI * 2;
 
-const smoothstep = (a, b, x) => {
-  const t = Math.min(Math.max((x - a) / (b - a), 0), 1);
-  return t * t * (3 - 2 * t);
-};
+/** The pattern's loops for a frequency, as arrays of [x, y] at radius 1. */
+export function patternLoops(frequency) {
+  const loops = CANDLE_PATTERNS[frequency];
+  if (!loops) throw new Error(`No pattern for frequency ${frequency}`);
+  return loops.map((flat) => {
+    const pts = [];
+    for (let i = 0; i < flat.length; i += 2) pts.push([flat[i], flat[i + 1]]);
+    return pts;
+  });
+}
 
 /**
- * The wall's shape. Returns r(theta, y) on the outside of the wall.
- * @param {object} o
- * @param {number} o.frequency
- * @param {number} o.radius   face radius, mm
- * @param {number} o.height   floor to the top of the face, mm
- * @param {number} o.bulge    0 to 1
- * @param {number} o.bulgeAt  0 to 1, where on the wall the widest point is
- * @param {number} o.lean     -1 to 1
- * @param {object} W          CANDLE_WALL
+ * The outer outline of the pattern in polar form, at radius 1: for each of
+ * `bins` directions, how far out the pattern reaches. The inward corners
+ * between lobes are rounded over about `soften` radians.
  */
-export function wallShape(o, W) {
-  const { frequency: n, radius: R, height: H } = o;
-  const sigma = W.bulgeWidth;
-  const p = o.bulgeAt;
+export function patternOutline(frequency, bins = 360, soften = 0.06) {
+  const env = new Float64Array(bins);
+  for (const loop of patternLoops(frequency)) {
+    for (let i = 0; i < loop.length; i++) {
+      // walk each segment finely so no direction is missed
+      const [x0, y0] = loop[i];
+      const [x1, y1] = loop[(i + 1) % loop.length];
+      for (let s = 0; s < 8; s++) {
+        const x = x0 + ((x1 - x0) * s) / 8, y = y0 + ((y1 - y0) * s) / 8;
+        const r = Math.hypot(x, y);
+        let b = Math.round(((Math.atan2(y, x) + TWO_PI) % TWO_PI) / TWO_PI * bins) % bins;
+        if (r > env[b]) env[b] = r;
+      }
+    }
+  }
+  // fill any empty direction from its neighbours
+  for (let k = 0; k < 2; k++) for (let b = 0; b < bins; b++) if (env[b] === 0) env[b] = Math.max(env[(b + 1) % bins], env[(b + bins - 1) % bins]);
+  // soften the inward corners: a closing (max, then min) over a small window,
+  // then a light average
+  const w = Math.max(1, Math.round((soften / TWO_PI) * bins));
+  const pass = (src, fn) => {
+    const out = new Float64Array(bins);
+    for (let b = 0; b < bins; b++) {
+      let v = src[b];
+      for (let k = -w; k <= w; k++) v = fn(v, src[(b + k + bins) % bins]);
+      out[b] = v;
+    }
+    return out;
+  };
+  const closed = pass(pass(env, Math.max), Math.min);
+  const smooth = new Float64Array(bins);
+  for (let b = 0; b < bins; b++) {
+    let s = 0;
+    for (let k = -2; k <= 2; k++) s += closed[(b + k + bins) % bins];
+    smooth[b] = s / 5;
+  }
+  const at = (theta) => {
+    const f = (((theta % TWO_PI) + TWO_PI) % TWO_PI) / TWO_PI * bins;
+    const i = Math.floor(f) % bins, j = (i + 1) % bins, t = f - Math.floor(f);
+    return smooth[i] * (1 - t) + smooth[j] * t;
+  };
+  let max = 0;
+  for (let b = 0; b < bins; b++) max = Math.max(max, smooth[b]);
+  return { at, max };
+}
+
+/**
+ * The scale of the wall outline from the floor (u = 0) to the face (u = 1).
+ * @param {object} o  height, radius (widest at the face), bulge 0..1, lean -1..1
+ * @param {object} W  CANDLE_WALL
+ */
+export function wallProfile(o, W) {
+  const H = o.height, R = o.radius;
+  const sigma = W.bulgeWidth, p = W.bulgeAt;
   const g = (u) => Math.exp(-((u - p) ** 2) / (2 * sigma * sigma));
   const g0 = g(0), g1 = g(1);
-  // bell, brought to zero at the floor and at the face, peak 1
   let peak = 0;
   for (let i = 0; i <= 200; i++) {
     const u = i / 200;
     peak = Math.max(peak, g(u) - (g0 * (1 - u) + g1 * u));
   }
+  // bell, brought to zero at the floor and at the face, peak 1
   const bell = (u) => Math.max(0, g(u) - (g0 * (1 - u) + g1 * u)) / (peak || 1);
-
-  const lobeOf = (bulge) => R * (W.lobeRatio + W.lobeCurveRatio * bulge);
-  const make = (bulge) => {
-    const amp = bulge * W.bulgeMaxRatio * R;
-    const lobe = lobeOf(bulge);
-    const radius = (u) => R * (1 + W.leanMaxRatio * o.lean * (1 - u)) + amp * bell(u);
-    const lobeAt = (u) => lobe * (1 - smoothstep(0.72, 0.97, u));
-    return {
-      bulge,
-      r(theta, y) {
-        const u = Math.min(Math.max(y / H, 0), 1);
-        return radius(u) + lobeAt(u) * (0.5 + 0.5 * Math.cos(n * theta));
-      },
-    };
-  };
-
-  // steepest lean of the wall from vertical, along the lobe crests and valleys
-  const maxSlope = (shape) => {
+  const limit = Math.tan((W.maxOverhangDeg * Math.PI) / 180);
+  // On a low, wide wall a full lean would use up the whole overhang allowance
+  // and leave no room for a belly; lean takes at most about half of it there.
+  const leanAmt = o.lean * Math.min(W.leanMaxRatio, (0.55 * limit * H) / R);
+  const make = (amp) => (u) => 1 + leanAmt * (1 - u) + amp * bell(u);
+  const slope = (k) => {
     let m = 0;
-    const steps = 160;
-    for (const theta of [0, Math.PI / n]) {
-      let prev = shape.r(theta, 0);
-      for (let i = 1; i <= steps; i++) {
-        const y = (H * i) / steps;
-        const r = shape.r(theta, y);
-        m = Math.max(m, Math.abs(r - prev) / (H / steps));
-        prev = r;
-      }
+    const steps = 200;
+    for (let i = 1; i <= steps; i++) {
+      const d = Math.abs(k(i / steps) - k((i - 1) / steps)) * R / (H / steps);
+      m = Math.max(m, d);
     }
     return m;
   };
-
-  const limit = Math.tan((W.maxOverhangDeg * Math.PI) / 180);
-  let shape = make(o.bulge);
-  let limited = false;
-  if (maxSlope(shape) > limit) {
-    limited = true;
-    let lo = 0, hi = o.bulge;
-    for (let i = 0; i < 24; i++) {
-      const mid = (lo + hi) / 2;
-      if (maxSlope(make(mid)) > limit) hi = mid;
-      else lo = mid;
-    }
-    shape = make(lo);
+  // the deepest belly that still prints
+  let lo = 0, hi = W.bulgeMaxRatio;
+  if (slope(make(hi)) <= limit) lo = hi;
+  else for (let i = 0; i < 30; i++) {
+    const mid = (lo + hi) / 2;
+    if (slope(make(mid)) > limit) hi = mid; else lo = mid;
   }
-  return { ...shape, limited, overhangDeg: (Math.atan(maxSlope(shape)) * 180) / Math.PI };
+  const maxAmp = lo;
+  const scale = make(o.bulge * maxAmp);
+  return {
+    scale,
+    maxAmp,
+    amp: o.bulge * maxAmp,
+    overhangDeg: (Math.atan(slope(scale)) * 180) / Math.PI,
+  };
+}
+
+/** Offset a closed polyline by d to its left (in plan). */
+function offsetLoop(pts, d) {
+  const n = pts.length;
+  return pts.map((p, i) => {
+    const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n];
+    let tx = b[0] - a[0], ty = b[1] - a[1];
+    const l = Math.hypot(tx, ty) || 1;
+    tx /= l; ty /= l;
+    return [p[0] - ty * d, p[1] + tx * d];
+  });
 }
 
 /**
- * @param {object} o  frequency, diameter, height, bulge, bulgeAt, lean
+ * @param {object} o  frequency, diameter, height, bulge, lean
  * @param {object} W  CANDLE_WALL
  * @param {object} G  CANDLE_GEOMETRY
- * @returns {{ wall: {positions:number[], indices:number[]}, face: {positions:number[], indices:number[]}, stats: object }}
+ * @returns {{ positions:number[], indices:number[], stats: object }}
  */
 export function buildCandle(o, W, G) {
   const n = o.frequency;
-  const R = o.diameter / 2;
   const H = o.height;
   const T = G.wallMm;
-  const shape = wallShape({ ...o, radius: R }, W);
+  const w = G.ribWidthMm;
+  const outline = patternOutline(n);
+  // The outside of the wall at the face reaches diameter / 2. The ribs run
+  // 1 mm into the wall so they print as one piece with it.
+  const S = (o.diameter / 2 - T - w / 2 + 1) / outline.max; // pattern scale
+  const innerAt = (theta) => S * outline.at(theta) + w / 2 - 1;
+  const prof = wallProfile({ height: H, radius: o.diameter / 2, bulge: o.bulge, lean: o.lean }, W);
+
+  const positions = [], indices = [];
+  const P = positions, I = indices;
 
   // ------------------------------------------------------------- wall
-  const segs = n * 28;
+  const segs = 360;
   const rows = Math.max(24, Math.min(90, Math.round(H / 2)));
-  const wall = { positions: [], indices: [] };
-  const P = wall.positions, I = wall.indices;
-  const ring = (y, inset) => {
+  const rOut = (theta, y) => (innerAt(theta) + T) * prof.scale(y / H);
+  const rIn = (theta, y) => rOut(theta, y) - T;
+  const ring = (y, fn) => {
     const start = P.length / 3;
     for (let j = 0; j < segs; j++) {
       const t = (TWO_PI * j) / segs;
-      const r = shape.r(t, y) - inset;
+      const r = fn(t, y);
       P.push(r * Math.cos(t), y, r * Math.sin(t));
     }
     return start;
@@ -131,114 +189,111 @@ export function buildCandle(o, W, G) {
     }
   };
   const outer = [], inner = [];
-  for (let i = 0; i <= rows; i++) outer.push(ring((H * i) / rows, 0));
-  for (let i = 0; i <= rows; i++) inner.push(ring((H * i) / rows, T));
-  for (let i = 0; i < rows; i++) strip(outer[i], outer[i + 1], false); // faces out
-  wall.outerIndexCount = I.length; // the outside comes first, for glazing it apart
-  for (let i = 0; i < rows; i++) strip(inner[i], inner[i + 1], true); // faces in
+  for (let i = 0; i <= rows; i++) outer.push(ring((H * i) / rows, rOut));
+  for (let i = 0; i <= rows; i++) inner.push(ring((H * i) / rows, rIn));
+  for (let i = 0; i < rows; i++) {
+    strip(outer[i], outer[i + 1], false); // faces out
+    strip(inner[i], inner[i + 1], true); // faces in
+  }
   // rims at the floor and the top: separate rings so their edges stay sharp
-  const capFloor = [ring(0, 0), ring(0, T)];
-  const capTop = [ring(H, 0), ring(H, T)];
-  strip(capFloor[0], capFloor[1], true); // faces down
-  strip(capTop[0], capTop[1], false); // faces up
+  const floorRim = [ring(0, rOut), ring(0, rIn)];
+  const topRim = [ring(H, rOut), ring(H, rIn)];
+  strip(floorRim[0], floorRim[1], true); // faces down
+  strip(topRim[0], topRim[1], false); // faces up
 
   // area and volume of the wall, from its plan at each row
-  let wallVol = 0, wallOuterArea = 0, perimTop = 0;
+  let wallVol = 0, wallArea = 0;
   for (let i = 0; i <= rows; i++) {
     const y = (H * i) / rows;
     let aOut = 0, aIn = 0, per = 0;
     for (let j = 0; j < segs; j++) {
       const t0 = (TWO_PI * j) / segs, t1 = (TWO_PI * (j + 1)) / segs;
-      const r0 = shape.r(t0, y), r1 = shape.r(t1, y);
-      aOut += 0.5 * r0 * r1 * Math.sin(t1 - t0);
-      aIn += 0.5 * (r0 - T) * (r1 - T) * Math.sin(t1 - t0);
-      per += Math.hypot(r1 * Math.cos(t1) - r0 * Math.cos(t0), r1 * Math.sin(t1) - r0 * Math.sin(t0));
+      const o0 = rOut(t0, y), o1 = rOut(t1, y);
+      aOut += 0.5 * o0 * o1 * Math.sin(t1 - t0);
+      aIn += 0.5 * (o0 - T) * (o1 - T) * Math.sin(t1 - t0);
+      per += Math.hypot(o1 * Math.cos(t1) - o0 * Math.cos(t0), o1 * Math.sin(t1) - o0 * Math.sin(t0));
     }
-    const w = i === 0 || i === rows ? 0.5 : 1;
-    wallVol += w * (aOut - aIn) * (H / rows);
-    wallOuterArea += w * per * (H / rows);
-    if (i === rows) perimTop = per;
+    const k = i === 0 || i === rows ? 0.5 : 1;
+    wallVol += k * (aOut - aIn) * (H / rows);
+    wallArea += k * 2 * per * (H / rows); // inside and out
   }
 
   // ------------------------------------------------------------- face
-  // n circles through the centre, reaching the inside of the wall; the ribs
-  // run half a rib into the wall so they print as one piece with it.
-  const face = { positions: [], indices: [] };
-  const FP = face.positions, FI = face.indices;
-  const w = G.ribWidthMm;
-  const rho = (R - T / 2 - w / 2) / 2; // each rib reaches into the middle of the wall
   const yTop = H - 0.4, yBot = H - G.faceDepthMm; // just under the rim: no flicker where they meet
-  const cseg = 72;
-  for (let k = 0; k < n; k++) {
-    const a = (TWO_PI * k) / n;
-    const cx = rho * Math.cos(a), cz = rho * Math.sin(a);
-    const pt = (t, rr, y) => [cx + rr * Math.cos(t), y, cz + rr * Math.sin(t)];
-    // each side of the rib gets its own vertices: crisp edges, smooth curves
-    const side = (r0, y0, r1, y1, out) => {
-      const s = FP.length / 3;
-      for (let j = 0; j < cseg; j++) {
-        const t = (TWO_PI * j) / cseg;
-        FP.push(...pt(t, r0, y0), ...pt(t, r1, y1));
-      }
-      for (let j = 0; j < cseg; j++) {
-        const j1 = (j + 1) % cseg;
+  let ribVol = 0, ribArea = 0;
+  for (const loop of patternLoops(n)) {
+    const pts = loop.map(([x, y]) => [x * S, y * S]);
+    const a = offsetLoop(pts, w / 2), b = offsetLoop(pts, -w / 2);
+    const m = pts.length;
+    // one band of quads between two loops at given heights
+    const band = (l0, y0, l1, y1, flip) => {
+      const s = P.length / 3;
+      for (let j = 0; j < m; j++) P.push(l0[j][0], y0, l0[j][1], l1[j][0], y1, l1[j][1]);
+      for (let j = 0; j < m; j++) {
+        const j1 = (j + 1) % m;
         const a0 = s + 2 * j, b0 = a0 + 1, a1 = s + 2 * j1, b1 = a1 + 1;
-        if (out) FI.push(a0, b0, a1, b0, b1, a1);
-        else FI.push(a0, a1, b0, b0, a1, b1);
+        if (flip) I.push(a0, a1, b0, b0, a1, b1);
+        else I.push(a0, b0, a1, b0, b1, a1);
       }
     };
-    const ro = rho + w / 2, ri = rho - w / 2;
-    side(ro, yBot, ro, yTop, true); // outside of the ring
-    side(ri, yBot, ri, yTop, false); // inside of the ring
-    side(ri, yTop, ro, yTop, false); // top, facing up
-    side(ri, yBot, ro, yBot, true); // underside, facing down
+    // orientation: make "a" the outside of a counter-clockwise loop
+    let area2 = 0;
+    for (let j = 0; j < m; j++) { const p = pts[j], q = pts[(j + 1) % m]; area2 += p[0] * q[1] - q[0] * p[1]; }
+    const ccw = area2 > 0;
+    const out = ccw ? b : a, ins = ccw ? a : b;
+    band(out, yBot, out, yTop, false); // outside of the rib
+    band(ins, yBot, ins, yTop, true); // inside of the rib
+    band(ins, yTop, out, yTop, true); // top
+    band(ins, yBot, out, yBot, false); // underside
+    let len = 0;
+    for (let j = 0; j < m; j++) len += Math.hypot(pts[(j + 1) % m][0] - pts[j][0], pts[(j + 1) % m][1] - pts[j][1]);
+    ribVol += len * w * G.faceDepthMm;
+    ribArea += len * (2 * G.faceDepthMm + 2 * w);
   }
-  // the hub where every circle meets, a solid disc as printed
+  // the hub where every loop meets: a solid disc, as printed
   {
-    const hr = w * 1.4, hs = 40;
-    const s0 = FP.length / 3;
-    FP.push(0, yTop, 0, 0, yBot, 0);
+    const hr = w * 1.6, hs = 40;
+    const c0 = P.length / 3;
+    P.push(0, yTop, 0, 0, yBot, 0);
+    const rim = P.length / 3;
     for (let j = 0; j < hs; j++) {
       const t = (TWO_PI * j) / hs;
-      FP.push(hr * Math.cos(t), yTop, hr * Math.sin(t), hr * Math.cos(t), yBot, hr * Math.sin(t));
+      P.push(hr * Math.cos(t), yTop, hr * Math.sin(t), hr * Math.cos(t), yBot, hr * Math.sin(t));
     }
-    const sideStart = FP.length / 3;
+    const side = P.length / 3;
     for (let j = 0; j < hs; j++) {
       const t = (TWO_PI * j) / hs;
-      FP.push(hr * Math.cos(t), yTop, hr * Math.sin(t), hr * Math.cos(t), yBot, hr * Math.sin(t));
+      P.push(hr * Math.cos(t), yTop, hr * Math.sin(t), hr * Math.cos(t), yBot, hr * Math.sin(t));
     }
     for (let j = 0; j < hs; j++) {
       const j1 = (j + 1) % hs;
-      const at = s0 + 2 + 2 * j, at1 = s0 + 2 + 2 * j1;
-      FI.push(s0, at1, at); // top, facing up
-      FI.push(s0 + 1, at + 1, at1 + 1); // underside
-      const a = sideStart + 2 * j, a1 = sideStart + 2 * j1;
-      FI.push(a + 1, a, a1 + 1, a, a1, a1 + 1); // side, facing out
+      const at = rim + 2 * j, at1 = rim + 2 * j1;
+      I.push(c0, at1, at); // top, facing up
+      I.push(c0 + 1, at + 1, at1 + 1); // underside
+      const s0 = side + 2 * j, s1 = side + 2 * j1;
+      I.push(s0 + 1, s0, s1 + 1, s0, s1, s1 + 1); // side, facing out
     }
   }
-  const ribArea = n * TWO_PI * rho * (2 * G.faceDepthMm + 2 * w); // all four sides
-  const ribVol = n * TWO_PI * rho * w * G.faceDepthMm;
 
-  // widest point, for the dimensions and the price
+  // widest point, for the dimensions
   let maxR = 0;
-  for (let i = 0; i <= 100; i++) for (const t of [0, Math.PI / n]) maxR = Math.max(maxR, shape.r(t, (H * i) / 100));
+  for (let i = 0; i <= 60; i++) for (let j = 0; j < 72; j++) maxR = Math.max(maxR, rOut((TWO_PI * j) / 72, (H * i) / 60));
 
   const volume = wallVol + ribVol; // mm³
   return {
-    wall,
-    face,
+    positions,
+    indices,
     stats: {
       frequency: n,
       // as the pendant's price expects: surface that, at the wall thickness,
       // holds this much clay (cm²), and the area glazed (cm², one side)
       areaCm2: volume / T / 100,
       volumeCm3: volume / 1000,
-      faceGlazeCm2: (ribArea / 2 + perimTop * G.faceDepthMm) / 100,
-      wallGlazeCm2: wallOuterArea / 100,
+      glazeAreaCm2: (wallArea / 2 + ribArea / 2) / 100,
       maxDiameterMm: 2 * maxR,
-      bulgeApplied: shape.bulge,
-      limited: shape.limited,
-      overhangDeg: shape.overhangDeg,
+      overhangDeg: prof.overhangDeg,
+      bellAmp: prof.amp,
+      maxBellAmp: prof.maxAmp,
     },
   };
 }

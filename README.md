@@ -187,22 +187,27 @@ The candle holder (`js/candle-config.js`, `js/candle-geometry.js`,
 holder 7 (`ToolPath - Candle holder 7.3dm` in Design files). It is printed face
 down: 9 layers of pattern, then the wall grows up from it.
 
-- **Pattern**, 4 to 8: the plan of the Kheper torus, that many circles all
-  passing through the centre, each a rib 5 mm wide and 15 mm deep.
+- **Pattern**, 4 to 8: the owner's own curves from `Flat patterns.3dm`
+  (Design files), the Kheper torus loops projected flat, kept in
+  `data/candle-patterns.js`. Each loop is a rib 5 mm wide and 15 mm deep; they
+  all meet at a solid hub in the centre. To change a pattern, export the
+  curves again from Rhino.
+- **Wall**: in plan it follows the outermost loops of the pattern, lobe by
+  lobe, with the inward corners softened so they print.
 - **Diameter**, 11 to 20 cm across the face. **Wall height**, 6 to 16 cm.
-- **Wall shape**: four presets (Straight, A little curve, Bell, Tapered) and
-  three sliders that copy the two graph mappers in the Grasshopper script.
-  *Curve* is the bell curve (up to 18% of the radius), *Widest at* moves its
-  peak up or down the wall, *Lean* is the straight line (up to 12% wider or
-  narrower at the base). Shallow lobes, one per circle, swell with the curve
-  and fade before the face so the face stays round.
-- **Printable**: no part of the wall may lean more than 35° from upright
-  (`maxOverhangDeg`). A steeper curve is eased back and the page says so.
-- **Clay and glaze**: the pendant's clays and glazes. Glaze on the face only
-  (recommended) or all over, which adds half an hour of glazing.
+- **Wall shape**: three presets (Straight, Curved, Tapered) and two sliders
+  that copy the two graph mappers in the Grasshopper script. *Curve* is the
+  bell: 0 is straight and 100% is the deepest belly that still prints at that
+  height (never more than 30% of the radius). *Lean* is the straight line, up
+  to 30% wider or narrower at the base (less on a low, wide wall, so there is
+  always room for a belly).
+- **Printable**: no part of the wall leans more than 35° from upright
+  (`maxOverhangDeg` in `js/candle-config.js`).
+- **One piece**: face and wall are one mesh, one clay (porcelain or
+  terracotta) and one glaze, the pendant's glazes.
 
 The price is the pendant's price build-up (`js/pricing.js`) with the candle
-holder's own hours (finishing 0.25 h, glazing the face 0.5 h, packing 0.25 h,
+holder's own hours (finishing 0.25 h, glazing 0.5 h, packing 0.25 h,
 ordering 0.5 h, print setup 0.25 h), no cord or bulb, and 24 pieces sharing a
 kiln load. Clay and print time come from the volume of the shape. Change the
 hours in `CANDLE_PRICING` in `js/candle-config.js`.
