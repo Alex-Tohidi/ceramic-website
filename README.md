@@ -218,8 +218,8 @@ down: 9 layers of pattern, then the wall grows up from it.
 
 The price is the pendant's price build-up (`js/pricing.js`) with the candle
 holder's own hours (finishing 0.25 h, glazing 0.5 h, packing 0.25 h,
-ordering 0.5 h, print setup 0.25 h), no cord or bulb, and 24 pieces sharing a
-kiln load. Clay and print time come from the volume of the shape. Change the
+ordering 0.5 h, print setup 0.25 h), no cord or bulb, 24 pieces sharing a
+kiln load and a 20% margin (the pendant's is 35%). Clay and print time come from the volume of the shape. Change the
 hours in `CANDLE_PRICING` in `js/candle-config.js`.
 
 ## Pricing (Muqarnas pendant)

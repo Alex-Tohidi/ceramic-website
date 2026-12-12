@@ -11,6 +11,7 @@ import { buildCandle, wallProfile } from "./candle-geometry.js";
 import { candlePrice, roundPrice } from "./candle-pricing.js";
 import { setBackgroundTint } from "./site.js";
 import { basket } from "./basket.js";
+import { ORDER_EMAIL } from "./config.js";
 import { addLayerLines } from "./layerLines.js";
 import { candleMaterial } from "./candle-material.js";
 
@@ -339,6 +340,20 @@ function thumbnail(size = 240) {
 
 let addedTimer = 0;
 $("add").addEventListener("click", () => {
+  // On a page shared on its own there is no basket: the button opens an
+  // email to the studio with the design written out.
+  if ($("add").dataset.order === "email") {
+    const request = document.getElementById("special-request")?.value.trim();
+    const lines = [
+      "Hello, I would like to order this candle holder:",
+      "",
+      ...specs().map((x) => `- ${x}`),
+      `- Price shown: ${aud(roundPrice(current.pb.total))} AUD`,
+      ...(request ? ["", `My requests: ${request}`] : []),
+    ];
+    location.href = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent("Candle holder order")}&body=${encodeURIComponent(lines.join("\n"))}`;
+    return;
+  }
   const r2 = (x) => Math.round(x * 100);
   basket.add({
     code: `candle/f${state.frequency}/d${state.diameter}/h${state.height}/c${r2(state.bulge)}-${r2(state.lean)}/${state.clay.id}/${state.glaze.id}`,

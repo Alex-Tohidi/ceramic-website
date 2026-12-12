@@ -82,6 +82,7 @@ export const CANDLE_PRICING = {
   ],
   kiln: { ...PRICING.kiln, piecesPerLoad: 24, pieceName: "candle holders" },
   reverseGlazeExtra: 0,
+  margin: 0.2, // lower than the pendant's 35%
 };
 
 export const CANDLE_COPY = {
