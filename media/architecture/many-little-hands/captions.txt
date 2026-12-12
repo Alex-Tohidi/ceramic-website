@@ -1,9 +1,10 @@
 # One line per file, in the order to show them: file name | title | caption
-clay-hands.jpg | Many little hands | The students' own hands, modelled in clay
-hands-together.jpg | Hands together | My hand and the students' hands, covered in clay
-building-the-dome.jpg | Building the dome | Small hands laying clay blocks
-shaping-the-dome.jpg | Shaping the dome | Working on the dome together
-at-the-tables.jpg | At the tables | Each student modelling their own piece
-working-together.jpg | Working together | Shaping clay side by side
-the-workshop.jpg | The workshop | 38 students building with clay
-clay-dome.jpg | The dome | A domed earthen home, built in clay
+# A caption starting with "?" was written by Claude, not taken from your own text: it shows in red until checked.
+clay-hands.jpg | Many little hands | ? The students' own hands, modelled in clay
+hands-together.jpg | Hands together | ? My hand and the students' hands, covered in clay
+building-the-dome.jpg | Building the dome | ? Small hands laying clay blocks
+shaping-the-dome.jpg | Shaping the dome | ? Working on the dome together
+at-the-tables.jpg | At the tables | ? Each student modelling their own piece
+working-together.jpg | Working together | ? Shaping clay side by side
+the-workshop.jpg | The workshop | ? 38 students building with clay
+clay-dome.jpg | The dome | ? A domed earthen home, built in clay

@@ -1,0 +1,15 @@
+# One line per file, in the order to show them: file name | title | caption
+# Captions from the portfolio (Clay 3D Printing, pages 2 to 15).
+# A caption starting with "?" was written by Claude, not taken from your own text: it shows in red until checked.
+nozzle-design.jpg | Nozzle design | A five-corner star-shaped nozzle, to increase adhesion between the layers.
+first-experiments.jpg | Experiments | To understand the material's behaviour and the 3D printing process, a set of experiments was conducted. Printer: 3D Potter.
+printing-the-base.jpg | Printing the base |
+glazed-vase.jpg | Vase | A parametric definition to print vases, then fired in the kiln and glazed.
+dome-1.jpg | Dome (1) | Earth materials favour the dome shape: low on tension and high on compression.
+dome-2.jpg | Dome (2) |
+crossing-layers.jpg | Crossing layers | Layers cross each other, so the surfaces merge. Each layer cuts part of the crossing layer (0.25 of the layer height) to keep the material continuous.
+filling-with-sand.jpg | Filling the geometry with sand | To avoid buckling, the geometry was filled with sand.
+weak-points.jpg | Depositing more material on weak points | A print that failed from cracks in the clay was fixed by depositing more material on its weak points.
+algorithmic-geometry.jpg | Algorithmic geometries | To increase the surface area.
+thicker-walls.jpg | Increasing the print thickness | A sine wave added on top of the normal toolpath, to make the wall thicker.
+the-vase-100cm.jpg | The vase | Components printed individually, then assembled into a single piece of ceramic almost 100 cm tall. A core printed in the middle stops it buckling and carries the weight.

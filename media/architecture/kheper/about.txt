@@ -1,0 +1,6 @@
+Kheper
+A Grasshopper plug-in for sacred geometry
+
+Kheper is a plug-in for Grasshopper that I wrote in C#. It draws the sacred geometries: the tetrahedron, the pyramid, the cube and the torus, and the patterns that come from them.
+
+I used it to design lampshades, printed in one piece on an HP Jet Fusion printer, and it still draws the torus pattern behind the studio's Muqarnas pendant light and Babel in Bloom. Alongside it I have written plug-ins for Revit.

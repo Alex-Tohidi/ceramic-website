@@ -1,0 +1,7 @@
+# One line per file, in the order to show them: file name | title | caption
+natural-airflow.jpg | Natural airflow | A system built into the facade lets air move by the Venturi effect, as termites keep their nests at a constant temperature and as a windcatcher cools a house. The idea went into the final print of the wall segment.
+flower-of-life.jpg | Flower of Life | NASA Hackathon, Australia (team work). Foldable geometries modelled in Rhino, Grasshopper and Kangaroo after the James Webb telescope's mirror array, unfolding like a flower; triangular panels allow modular construction.
+gate.jpg | Gate | Concept sketches, and a model in unburnt clay bricks with a cob render on a gravel foundation, left out in the weather.
+torus.jpg | Torus | A circle turned around an axis: every point follows a circular path. Created with the Kangaroo plug-in in Grasshopper.
+torus-for-mars.jpg | Torus for Mars | NASA Hackathon, Europe (team work, first prize). A torus to print on the surface of Mars, designed for each site, able to float on an anchored foundation in a flood, and turning to catch passive cooling and daylight.
+torus-modules.jpg | Torus modules | Concept design for the hackathon: printed from recycled or local (km-0) material, with solar panels, for rapid construction.

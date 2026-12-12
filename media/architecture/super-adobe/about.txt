@@ -1,4 +1,12 @@
 Super Adobe
 Building with earth
 
-Earth-filled domes and walls, from models to the site. Description to come.
+Earth-filled domes and walls, from models to the site.
+
+Vitis Vinifera is my own design, for the Everlasting Elegance competition in February 2025. It asks: can we 3D print homes and cities using local earth materials, blending past knowledge with digital fabrication, and bringing the best of the past into the future?
+
+The design draws on the shape of a grape bunch and of each grape, hence the name Vitis Vinifera. Its boundary follows segments of the Fibonacci curve: two mirrored curves intersect to define the site. It is oriented so the sunset stays visible from the garden and from each of the Quarters, and the courtyard surrounds an existing path of trees.
+
+Nader Khalili, an Iranian-American architect, pioneered the SuperAdobe system: long sandbag tubes filled with earth and stabilised with barbed wire, for durable, earthquake-resistant and low-cost buildings. Vitis Vinifera is heavily influenced by his work, which adapts easily to 3D printing. Domes, vaults and arches follow the earth's angle of repose; raw earth is the main material, and the soil excavated from the courtyard is used to build.
+
+Inspired by termite nests, the building cools itself with natural ventilation: two wind catchers, placed and oriented by wind analysis, with more openings facing away from the hot winds.

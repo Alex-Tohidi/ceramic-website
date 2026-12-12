@@ -1,0 +1,6 @@
+Early Design Studies
+From my PhD: concepts for 3D-printable earth buildings
+
+These are the first design proposals of my doctoral research: building systems that suit the properties of earth, can be 3D printed, and are modular, so a structure can grow piece by piece.
+
+They draw on vernacular architecture and on nature: a facade that breathes like a termite nest and a windcatcher, grids of vaults and domes after the Iranian chahartaq, the honeycomb and the Flower of Life, and the torus. Two of them began at NASA hackathons, where I worked in a team; the torus proposal for printing structures on Mars won first prize at the Europe hackathon.

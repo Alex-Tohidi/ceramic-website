@@ -1,0 +1,8 @@
+Computational Design
+Tree canopies and experimental geometries
+
+Design competitions and studies where the form comes from an algorithm: geometry defined by rules, then built as a model.
+
+For a design competition at Sydney Airport, I proposed roof canopies held up by trees. The branches meet the structural nodes of the roof truss: the first few branches reach the lower face of the truss, the rest reach its top layer. The number of branches comes from Voronoi cells, the pattern that appears in nature and in cell division. The canopies are made of flat panels, so they stay simple to build, and a sample was 3D-printed on an HP Jet Fusion printer.
+
+Alongside the competitions run a set of experimental geometries: shells, ribs and lattices, some of them printed.
