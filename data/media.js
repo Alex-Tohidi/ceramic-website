@@ -41,6 +41,27 @@ export const PRODUCT_MEDIA = {
     "items": [
       {
         "kind": "photo",
+        "image": "media/products/candle-holder/DSCF6219.jpg",
+        "title": "Candle holder",
+        "caption": "Four-lobed openwork, honey glaze",
+        "alt": "Candle holder: Four-lobed openwork, honey glaze"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/DSCF6235.jpg",
+        "title": "Candle holder",
+        "caption": "Round drum, dark brown glaze on the face",
+        "alt": "Candle holder: Round drum, dark brown glaze on the face"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/DSCF6253.jpg",
+        "title": "Candle holder",
+        "caption": "Round openwork, ochre glaze",
+        "alt": "Candle holder: Round openwork, ochre glaze"
+      },
+      {
+        "kind": "photo",
         "image": "media/products/candle-holder/20260327_030611.jpg",
         "title": "Light on the wall",
         "caption": "A candle holder in use, throwing its pattern of light across the wall",
@@ -62,17 +83,24 @@ export const PRODUCT_MEDIA = {
       },
       {
         "kind": "photo",
-        "image": "media/products/candle-holder/DSCF6253.jpg",
-        "title": "Candle holder",
-        "caption": "Round openwork, ochre glaze",
-        "alt": "Candle holder: Round openwork, ochre glaze"
-      },
-      {
-        "kind": "photo",
         "image": "media/products/candle-holder/20260424_012542.jpg",
         "title": "Lit, from above",
         "caption": "",
         "alt": "Lit, from above"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/lit-flower.jpg",
+        "title": "Lit from inside",
+        "caption": "Candle glowing through the flower pattern",
+        "alt": "Lit from inside: Candle glowing through the flower pattern"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/20260521_141805.jpg",
+        "title": "The whole set",
+        "caption": "A whole set of candle holders, before firing",
+        "alt": "The whole set: A whole set of candle holders, before firing"
       },
       {
         "kind": "photo",
@@ -87,37 +115,9 @@ export const PRODUCT_MEDIA = {
         "title": "Towers, lit",
         "caption": "",
         "alt": "Towers, lit"
-      },
-      {
-        "kind": "photo",
-        "image": "media/products/candle-holder/20260521_141805.jpg",
-        "title": "The whole set",
-        "caption": "A whole set of candle holders, before firing",
-        "alt": "The whole set: A whole set of candle holders, before firing"
-      },
-      {
-        "kind": "photo",
-        "image": "media/products/candle-holder/DSCF6219.jpg",
-        "title": "Candle holder",
-        "caption": "Four-lobed openwork, honey glaze",
-        "alt": "Candle holder: Four-lobed openwork, honey glaze"
-      },
-      {
-        "kind": "photo",
-        "image": "media/products/candle-holder/DSCF6235.jpg",
-        "title": "Candle holder",
-        "caption": "Round drum, dark brown glaze on the face",
-        "alt": "Candle holder: Round drum, dark brown glaze on the face"
-      },
-      {
-        "kind": "photo",
-        "image": "media/products/candle-holder/lit-flower.jpg",
-        "title": "Lit from inside",
-        "caption": "Candle glowing through the flower pattern",
-        "alt": "Lit from inside: Candle glowing through the flower pattern"
       }
     ],
-    "cover": "media/products/candle-holder/20260327_030611.jpg"
+    "cover": "media/products/candle-holder/DSCF6219.jpg"
   },
   "pendant-light-muqarnas": {
     "items": [
