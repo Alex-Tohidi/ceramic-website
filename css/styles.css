@@ -614,6 +614,7 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
   .about-practice, .about-links { grid-template-columns: 1fr; }
   .strata li { grid-template-columns: 1fr; gap: 6px; }
   .strata-org { display: block; margin: 4px 0 0; }
+}
 
 /* ---------------------------------------------------- works collections */
 
