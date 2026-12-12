@@ -209,6 +209,46 @@ export const PRODUCT_MEDIA = {
       }
     ],
     "cover": "media/products/pendant-light-muqarnas/cover.jpg"
+  },
+  "wall-pieces": {
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/DSCF6162.jpg",
+        "title": "On the wall",
+        "caption": "Two green openwork pieces, hung in front of a pattern drawing",
+        "alt": "On the wall: Two green openwork pieces, hung in front of a pattern drawing"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/DSCF6166.jpg",
+        "title": "Peach and dark glaze",
+        "caption": "A peach piece with a dark spiral glaze",
+        "alt": "Peach and dark glaze: A peach piece with a dark spiral glaze"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/DSCF6169.jpg",
+        "title": "Turquoise",
+        "caption": "A turquoise six-petal piece among larger wall pieces",
+        "alt": "Turquoise: A turquoise six-petal piece among larger wall pieces"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/DSCF6420.jpg",
+        "title": "Dark green, from the side",
+        "caption": "A round dark green piece, showing its printed layers",
+        "alt": "Dark green, from the side: A round dark green piece, showing its printed layers"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/wall-pieces/DSCF6087.jpg",
+        "title": "Against the drawings",
+        "caption": "A green openwork piece hung in front of blue and white line drawings",
+        "alt": "Against the drawings: A green openwork piece hung in front of blue and white line drawings"
+      }
+    ],
+    "cover": "media/products/wall-pieces/DSCF6162.jpg"
   }
 };
 
