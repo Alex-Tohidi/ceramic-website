@@ -43,6 +43,13 @@ export const PRODUCTS = [
     tagline: "Printed in clay and lit from inside, it throws its pattern of light around the room. Configurator to come.",
     cta: "See it →",
   },
+  {
+    id: "wall-pieces",
+    name: "Wall pieces",
+    href: "products/wall-pieces.html",
+    tagline: "Openwork discs printed in clay and glazed by hand, made to hang on the wall.",
+    cta: "See it →",
+  },
 ];
 
 // attach each product's photos and clips from its media folder
