@@ -33,7 +33,7 @@ export const PRODUCTS = [
     id: "candle-holder",
     name: "Candle holder",
     href: "products/candle-holder.html",
-    tagline: "A face of torus circles on a printed clay wall, glowing over a candle. Choose the pattern, size, wall shape, clay and glaze.",
+    tagline: "Casts a beautiful light at night and keeps tea, coffee and food warm while you serve. Choose the pattern, size, wall shape, clay and glaze.",
     // the home page card picture (the product page keeps its own order)
     cover: "media/products/candle-holder/lit-flower.jpg",
     coverAlt: "Candle holder lit from inside, glowing through the flower pattern",

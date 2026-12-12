@@ -481,6 +481,8 @@ dialog pre {
   font-size: 13px; color: var(--muted); background: var(--bg);
   border-left: 2px solid var(--line);
 }
+.custom-note { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+.custom-note a { color: var(--ink); }
 .request-box { margin: 0 0 18px; }
 .request-box label { display: block; font-weight: 500; margin-bottom: 6px; }
 .request-box .optional { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 6px; }

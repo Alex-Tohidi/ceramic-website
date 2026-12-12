@@ -194,7 +194,7 @@ down: 9 layers of pattern, then the wall grows up from it.
   curves again from Rhino.
 - **Wall**: in plan it follows the outermost loops of the pattern, lobe by
   lobe, with the inward corners softened so they print.
-- **Diameter**, 11 to 20 cm across the face. **Wall height**, 6 to 16 cm.
+- **Diameter**, 11 to 20 cm across the face. **Wall height**, 10 to 16 cm (never lower: the candle needs the room).
 - **Wall shape**: three presets (Straight, Curved, Tapered) and two sliders
   that copy the two graph mappers in the Grasshopper script. *Curve* is the
   bell: 0 is straight and 100% is the deepest belly that still prints at that

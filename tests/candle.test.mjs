@@ -12,6 +12,7 @@ const price = (o = {}) => candlePrice(build(o).stats, CLAYS[0], GLAZES[1], CANDL
 test("limits are the owner's: pattern 4 to 8, diameter 11 to 20 cm", () => {
   assert.deepEqual([L.frequency.min, L.frequency.max], [4, 8]);
   assert.deepEqual([L.diameterMm.min, L.diameterMm.max], [110, 200]);
+  assert.equal(L.heightMm.min, 100); // too low for a candle under 10 cm
 });
 
 test("every frequency has its own Rhino pattern: n loops through the centre", () => {
@@ -36,7 +37,7 @@ test("the wall meets the face at the pattern's outline, whatever the shape", () 
 });
 
 test("every combination prints, and the curve slider always bellies the wall", () => {
-  for (const frequency of [4, 6, 8]) for (const diameter of [110, 200]) for (const height of [60, 160])
+  for (const frequency of [4, 6, 8]) for (const diameter of [110, 200]) for (const height of [100, 160])
     for (const lean of [-1, 0, 1]) {
       const flat = build({ frequency, diameter, height, bulge: 0, lean }).stats;
       const full = build({ frequency, diameter, height, bulge: 1, lean }).stats;
@@ -74,9 +75,9 @@ test("candle holder 7 is close to the toolpath: about 18 cm across, about 1.3 kg
 });
 
 test("price grows with size and pattern", () => {
-  assert.ok(price({ diameter: 110, height: 60 }) < price({ diameter: 200, height: 160 }));
+  assert.ok(price({ diameter: 110, height: 100 }) < price({ diameter: 200, height: 160 }));
   assert.ok(price({ frequency: 4 }) < price({ frequency: 8 }));
-  assert.ok(price({ diameter: 110, height: 60 }) > 100);
+  assert.ok(price({ diameter: 110, height: 100 }) > 100);
 });
 
 test("air holes: two rings of 2 × frequency", () => {

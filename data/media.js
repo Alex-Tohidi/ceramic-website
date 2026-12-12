@@ -69,24 +69,38 @@ export const PRODUCT_MEDIA = {
       },
       {
         "kind": "photo",
-        "image": "media/products/candle-holder/20260424_012748.jpg",
-        "title": "Lit, from above",
+        "image": "media/products/candle-holder/4.jpg",
+        "title": "Frequency 4",
         "caption": "",
-        "alt": "Lit, from above"
+        "alt": "Frequency 4"
       },
       {
         "kind": "photo",
-        "image": "media/products/candle-holder/20260424_012715.jpg",
-        "title": "Lit, from above",
+        "image": "media/products/candle-holder/5.jpg",
+        "title": "Frequency 5",
         "caption": "",
-        "alt": "Lit, from above"
+        "alt": "Frequency 5"
       },
       {
         "kind": "photo",
-        "image": "media/products/candle-holder/20260424_012542.jpg",
-        "title": "Lit, from above",
+        "image": "media/products/candle-holder/6.jpg",
+        "title": "Frequency 6",
         "caption": "",
-        "alt": "Lit, from above"
+        "alt": "Frequency 6"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/7.jpg",
+        "title": "Frequency 7",
+        "caption": "",
+        "alt": "Frequency 7"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/8.jpg",
+        "title": "Frequency 8",
+        "caption": "",
+        "alt": "Frequency 8"
       },
       {
         "kind": "photo",
@@ -101,6 +115,14 @@ export const PRODUCT_MEDIA = {
         "title": "The whole set",
         "caption": "A whole set of candle holders, before firing",
         "alt": "The whole set: A whole set of candle holders, before firing"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/candle-holder/20260525_015933.jpg",
+        "title": "On its base",
+        "caption": "A candle holder on its slab base, before glazing, with its two rings of air holes",
+        "alt": "On its base: A candle holder on its slab base, before glazing, with its two rings of air holes",
+        "check": true
       },
       {
         "kind": "photo",

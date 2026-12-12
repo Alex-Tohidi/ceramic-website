@@ -13,7 +13,8 @@ export const CANDLE_LIMITS = {
   // across the patterned face
   diameterMm: { min: 110, max: 200, step: 5, default: 180 },
   // table to the top of the face, base included
-  heightMm: { min: 60, max: 160, step: 5, default: 100 },
+  // never under 10 cm: lower and the candle cannot burn well inside
+  heightMm: { min: 100, max: 160, step: 5, default: 110 },
 };
 
 // The wall, as the two graph mappers in the Grasshopper script: a bell curve
