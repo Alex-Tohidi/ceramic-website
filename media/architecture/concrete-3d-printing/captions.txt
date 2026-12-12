@@ -1,6 +1,7 @@
 # One line per file, in the order to show them: file name | title | caption
-robot-clip.mp4 | The robot printing | An ABB robot laying concrete along the toolpath
-printed-layers.jpg | Printed layers | A wall printed in concrete, each layer following the toolpath
-printed-walls.jpg | On the print bed | Printed wall elements in the UNSW lab
-robot-printing.jpg | The robot at work | An ABB robot printing a wall
-printed-wall-from-above.jpg | From above | The printed wall on the bed
+# A caption starting with "?" was written by Claude, not taken from your own text: it shows in red until checked.
+robot-clip.mp4 | The robot printing | ? An ABB robot laying concrete along the toolpath
+printed-layers.jpg | Printed layers | ? A wall printed in concrete, each layer following the toolpath
+printed-walls.jpg | On the print bed | ? Printed wall elements in the UNSW lab
+robot-printing.jpg | The robot at work | ? An ABB robot printing a wall
+printed-wall-from-above.jpg | From above | ? The printed wall on the bed

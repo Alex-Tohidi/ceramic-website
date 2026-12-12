@@ -12,3 +12,14 @@ earth-model.jpg | Earth model |
 earth-model-2.jpg | Earth model |
 clay-dome-model.mp4 | Clay dome |
 design-concept.jpg | Design concept |
+# Vitis Vinifera: captions from the poster "Vitis Vinifera, Everlasting Elegance 2025". Views marked AI in the poster are left out.
+vitis-vinifera-looking-east.jpg | Vitis Vinifera | Inward: a 3D view of the whole plan looking east, from outside the building towards the courtyard and its existing trees.
+vitis-vinifera-floor-plan.jpg | Floor plan | Spaces are tagged with letters, from 'A' at the gate, anticlockwise to 'R' for the gatekeeper's house: a metaphor for an ancient material and a journey back in time.
+vitis-vinifera-looking-west.jpg | Looking west | Inward: the whole plan looking west. The courtyard is excavated by 50 cm, and the excavated soil is used to build.
+vitis-vinifera-gate.jpg | A: the gate | Outward, with the sun in the background. The design of the gate is indicative of the concept.
+vitis-vinifera-entrance.jpg | B, C, D: entrance, entertainment and sun pod | Sunlight openings at the top of the main dome, an eyebrow over the sun-pod window, a hexagonal base beneath the main dome, a dome entrance and 3D printing contour lines.
+vitis-vinifera-dining-and-kitchen.jpg | Dining room and kitchen | Outward. The wind catcher's openings are set by direction, the kitchen sits lower for natural cooling with earth, and the outdoor arches line up with their windows.
+vitis-vinifera-quarters.jpg | Q: the Quarters | Outward. The columns always align with the openings of the pods, so they never block the view. A dome wraps around a rectangular space.
+vitis-vinifera-quarters-plan.jpg | Quarters, plan | Smaller domes for en-suites and walk-in wardrobes alternate between the larger Quarters domes, so bathroom services sit next to each other.
+vitis-vinifera-domes-and-office.jpg | Domes and office | Outward. The perforated wall at the back protects the parked cars from the northern sun.
+vitis-vinifera-printed-domes.jpg | Printed domes | ? Domes 3D printed in clay: the experiments that informed the design.

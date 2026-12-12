@@ -5,7 +5,9 @@
 // so far away that they would shimmer.
 
 export function addLayerLines(material, { layerMm = 1.35, strength = 0.35 } = {}) {
-  material.onBeforeCompile = (shader) => {
+  const before = material.onBeforeCompile; // keep any shader change made earlier
+  material.onBeforeCompile = (shader, renderer) => {
+    before.call(material, shader, renderer);
     shader.uniforms.uLayer = { value: layerMm };
     shader.uniforms.uStrength = { value: strength };
     shader.vertexShader = shader.vertexShader

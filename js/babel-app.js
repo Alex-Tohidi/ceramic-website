@@ -5,6 +5,8 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { BABEL_LIMITS as L, BABEL_GLAZES, BABEL_LIGHTS, BABEL_PRICING, BABEL_COPY } from "./babel-config.js";
 import { babelPrice, roundPrice } from "./babel-pricing.js";
 import { buildTower } from "./babel-geometry.js";
+import { babelMaterial } from "./babel-material.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { setBackgroundTint } from "./site.js";
 import { basket } from "./basket.js";
 import { addLayerLines } from "./layerLines.js";
@@ -101,6 +103,8 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserv
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 viewer.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -111,38 +115,74 @@ controls.enablePan = false;
 controls.minPolarAngle = 0;
 controls.maxPolarAngle = Math.PI * 0.53; // down to just under the floor line
 
-const hemi = new THREE.HemisphereLight(0xfff8ee, 0x5a4a3c, 0.8);
-const key = new THREE.DirectionalLight(0xffffff, 2.6);
-key.position.set(-1, 1.5, 1.1);
+// A soft studio room for the glaze to reflect, as in the studio renders.
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const hemi = new THREE.HemisphereLight(0xfff8ee, 0x5a4a3c, 0.5);
+const key = new THREE.DirectionalLight(0xffffff, 2.4);
+key.position.set(-1, 1.5, 1.1).multiplyScalar(2000);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -900, right: 900, top: 900, bottom: -900, near: 500, far: 6000 });
+key.shadow.bias = -0.0004;
+key.shadow.normalBias = 1.5;
+key.shadow.radius = 4;
 const rim = new THREE.DirectionalLight(0xffe2c4, 0.9);
 rim.position.set(1.2, 0.5, -1);
 scene.add(hemi, key, rim);
 
-const bodyMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.35, side: THREE.DoubleSide });
+const { material: bodyMat, uniforms: look } = babelMaterial();
 addLayerLines(bodyMat, { layerMm: 1.35, strength: 0.4 });
 const tower = new THREE.Mesh(new THREE.BufferGeometry(), bodyMat);
+tower.castShadow = true;
+tower.receiveShadow = true;
 scene.add(tower);
 
 // floor
-const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshStandardMaterial({ color: 0x1a1816, roughness: 0.95 }));
+// A dark floor for the tower's shadow, fading out into the room, so it has no edge
+const fade = document.createElement("canvas");
+fade.width = fade.height = 256;
+{
+  const g = fade.getContext("2d");
+  const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  grad.addColorStop(0, "#fff");
+  grad.addColorStop(0.2, "#aaa");
+  grad.addColorStop(0.55, "#333");
+  grad.addColorStop(0.85, "#000");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 256, 256);
+}
+const floor = new THREE.Mesh(
+  new THREE.CircleGeometry(1, 64),
+  new THREE.MeshLambertMaterial({ color: 0x2a2622, transparent: true, alphaMap: new THREE.CanvasTexture(fade), depthWrite: false }),
+);
 floor.rotation.x = -Math.PI / 2;
-floor.scale.setScalar(2400);
+floor.scale.setScalar(1500);
+floor.receiveShadow = true;
 scene.add(floor);
-// The light: a round LED in the base shining up the hollow tower. Drawn as a
-// column of warm point lights on the axis, so the inside of every wall
-// glows and the light comes out through the arches and the open cells.
-const glow = Array.from({ length: 5 }, () => new THREE.PointLight(0xffc27a, 0, 0, 2));
-scene.add(...glow);
-const warmFill = new THREE.AmbientLight(0xffb870, 0);
-scene.add(warmFill);
+// The light: a round LED in the base shining up the hollow tower. The inside
+// of every wall glows in the shader (js/babel-material.js); outside, a warm
+// pool of light falls on the floor from the lowest arches.
+const pool = new THREE.Mesh(
+  new THREE.CircleGeometry(1, 64),
+  new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, // plain alpha: the canvas is see-through to the page
+    uniforms: { uColor: { value: new THREE.Color(0xffa850) }, uStrength: { value: 0 } },
+    vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform vec3 uColor; uniform float uStrength; varying vec2 vUv; void main() { float d = length(vUv - 0.5) * 2.0; gl_FragColor = vec4(uColor, clamp(uStrength * pow(1.0 - clamp(d, 0.0, 1.0), 2.2), 0.0, 1.0)); }",
+  }),
+);
+pool.rotation.x = -Math.PI / 2;
+pool.position.y = 0.5;
+scene.add(pool);
 
 const MAX_H = L.height.maxMm;
 const TARGET = new THREE.Vector3(0, MAX_H * 0.45, 0);
 let view = "side";
 function frame() {
   // from above: close over the top of this tower, to look down into the cells
-  const dist = view === "above" ? state.diameter * 2.6 : MAX_H * 2.1;
-  TARGET.y = view === "above" ? heightOf() * 0.7 : MAX_H * 0.4;
+  const dist = view === "above" ? state.diameter * 2.6 : MAX_H * 2.35;
+  TARGET.y = view === "above" ? heightOf() * 0.7 : MAX_H * 0.44;
   controls.target.copy(TARGET);
   const dir = view === "above" ? new THREE.Vector3(0.001, 1, 0.001)
     : view === "night" ? new THREE.Vector3(0.35, 0.12, 0.93)
@@ -158,20 +198,14 @@ function frame() {
 function lighting() {
   const night = view === "night";
   const lit = state.light.amount > 0;
-  hemi.intensity = night ? 0.12 : 0.8;
-  key.intensity = night ? 0.04 : 2.6;
-  rim.intensity = night ? 0.2 : 0.9;
-  renderer.toneMappingExposure = night ? 1.25 : 1;
-  const h = heightOf();
-  const base = L.baseHeightMm;
-  const r = state.diameter / 2;
-  glow.forEach((l, i) => {
-    const f = (i + 0.3) / glow.length;
-    l.position.set(0, base + (h - base) * f * 0.9, 0);
-    // stronger low down, where the walls are wide; a little in daylight too
-    l.intensity = lit ? r * r * (night ? 5 : 2) * (1 - f * 0.6) : 0;
-  });
-  warmFill.intensity = lit && night ? 0.08 : 0;
+  hemi.intensity = night ? 0.05 : 0.5;
+  key.intensity = night ? 0.03 : 2.4;
+  rim.intensity = night ? 0.12 : 0.9;
+  scene.environmentIntensity = night ? 0.05 : 0.35;
+  renderer.toneMappingExposure = night ? 1.2 : 1;
+  look.uGlow.value = lit ? (night ? 2.6 : 0.3) : 0;
+  pool.material.uniforms.uStrength.value = lit ? (night ? 0.55 : 0.12) : 0;
+  pool.scale.setScalar(state.diameter * 1.7);
 }
 
 function resize() {
@@ -196,7 +230,11 @@ let current = null;
 function update() {
   const d = state.diameter;
   const h = heightOf();
-  const model = buildTower({ frequency: state.frequency, diameter: d, height: h, baseHeight: L.baseHeightMm, glaze: state.glaze.color });
+  const model = buildTower({ frequency: state.frequency, diameter: d, height: h, baseHeight: L.baseHeightMm });
+  look.uGlaze.value.set(state.glaze.color);
+  look.uTop.value = h;
+  look.uBaseY.value = L.baseHeightMm;
+  look.uR.value = d / 2;
   tower.geometry.dispose();
   tower.geometry = model.geometry;
   lighting();

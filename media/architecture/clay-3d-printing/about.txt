@@ -1,0 +1,4 @@
+Clay 3D Printing
+Experiments on the 3D Potter
+
+To understand the material's behaviour and the 3D printing process, a set of experiments was conducted. Printer: 3D Potter.

@@ -1,0 +1,11 @@
+# One line per file, in the order to show them: file name | title | caption
+printing-the-wall.jpg | Printing the wall | The 1:1 segment printing at the workshop with a SCARA V3 arm and a Mighty Small 50 pump, which pushed the cob through a 10 to 17 mm nozzle.
+first-clay-concept.jpg | First concept | A hand-made clay model; the shade the facade casts on itself is already visible.
+ceramic-prototypes.jpg | 1:20 prototypes | Ceramic objects printed in terracotta before the workshop, to test the parameters: the inner and outer layers are joined by the crossing infill.
+glazed-tile.jpg | The glazed prototype | Channels glazed black to absorb the sun, the body glazed to reflect it. In the sun, smoke rose up through the warmed channels.
+lattice-tile.jpg | Crossing infill | Two sine waves, half a cycle apart, cross inside the boundary. Each layer cuts across half of the next, so the material stays continuous in both directions.
+test-cylinder.jpg | Finding the mix | Large cylinders printed before the workshop to find the right viscosity of the cob.
+cob-recipes.jpg | Cob recipes | A systematic search for the mix. The final one, by weight: 50% sand, 47% clay from a local sandstone quarry, 2% ball clay and 1% hemp, with a little sodium silicate to help it pump.
+configurations-1.jpg | Configurations | Several configurations were printed. Alternating the direction of the nozzle on every second layer keeps the print from leaning one way.
+configurations-2.jpg | Configurations | The stability rises when the infill frequency divides evenly into the number of channels, so their joints line up.
+workshop-team.jpg | The team | The CAADRIA workshop team, over three days at UNSW.

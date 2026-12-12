@@ -8,8 +8,9 @@ The studio site has two halves:
   with its own configurator, live price and its own photographs and films,
   shown under the configurator. Now: the Pendant light Muqarnas
   (`products/pendant-light-muqarnas.html`), Babel in Bloom
-  (`products/babel-in-bloom.html`) and the Frequency Flower
-  (`products/frequency-flower.html`). Add a product by adding an entry there.
+  (`products/babel-in-bloom.html`), the Frequency Flower
+  (`products/frequency-flower.html`) and the Candle holder
+  (`products/candle-holder.html`). Add a product by adding an entry there.
 - **Works** (`works.html`, `data/works.js`): one-of-a-kind art pieces, made to
   commission and not sold as products. Slots are placeholders until photographs
   are added.
@@ -44,8 +45,10 @@ and the site follows; no code to edit.
 | `media/products/candle-holder/` | The Candle holder page, and its home page card |
 | `media/products/wall-pieces/` | The Wall pieces page, and its home page card |
 | `media/works/` | The Works page (one-of-a-kind pieces), first four on the home page |
+| `media/works/<collection>/` | A collection under the pieces on the Works page (3D printed vessels, Woven vessels, Handmade ceramics): its photos, and `about.txt` like an architecture project. `media/works/order.txt` sets their order |
 | `media/architecture/<project>/` | One project on the Architecture page each: its photos and clips, and `about.txt` (first line the name, second line a subtitle, then the text, with a blank line between paragraphs) |
 | `media/home/cover.mp4` | The video at the top of the home page (keep this name) |
+| `media/architecture/order.txt` | The order of the Architecture projects, one folder name per line; a line `## Name` starts a group (now "Building in earth" and "Computation"). Folders not listed go at the end of the first group. |
 
 In each product or works folder:
 
@@ -54,6 +57,8 @@ In each product or works folder:
 - `captions.txt` (optional) sets the order and the words under each picture, one line per file:
   `file name | title | caption`. Files not listed come after, titled from their file name
   (`glaze-tests.jpg` shows as "Glaze tests").
+- A caption starting with `?` shows in **red** on the site: Claude wrote it, not you.
+  Check the words, then delete the `?` and the caption turns grey like the rest.
 
 **On GitHub, in the browser:** open the folder, then *Add file → Upload files*
 (or click a file, then the bin icon to delete it), and *Commit changes*. A
@@ -99,6 +104,7 @@ It can be hosted as-is on GitHub Pages, Netlify, Cloudflare Pages or any web hos
 | File | What to change there |
 | --- | --- |
 | `media/` | Photos and clips (see "Changing photos and clips"). `data/media.js` is made from it. |
+| `data/about.js` | The words on the About page (`about.html`): introduction, practice, work history, education, teaching, talks, publications and links. |
 | `data/works.js` | Placeholders for the Works page until `media/works/` has files, and YouTube/Vimeo films. |
 | `data/profiles.js` | The profiles. One entry per profile; add, remove or disable profiles here. |
 | `js/config.js` | Frequency and size limits, clays, glazes, every price input, site copy, the order email (order requests go to `ORDER_EMAIL`). |
@@ -175,6 +181,48 @@ follow straight lines through those points. Other sizes scale clay, printing,
 glaze and kiln share with diameter × height and the hand work with its
 square root. Blue (cobalt) adds $200. The
 round LED light under the tower is an option at a placeholder price.
+
+## Candle holder
+
+The candle holder (`js/candle-config.js`, `js/candle-geometry.js`,
+`js/candle-pricing.js`, `js/candle-app.js`) follows the toolpath of candle
+holder 7 (`ToolPath - Candle holder 7.3dm` in Design files). It is printed face
+down: 9 layers of pattern, then the wall grows up from it.
+
+- **Pattern**, 4 to 8: the owner's own curves from `Flat patterns.3dm`
+  (Design files), the Kheper torus loops projected flat, kept in
+  `data/candle-patterns.js`. Each loop is a rib 5 mm wide and 15 mm deep; they
+  all meet at a solid hub in the centre. To change a pattern, export the
+  curves again from Rhino.
+- **Wall**: in plan it follows the outermost loops of the pattern, lobe by
+  lobe, with the inward corners softened so they print.
+- **Diameter**, 11 to 20 cm across the face. **Wall height**, 10 to 16 cm (never lower: the candle needs the room).
+- **Wall shape**: three presets (Straight, Curved, Tapered) and two sliders
+  that copy the two graph mappers in the Grasshopper script. *Curve* is the
+  bell: 0 is straight and 100% is the deepest belly that still prints at that
+  height (never more than 30% of the radius). *Lean* is the straight line, up
+  to 30% wider or narrower at the base (less on a low, wide wall, so there is
+  always room for a belly).
+- **Printable**: no part of the wall leans more than 35° from upright
+  (`maxOverhangDeg` in `js/candle-config.js`).
+- **Air holes**: two rings of 2 × frequency holes, 8 mm across, one under
+  the face and one near the foot. Half sit in line with the outermost points
+  of the pattern, half halfway between, so air flows and light shows.
+- **Base**: as in the base toolpath for candle holder 7, a 6 mm clay slab with
+  two low printed walls that follow the foot of the shell, 11 mm high inside
+  it and 7 mm high outside it, so the shell drops into place and the candle
+  stands on the slab. The wall height includes the slab.
+- **One piece, dipped glaze**: face and wall are one mesh in one clay
+  (porcelain or terracotta). Only the top is glazed: the face and a band under
+  it, with drips running down; the rest stays bare clay
+  (`js/candle-material.js`; the glaze line and drip lengths are in
+  `CANDLE_GEOMETRY`).
+
+The price is the pendant's price build-up (`js/pricing.js`) with the candle
+holder's own hours (finishing 0.25 h, glazing 0.5 h, packing 0.25 h,
+ordering 0.5 h, print setup 0.25 h), no cord or bulb, 24 pieces sharing a
+kiln load and a 20% margin (the pendant's is 35%). Clay and print time come from the volume of the shape. Change the
+hours in `CANDLE_PRICING` in `js/candle-config.js`.
 
 ## Pricing (Muqarnas pendant)
 

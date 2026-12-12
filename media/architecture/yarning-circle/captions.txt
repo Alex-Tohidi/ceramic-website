@@ -1,0 +1,9 @@
+# One line per file, in the order to show them: file name | title | caption
+model-003-printed.jpg | Model 003 | 3D printed in terracotta clay, from G-code written in Grasshopper to control the flow and speed of the printer. The roofs and the tops of the arches join, making a path for a journey and for learning.
+limestone-la-perouse.jpg | Country | The sandstone and limestone around La Perouse, eroded into circular forms: home to a unique set of animals and plants that the design sets out to protect.
+circles-in-the-land.jpg | Circles in the land | An elevation analysis built in Grasshopper reveals the same circular patterns at the scale of the landscape.
+first-clay-model.jpg | Design iteration 001 | A preliminary model in stoneware, left unfired so the clay can be reused. Two parallel clay walls guide the water along the slope in case the dam above the site fails.
+model-002.jpg | Design iteration 002 | A plastic print coated in clay and sand to give the look of earth.
+model-003-on-the-plans.jpg | Model 003 on the plans | Connected, multi-purpose, modular and 3D printable: a systematic approach to the design.
+yarning-circle-sculpture.jpg | The Yarning Circle | A sculpture of the centre of the design: the fire and Yarning Circle that the buildings gather around.
+parametric-model.jpg | Parametric model | A blueprint of the building in Grasshopper, able to adapt to different programmes.
