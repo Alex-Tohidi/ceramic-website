@@ -7,8 +7,9 @@ The studio site has two halves:
 - **Products** (`data/products.js`): pieces anyone can design and order, each
   with its own configurator, live price and its own photographs and films,
   shown under the configurator. Now: the Pendant light Muqarnas
-  (`products/pendant-light-muqarnas.html`) and Babel in Bloom
-  (`products/babel-in-bloom.html`). Add a product by adding an entry there.
+  (`products/pendant-light-muqarnas.html`), Babel in Bloom
+  (`products/babel-in-bloom.html`) and the Candle holder
+  (`products/candle-holder.html`). Add a product by adding an entry there.
 - **Works** (`works.html`, `data/works.js`): one-of-a-kind art pieces, made to
   commission and not sold as products. Slots are placeholders until photographs
   are added.
@@ -178,6 +179,33 @@ follow straight lines through those points. Other sizes scale clay, printing,
 glaze and kiln share with diameter × height and the hand work with its
 square root. Blue (cobalt) adds $200. The
 round LED light under the tower is an option at a placeholder price.
+
+## Candle holder
+
+The candle holder (`js/candle-config.js`, `js/candle-geometry.js`,
+`js/candle-pricing.js`, `js/candle-app.js`) follows the toolpath of candle
+holder 7 (`ToolPath - Candle holder 7.3dm` in Design files). It is printed face
+down: 9 layers of pattern, then the wall grows up from it.
+
+- **Pattern**, 4 to 8: the plan of the Kheper torus, that many circles all
+  passing through the centre, each a rib 5 mm wide and 15 mm deep.
+- **Diameter**, 11 to 20 cm across the face. **Wall height**, 6 to 16 cm.
+- **Wall shape**: four presets (Straight, A little curve, Bell, Tapered) and
+  three sliders that copy the two graph mappers in the Grasshopper script.
+  *Curve* is the bell curve (up to 18% of the radius), *Widest at* moves its
+  peak up or down the wall, *Lean* is the straight line (up to 12% wider or
+  narrower at the base). Shallow lobes, one per circle, swell with the curve
+  and fade before the face so the face stays round.
+- **Printable**: no part of the wall may lean more than 35° from upright
+  (`maxOverhangDeg`). A steeper curve is eased back and the page says so.
+- **Clay and glaze**: the pendant's clays and glazes. Glaze on the face only
+  (recommended) or all over, which adds half an hour of glazing.
+
+The price is the pendant's price build-up (`js/pricing.js`) with the candle
+holder's own hours (finishing 0.25 h, glazing the face 0.5 h, packing 0.25 h,
+ordering 0.5 h, print setup 0.25 h), no cord or bulb, and 24 pieces sharing a
+kiln load. Clay and print time come from the volume of the shape. Change the
+hours in `CANDLE_PRICING` in `js/candle-config.js`.
 
 ## Pricing (Muqarnas pendant)
 
