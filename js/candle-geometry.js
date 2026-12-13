@@ -41,8 +41,13 @@ export function patternLoops(frequency) {
  * between lobes are rounded over about `soften` radians.
  */
 export function patternOutline(frequency, bins = 360, soften = 0.06) {
+  return outlineOfLoops(patternLoops(frequency), bins, soften);
+}
+
+/** The same outline for any set of closed loops of [x, y] points. */
+export function outlineOfLoops(loops, bins = 360, soften = 0.06) {
   const env = new Float64Array(bins);
-  for (const loop of patternLoops(frequency)) {
+  for (const loop of loops) {
     for (let i = 0; i < loop.length; i++) {
       // walk each segment finely so no direction is missed
       const [x0, y0] = loop[i];
@@ -135,7 +140,7 @@ export function wallProfile(o, W) {
 }
 
 /** Offset a closed polyline by d to its left (in plan). */
-function offsetLoop(pts, d) {
+export function offsetLoop(pts, d) {
   const n = pts.length;
   return pts.map((p, i) => {
     const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n];

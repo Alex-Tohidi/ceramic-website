@@ -8,8 +8,9 @@ The studio site has two halves:
   with its own configurator, live price and its own photographs and films,
   shown under the configurator. Now: the Pendant light Muqarnas
   (`products/pendant-light-muqarnas.html`), Babel in Bloom
-  (`products/babel-in-bloom.html`) and the Candle holder
-  (`products/candle-holder.html`). Add a product by adding an entry there.
+  (`products/babel-in-bloom.html`), the Candle holder
+  (`products/candle-holder.html`) and Wall pieces
+  (`products/wall-pieces.html`). Add a product by adding an entry there.
 - **Works** (`works.html`, `data/works.js`): one-of-a-kind art pieces, made to
   commission and not sold as products. Slots are placeholders until photographs
   are added.
@@ -221,6 +222,41 @@ holder's own hours (finishing 0.25 h, glazing 0.5 h, packing 0.25 h,
 ordering 0.5 h, print setup 0.25 h), no cord or bulb, 24 pieces sharing a
 kiln load and a 20% margin (the pendant's is 35%). Clay and print time come from the volume of the shape. Change the
 hours in `CANDLE_PRICING` in `js/candle-config.js`.
+
+## Wall pieces
+
+The wall piece designer (`js/wall-config.js`, `js/wall-geometry.js`,
+`js/wall-pricing.js`, `js/wall-material.js`, `js/wall-app.js`) prints the
+torus pattern as an openwork disc to hang on the wall. It is printed flat:
+every layer is the same plan, so nothing overhangs and every design prints.
+
+- **Pattern**, 3 up to 24: the owner's curves from `Flat patterns.3dm`
+  (Design files), kept in `data/wall-patterns.js`. In that file every
+  frequency n is n copies of one curve turned about the centre, each a
+  periodic cubic B-spline through n control points, so only those points are
+  kept. The candle holder's patterns are the same curves. Each loop is a rib
+  5 mm wide (one printed bead), as tall as the piece is thick, all meeting at
+  a solid hub; the top edges are rounded as a bead of clay is.
+- **Most loops for the size**: at least 35% of the face inside the rim stays
+  open (`minOpenShare`), so a smaller piece offers fewer loops: up to 9 at
+  15 cm, 15 at 25 cm, 20 at 30 cm and 24 at 35 cm. The owner's frequency 17
+  piece of about 30 cm is 42% open. The list is `WALL_MAX_FREQUENCY`; the
+  tests print a new one if the geometry changes.
+- **Rim**: a 6 mm wall that follows the outermost loops, lobe by lobe, with
+  the inward corners softened, as on the candle holder.
+- **Diameter**, 15 to 35 cm across the rim. **Thickness**, 1.5 to 5 cm from
+  the wall to the front (never thinner than the candle holder's 15 mm face).
+- **Glaze on the front only**: the tops of the loops, hub and rim, running
+  2 mm down the sides. In the preview it breaks paler over the rounded edges
+  and pools darker and glassier where loops cross.
+- **Preview**: the piece hangs on a dark wall, lit by a spot high above and in
+  front (not drawn), so the ribs are shaded from above and throw their
+  shadows down the wall.
+
+The price is the candle holder's (clay, print time, hours, 20% margin) with
+glazing of the front only, and a kiln load shared by as many pieces as fit on
+the shelves: 24 at 18 cm across, by shelf area, between 6 (at 35 cm) and 30.
+Change it in `WALL_PRICING` in `js/wall-config.js`.
 
 ## Pricing (Muqarnas pendant)
 

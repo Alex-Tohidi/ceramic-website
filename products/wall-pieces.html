@@ -4,13 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Wall pieces · A.T. 3D Earth</title>
-  <meta name="description" content="3D-printed ceramic wall pieces: openwork discs printed in clay and glazed by hand, made to hang on the wall." />
+  <meta name="description" content="Design a 3D-printed ceramic wall piece: choose the torus pattern, diameter and thickness, clay and glaze, and see the price." />
   <link rel="icon" type="image/png" sizes="32x32" href="../brand/logo/favicon-32.png" />
   <link rel="apple-touch-icon" href="../brand/logo/apple-touch-icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body class="products-page">
   <header class="site-header">
@@ -27,14 +35,89 @@
 
   <main>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html#products">Products</a> <span aria-hidden="true">/</span> <span aria-current="page">Wall pieces</span></nav>
-    <section class="section product-intro">
-      <div class="section-head">
+    <div class="layout">
+      <section class="viewer-col" aria-label="3D preview">
+        <div class="viewer" id="viewer">
+          <div class="viewer-hint">Drag to turn · scroll to zoom</div>
+          <div class="view-buttons" role="group" aria-label="View">
+            <button type="button" class="view-btn" data-view="front" aria-pressed="true">On the wall</button>
+            <button type="button" class="view-btn" data-view="angle" aria-pressed="false">From the side</button>
+            <button type="button" class="view-btn" data-view="close" aria-pressed="false">Close up</button>
+          </div>
+          <div class="dims" id="dims"></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Options">
         <h1>Wall pieces</h1>
-        <p>Openwork discs, 3D-printed in clay and glazed by hand, made to hang on the wall. Each piece follows the same pattern at a different frequency, from 3 to 6, so it has three, four, five or six lobes around its edge. Description to come.</p>
+        <p class="panel-lede">An openwork disc of torus loops, printed in clay and glazed by hand on its front, made to hang on the wall. Lit from above, its ribs throw their shadows down the wall. Made to order.</p>
+
+        <fieldset class="group">
+          <legend>
+            <span class="step">01</span> Pattern
+            <output id="freq-out" class="value"></output>
+          </legend>
+          <input type="range" id="freq" aria-label="Pattern frequency" />
+          <div class="range-ends"><span id="freq-min"></span><span>more loops, smaller openings →</span><span id="freq-max"></span></div>
+          <p class="legend-note"><span>The number of loops, from the Kheper torus.</span> <span id="freq-note"></span></p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>
+            <span class="step">02</span> Diameter
+            <output id="dia-out" class="value"></output>
+          </legend>
+          <input type="range" id="dia" aria-label="Diameter" />
+          <div class="range-ends"><span id="dia-min"></span><span>across the rim</span><span id="dia-max"></span></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>
+            <span class="step">03</span> Thickness
+            <output id="t-out" class="value"></output>
+          </legend>
+          <input type="range" id="thick" aria-label="Thickness" />
+          <div class="range-ends"><span id="t-min"></span><span>from the wall to the front</span><span id="t-max"></span></div>
+          <p class="legend-note" id="open"></p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span class="step">04</span> Clay</legend>
+          <div class="swatches" id="clays" role="radiogroup"></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span class="step">05</span> Glaze</legend>
+          <div class="swatches" id="glazes" role="radiogroup"></div>
+          <p class="legend-note">Only the front is glazed: the tops of the loops, the hub and the rim. The sides and the back stay bare clay, with their printed layers showing.</p>
+        </fieldset>
+
+        <div class="price-card">
+          <div class="price-row">
+            <div>
+              <div class="price" id="price"></div>
+              <div class="price-sub" id="price-sub"></div>
+            </div>
+            <button class="btn" id="add">Add to basket</button>
+          </div>
+          <div class="added" id="added" role="status" hidden>Added to your basket. <a href="../basket.html">View basket</a></div>
+          <ul class="summary" id="summary"></ul>
+          <details class="breakdown">
+            <summary>How the price is made up</summary>
+            <table id="breakdown"></table>
+          </details>
+          <p class="small muted" id="use"></p>
+          <p class="variability small" id="variability-checkout"></p>
+          <p class="shipping small" id="shipping"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="section product-media" aria-labelledby="media-title">
+      <div class="section-head">
+        <h2 id="media-title">Wall pieces, on the wall</h2>
+        <p>Real pieces, printed, glazed and hung. Each follows the same pattern at a different frequency.</p>
       </div>
-      <p class="more"><a href="mailto:alex.tohidi@outlook.com?subject=Wall%20pieces">Ask about a wall piece →</a></p>
-    </section>
-    <section class="section product-media" aria-label="Photographs">
       <div class="works" id="product-media" data-product="wall-pieces"></div>
     </section>
   </main>
@@ -51,7 +134,7 @@
     <div class="footer-au"><span class="au-mark"><span class="au-logo" data-slot="australian-made-logo" aria-hidden="true"></span><span>Designed and made in Australia</span></span></div>
     <p class="fineprint">© <span data-year></span> A.T. 3D Earth. Prices in AUD.</p>
   </footer>
-  <script type="module" src="../js/site.js"></script>
+  <script type="module" src="../js/wall-app.js"></script>
   <script type="module" src="../js/product-media.js"></script>
   <script type="module" src="../js/product-template.js"></script>
 </body>
