@@ -78,5 +78,5 @@ export const WALL_COPY = {
     "Every piece is printed, glazed and fired by hand. Glaze flow, colour and form vary from kiln to kiln, so your wall piece will differ slightly from this preview.",
   shipping:
     "Delivery within Australia is quoted at checkout. Outside Australia, shipping is calculated and added to your order.",
-  use: "Hangs on a single screw through one of the openings near the top.",
+  use: "Hang it from a hook or nail in the wall, through one of the openings near the top, or glue it flat to the wall.",
 };
