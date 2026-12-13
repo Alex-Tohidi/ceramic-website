@@ -14,6 +14,7 @@ import { basket } from "./basket.js";
 import { ORDER_EMAIL } from "./config.js";
 import { addLayerLines } from "./layerLines.js";
 import { candleMaterial } from "./candle-material.js";
+import { dimensionLines } from "./dimensionLines.js";
 
 const $ = (id) => document.getElementById(id);
 const aud = (x) => "$" + Math.round(x).toLocaleString("en-AU");
@@ -237,6 +238,7 @@ for (const b of document.querySelectorAll(".view-btn")) {
     frame();
   });
 }
+const dims = dimensionLines({ scene, camera, viewer });
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   if (flame.visible) {
@@ -246,6 +248,7 @@ renderer.setAnimationLoop(() => {
     flame.scale.y = 2.6 * f;
   }
   controls.update();
+  dims.update();
   renderer.render(scene, camera);
 });
 
@@ -282,7 +285,7 @@ function update() {
   $("bulge-out").textContent = state.bulge < 0.005 ? "straight" : pct(state.bulge);
   $("lean-out").textContent = Math.abs(state.lean) < 0.005 ? "upright" : state.lean > 0 ? `${pct(state.lean)} out` : `${pct(-state.lean)} in`;
   $("printable").textContent = `Printable: the wall leans at most ${Math.round(s.overhangDeg)}° from upright. The full curve is the deepest belly that prints at this height.`;
-  $("dims").innerHTML = `Ø ${cm(state.diameter)} face · ${cm(s.maxDiameterMm)} widest · H ${cm(state.height)}<br>${state.frequency} circles · ${s.holes} air holes · base included · about ${(s.volumeCm3 * 1.9 / 1000).toFixed(1)} kg of clay`;
+  dims.set(body, { widthMm: s.maxDiameterMm, heightMm: state.height });
 
   const pb = candlePrice(s, state.clay, state.glaze, CANDLE_PRICING);
   current = { model, pb };
@@ -326,7 +329,7 @@ function specs() {
 
 // ---------------------------------------------------------------- basket
 function thumbnail(size = 240) {
-  renderer.render(scene, camera);
+  dims.without(() => renderer.render(scene, camera));
   const src = renderer.domElement;
   const c = document.createElement("canvas");
   c.width = c.height = size;

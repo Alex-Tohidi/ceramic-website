@@ -8,6 +8,7 @@ import { priceBreakdown, roundPrice } from "./pricing.js";
 import { setBackgroundTint } from "./site.js";
 import { basket } from "./basket.js";
 import { addLayerLines } from "./layerLines.js";
+import { dimensionLines } from "./dimensionLines.js";
 
 const $ = (id) => document.getElementById(id);
 const profiles = PROFILES.filter((p) => p.enabled !== false);
@@ -271,8 +272,10 @@ for (const b of document.querySelectorAll(".view-btn")) {
     frame();
   });
 }
+const dims = dimensionLines({ scene, camera, viewer, widthAt: "bottom" }); // the pendant hangs
 renderer.setAnimationLoop(() => {
   controls.update();
+  dims.update();
   renderer.render(scene, camera);
 });
 
@@ -313,7 +316,7 @@ function update() {
 
   $("freq-out").textContent = state.frequency;
   $("dia-out").textContent = `${(d / 10).toFixed(1).replace(/\.0$/, "")} cm`;
-  $("dims").innerHTML = `Ø ${(d / 10).toFixed(1)} cm · H ${(h / 10).toFixed(1)} cm<br>${model.stats.rings} tiers · top opening ${(openingFor(d) / 10).toFixed(1)} cm`;
+  dims.set(pendant, { widthMm: d, heightMm: h });
 
   const pb = priceBreakdown(model.stats, state.clay, state.glaze, PRICING, state.profile);
   current = { model, pb };
@@ -366,7 +369,7 @@ function designCode() {
 
 /** Small JPEG of the current 3D view, for the basket. */
 function thumbnail(size = 240) {
-  renderer.render(scene, camera);
+  dims.without(() => renderer.render(scene, camera));
   const src = renderer.domElement;
   const c = document.createElement("canvas");
   c.width = c.height = size;

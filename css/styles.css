@@ -169,6 +169,13 @@ h1, h2, .wordmark, .price, .product-name, .bi-title {
   letter-spacing: 0.03em;
   pointer-events: none;
 }
+/* the width and height on the 3D view, in whole centimetres (js/dimensionLines.js) */
+.dim-label {
+  position: absolute; left: 0; top: 0;
+  font-size: 11px; line-height: 1; color: var(--muted); letter-spacing: 0.03em;
+  padding: 2px 5px; background: var(--viewer-flat); white-space: nowrap;
+  pointer-events: none; visibility: hidden;
+}
 .variability { color: var(--muted); margin: 14px 0 0; }
 .viewer-col .variability { font-size: 13px; max-width: 60ch; background: var(--bg); }
 
