@@ -10,6 +10,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { setBackgroundTint } from "./site.js";
 import { basket } from "./basket.js";
 import { addLayerLines } from "./layerLines.js";
+import { dimensionLines } from "./dimensionLines.js";
 
 const $ = (id) => document.getElementById(id);
 const aud = (x) => "$" + Math.round(x).toLocaleString("en-AU");
@@ -223,7 +224,8 @@ for (const b of document.querySelectorAll(".view-btn")) {
     frame();
   });
 }
-renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+const dims = dimensionLines({ scene, camera, viewer });
+renderer.setAnimationLoop(() => { controls.update(); dims.update(); renderer.render(scene, camera); });
 
 // ---------------------------------------------------------------- update
 let current = null;
@@ -245,7 +247,7 @@ function update() {
   $("freq-out").textContent = state.frequency;
   $("dia-out").textContent = cm(d);
   $("h-out").textContent = cm(h);
-  $("dims").innerHTML = `Ø ${cm(d)} · H ${cm(h)}<br>${state.frequency} levels · ${model.openings} arched openings`;
+  dims.set(tower, { widthMm: d, heightMm: h });
 
   const pb = babelPrice({ frequency: state.frequency, diameterMm: d, heightMm: h, glaze: state.glaze, light: state.light }, BABEL_PRICING, { d: L.quotedDiameterMm, h: L.quotedHeightMm });
   current = { model, pb, h };
@@ -276,7 +278,7 @@ function specs() {
 
 // ---------------------------------------------------------------- basket
 function thumbnail(size = 240) {
-  renderer.render(scene, camera);
+  dims.without(() => renderer.render(scene, camera));
   const src = renderer.domElement;
   const c = document.createElement("canvas");
   c.width = c.height = size;
