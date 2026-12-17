@@ -16,6 +16,7 @@ export const ABOUT = {
     src: "media/about/portrait.jpg",
     alt: "Alexander Tohidi in front of a blackboard of torus drawings, holding a printed torus",
     caption: "Alexander Tohidi, with a printed torus.",
+    check: true, // written by Claude: shown in red until checked
   },
 
   quote: "Earth and clay are arguably the definition of matter itself: everything else we build with is ultimately extracted from them. The oldest material we have, and yet full of untapped possibility.",
