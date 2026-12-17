@@ -179,9 +179,8 @@ export const PRODUCT_MEDIA = {
         "kind": "photo",
         "image": "media/products/pendant-light-muqarnas/on-the-printer.jpg",
         "title": "On the printer",
-        "caption": "Printed in dark clay",
-        "alt": "On the printer: Printed in dark clay",
-        "check": true
+        "caption": "Printed in terracotta",
+        "alt": "On the printer: Printed in terracotta"
       }
     ],
     "cover": "media/products/pendant-light-muqarnas/cover.jpg"
