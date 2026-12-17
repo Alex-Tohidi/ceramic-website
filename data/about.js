@@ -18,7 +18,7 @@ export const ABOUT = {
     caption: "Alexander Tohidi, with a printed torus.",
   },
 
-  quote: "Earth and clay are arguably the definition of matter itself: everything else we build with is ultimately extracted from them. The oldest material we have, and yet full of untapped possibility.",
+  quote: "Earth and clay are arguably the definition of matter itself: everything else we build with is ultimately extracted from earth. The oldest material we have, and yet full of untapped possibility.",
 
   story: [
     "My Master of Philosophy at UNSW, Designing for Extreme Heat: Strategies towards 3D Printing of Earth Structures, produced printed ceramic and cob prototypes up to a one-to-one wall segment in local clay and fibre, and a published paper on self-shading printed earth walls.",
