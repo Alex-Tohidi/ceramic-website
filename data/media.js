@@ -172,9 +172,8 @@ export const PRODUCT_MEDIA = {
         "kind": "photo",
         "image": "media/products/pendant-light-muqarnas/lit-glow.jpg",
         "title": "Lit, from below",
-        "caption": "The glow through the cells",
-        "alt": "Lit, from below: The glow through the cells",
-        "check": true
+        "caption": "The glow through the shell",
+        "alt": "Lit, from below: The glow through the shell"
       },
       {
         "kind": "photo",
