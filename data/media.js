@@ -407,20 +407,6 @@ export const WORKS_MEDIA = [
   },
   {
     "kind": "photo",
-    "image": "media/works/20251210_133252.jpg",
-    "title": "Large glazed vessel",
-    "caption": "",
-    "alt": "Large glazed vessel"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20251203_115627.jpg",
-    "title": "In the kiln",
-    "caption": "",
-    "alt": "In the kiln"
-  },
-  {
-    "kind": "photo",
     "image": "media/works/20251129_181134.jpg",
     "title": "Terracotta vessels",
     "caption": "",
@@ -432,13 +418,6 @@ export const WORKS_MEDIA = [
     "title": "Planter in flower",
     "caption": "",
     "alt": "Planter in flower"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20251009_135129.jpg",
-    "title": "Looped terracotta bowl",
-    "caption": "",
-    "alt": "Looped terracotta bowl"
   },
   {
     "kind": "photo",
