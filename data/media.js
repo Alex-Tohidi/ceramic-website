@@ -156,9 +156,8 @@ export const PRODUCT_MEDIA = {
         "clip": "media/products/pendant-light-muqarnas/lit-from-below.mp4",
         "poster": "media/products/pendant-light-muqarnas/lit-from-below.jpg",
         "title": "Lit from below",
-        "caption": "Glazed porcelain, the cells catching the light",
-        "alt": "Lit from below: Glazed porcelain, the cells catching the light",
-        "check": true
+        "caption": "Lit with a candle inside, the cells catch the light",
+        "alt": "Lit from below: Lit with a candle inside, the cells catch the light"
       },
       {
         "kind": "clip",
