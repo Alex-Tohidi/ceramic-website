@@ -118,12 +118,15 @@ export function buildMug(p, Gr, G) {
 // The handle: a flat strap along a cubic curve, from high on the wall out
 // and down to low on the wall, on the +x side.
 export function buildHandle(p, prof, G) {
-  const h = G.handle, H = p.height;
+  const H = p.height;
+  // a taller piece gets a stouter handle
+  const grow = Math.min(G.handle.maxScale, Math.max(1, H / G.handle.growsFromMm));
+  const h = { ...G.handle, widthMm: G.handle.widthMm * grow, thickMm: G.handle.thickMm * grow, reachMm: G.handle.reachMm * grow };
   const zt = H * h.top, zb = H * h.bottom;
   const at = (z) => prof.radius(z) + G.wallMm / 2 - 1.5; // just into the wall
   let widest = 0;
   for (let i = 0; i <= 20; i++) widest = Math.max(widest, prof.radius(zb + ((zt - zb) * i) / 20));
-  const out = widest + G.wallMm / 2 + h.reachMm + (H - 60) * 0.08;
+  const out = widest + G.wallMm / 2 + h.reachMm;
   const P = [[at(zt), zt], [out + 6, zt + 8], [out + 6, zb - 4], [at(zb), zb]];
   const bez = (u) => {
     const v = 1 - u, w = [v * v * v, 3 * v * v * u, 3 * v * u * u, u * u * u];
@@ -176,6 +179,7 @@ export function mugStats(p, prof, G, handle = null) {
   const handleArea = handle ? handle.volumeMm3 / t : 0;
   return {
     areaCm2: (wall + base + handleArea) / 100,
+    handleAreaCm2: handleArea / 100,
     glazeAreaCm2: (outside + inside + floor + handleArea * 2) / 100,
     capacityMl: capacity / 1000,
     overhangDeg: steepest,

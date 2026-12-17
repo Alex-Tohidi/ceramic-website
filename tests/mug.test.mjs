@@ -1,18 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildMug, graphValue, profile, bulges } from "../js/mug-geometry.js";
-import { mugPrice } from "../js/mug-pricing.js";
+import { mugPrice, piecesPerLoad, roundPrice } from "../js/mug-pricing.js";
 import { MUG_LIMITS as L, MUG_GRAPHS, MUG_GEOMETRY, MUG_PRICING, CLAYS, GLAZES } from "../js/mug-config.js";
 
 const DEF = { width: L.widthMm.default, height: L.heightMm.default, sine: MUG_GRAPHS.sine, multiplier: L.multiplier.default };
 const build = (o = {}) => buildMug({ ...DEF, ...o }, MUG_GRAPHS, MUG_GEOMETRY);
 
-test("defaults are the Grasshopper script's: 90 mm high, linear slope 1.153", () => {
-  assert.equal(L.heightMm.default, 90);
-  assert.equal(L.multiplier.default, 1.153);
+test("limits are the owner's; defaults follow the script", () => {
+  assert.deepEqual([L.widthMm.min, L.widthMm.max], [70, 250]);
+  assert.deepEqual([L.heightMm.min, L.heightMm.max], [100, 300]);
+  assert.equal(L.multiplier.default, 1.15);
   assert.ok(Math.abs(bulges(MUG_GRAPHS.sine) - 1) < 0.01); // one bulge, crest at mid-height
   // the script's radii: 155 × Linear(Sine(t)), widest about 55 mm
-  const mid = 155 * graphValue(0.5, DEF, MUG_GRAPHS);
+  const mid = 155 * graphValue(0.5, { sine: MUG_GRAPHS.sine, multiplier: MUG_GRAPHS.linear.A }, MUG_GRAPHS);
   assert.ok(Math.abs(mid - 55.1) < 0.3, `mid radius ${mid}`);
   assert.equal(L.widthMm.default, 110);
 });
@@ -33,13 +34,34 @@ test("multiplier 0 is a straight cylinder", () => {
 test("the mesh is whole and the glaze leaves the foot bare", () => {
   const m = build();
   assert.ok(m.positions.every(Number.isFinite));
-  assert.ok(Math.max(...m.indices) < m.positions.length / 3);
+  assert.ok(m.indices.every((i) => i < m.positions.length / 3));
   assert.ok(m.glaze.includes(0) && m.glaze.includes(1));
 });
 
-test("a bigger mug holds more and costs more; a handle adds to the price", () => {
-  const price = (o) => mugPrice(build(o).stats, CLAYS[0], GLAZES[1], MUG_PRICING).total;
-  assert.ok(build({ width: 120, height: 120 }).stats.capacityMl > build({ width: 80, height: 80 }).stats.capacityMl);
-  assert.ok(price({ width: 120, height: 120 }) > price({ width: 80, height: 80 }));
-  assert.ok(price({}) > price({ handle: false }));
+const price = (o = {}) => {
+  const mug = { ...DEF, handle: true, ...o };
+  return mugPrice(build(o).stats, mug, CLAYS[0], GLAZES[1], MUG_PRICING).total;
+};
+
+test("a bigger mug holds more and costs more", () => {
+  assert.ok(build({ width: 200, height: 200 }).stats.capacityMl > build({ width: 80, height: 100 }).stats.capacityMl);
+  assert.ok(price({ width: 200, height: 200 }) > price({ width: 80, height: 100 }));
+});
+
+test("a handle adds exactly its extra, whatever the size", () => {
+  for (const o of [{}, { width: 70 }, { width: 250, height: 300 }]) {
+    assert.ok(Math.abs(price(o) - price({ ...o, handle: false }) - MUG_PRICING.handleExtra) < 1e-9);
+  }
+});
+
+test("the kiln share follows the size: a pendant-sized piece is 10 to a load", () => {
+  assert.equal(piecesPerLoad({ width: 300, height: 300 }, MUG_PRICING), 10);
+  assert.equal(piecesPerLoad({ width: 80, height: 100 }, MUG_PRICING), MUG_PRICING.kilnShare.maxPieces);
+  assert.ok(piecesPerLoad({ width: 250, height: 300 }, MUG_PRICING) < 20);
+});
+
+test("prices sit in the owner's range for mugs: about $90 small, under $250 at 15 cm", () => {
+  const small = roundPrice(price({ width: 70, height: 100, handle: false }));
+  assert.ok(small >= 75 && small <= 100, `small ${small}`);
+  assert.ok(roundPrice(price({ width: 150, height: 150 })) <= 250);
 });

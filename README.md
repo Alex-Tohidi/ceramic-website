@@ -232,36 +232,48 @@ circle of radius `155 × Linear(Sine(t))`, t running from 0 at the foot to 1
 at the rim, where Sine and Linear are its two graph mappers. Their grips, as
 saved in the script, are in `MUG_GRAPHS`.
 
-The controls:
+The controls (the page never says "Grasshopper"; visitors do not know it):
 
-- **Width**, 7 to 13 cm: the widest point, outside. It replaces the script's
-  155 base radius. **Height**, 6 to 13 cm (the script's Height slider). Both
-  are plain sliders, as on the other products.
-- **Sine wave**: the sine graph itself, drawn as Grasshopper's graph mapper
-  (left the foot, right the rim, up wider) with its two grips to drag or move
-  with the arrow keys. The first grip sits on a crest, the second where the
-  wave crosses its middle line; closer together means more waves, further
-  apart in height means deeper ones. The grips stay at least `sineMinGap`
-  apart across.
-- **Multiplier**, a plain slider: the slope of the linear graph (A in
-  `A·x + B`). 0 is a straight cylinder; higher makes the wave deeper.
+- **Width**, 7 to 25 cm: the widest point, outside. It replaces the script's
+  155 base radius. **Height**, 10 to 30 cm. Both are plain sliders, as on the
+  other products.
+- **Sine wave**: the sine graph itself, drawn as a graph (left the foot, right
+  the rim, up wider) with its two grips to drag or move with the arrow keys.
+  The first grip sits on a crest, the second where the wave crosses its
+  middle line; closer together means more waves, further apart in height
+  means deeper ones. The grips stay at least `sineMinGap` apart across.
+- **Wave depth**, a plain slider: the slope of the script's linear graph (A in
+  `A·x + B`, its "multiplier"). 0 is a straight wall; higher makes the wave
+  deeper.
 
-**Default** sets everything back to the script's values (11 cm wide, 9 cm
-high, the saved sine grips, 1.153). Under the multiplier: what the mug holds
-(filled to 1 cm under the rim), the rim and foot, and the steepest lean of the
-wall, with a warning past 45° (`maxOverhangDeg`). The washing note is
-`MUG_COPY.care`.
+**Default** sets everything back to the script's values (11 cm wide, the
+saved sine grips, depth 1.15) and 10 cm high, the nearest allowed height to
+the script's 9 cm. Under the wave depth: what the mug holds (filled to 1 cm
+under the rim), the rim and foot, and the steepest lean of the wall, with a
+warning past 45° (`maxOverhangDeg`). The washing note is `MUG_COPY.care`.
+The 3D view stands back to fit the piece as it is, and its dimension lines
+measure the mug without the handle.
 
-**Handle**: the handle is made separately and attached to the mug by hand
-(`MUG_COPY.handle`), so the two choices show their own prices and the
-difference between them.
+The mug has a 4 mm wall, a 6 mm floor and an optional handle; it is glazed
+inside and out with the candle holder's glaze shader, the bottom 4 mm left
+bare.
 
-The mug has a 4 mm wall, a 6 mm floor and an optional handle; it is
-glazed inside and out with the candle holder's glaze shader, the bottom 4 mm
-left bare. The price is the pendant's build-up with the mug's own hours
-(finishing 0.2 h, handle 0.25 h, glazing 0.4 h, packing 0.2 h, ordering 0.3 h,
-print setup 0.2 h), 30 mugs sharing a kiln load and a 20% margin. Change them
-in `MUG_PRICING` in `js/mug-config.js`.
+**Price** (`MUG_PRICING` in `js/mug-config.js`, `js/mug-pricing.js`): the
+pendant's build-up, with
+
+- the mug's own hours: finishing 0.1 h, glazing 0.2 h (dipped), packing
+  0.1 h, ordering and file prep 0.15 h, print setup 0.1 h;
+- a kiln share that follows the size (`kilnShare`): a load holds 10 pieces
+  the size of a pendant (30 cm across and high), and smaller pieces share it
+  by the room they take, up to 80 small mugs;
+- a 20% margin, as the candle holder;
+- **the handle, a fixed $25** on the price (`handleExtra`): it is made
+  separately and attached by hand (`MUG_COPY.handle`). Both choices show
+  their price.
+
+That gives about $85 for the smallest cup (7 × 10 cm, no handle), $130 for
+the default with a handle, $180 at 15 × 15 cm, $255 at 18 × 20 cm and $485
+for the largest (25 × 30 cm, about 9 litres).
 
 ## Pricing (Muqarnas pendant)
 

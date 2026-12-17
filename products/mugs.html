@@ -50,7 +50,7 @@
 
       <section class="panel" aria-label="Options">
         <h1>Mugs</h1>
-        <p class="panel-lede">A cup printed in clay, one millimetre layer at a time. Its wall follows a sine wave, drawn and set as in the studio's Grasshopper script. Made to order.</p>
+        <p class="panel-lede">A cup printed in clay, one millimetre layer at a time. Its wall follows a sine wave that you draw yourself. Made to order.</p>
 
         <fieldset class="group">
           <legend>
@@ -87,19 +87,19 @@
             <span class="graph-end graph-wide">Wider ↑</span>
           </div>
           <div class="range-ends"><span>foot</span><span>height of the mug →</span><span>rim</span></div>
-          <p class="legend-note">The wall of the mug, drawn as in Grasshopper: left is the foot, right is the rim, up is wider. Drag the two grips. Moving them closer together makes more waves; moving them apart in height makes the waves deeper.</p>
+          <p class="legend-note">The wall of the mug, drawn as a wave: left is the foot, right is the rim, up is wider. Drag the two grips. Moving them closer together makes more waves; moving them apart in height makes the waves deeper.</p>
         </fieldset>
 
         <fieldset class="group">
           <legend>
-            <span class="step">04</span> Multiplier
+            <span class="step">04</span> Wave depth
             <output id="m-out" class="value"></output>
           </legend>
-          <input type="range" id="multiplier" aria-label="Linear multiplier" />
-          <div class="range-ends"><span id="m-min"></span><span>straight wall → deeper wave</span><span id="m-max"></span></div>
+          <input type="range" id="multiplier" aria-label="Wave depth" />
+          <div class="range-ends"><span>straight wall</span><span>how far the wave moves the wall</span><span>deepest</span></div>
           <dl class="gh-readout" id="readout" aria-live="polite"></dl>
           <p class="legend-note" id="printable"></p>
-          <button type="button" class="default-btn" id="defaults">Default <span>Back to the values in the Grasshopper script</span></button>
+          <button type="button" class="default-btn" id="defaults">Default <span>Back to the studio's original design</span></button>
           <aside class="care-note" aria-label="Care">
             <span class="label">A note on washing</span>
             <p id="care"></p>

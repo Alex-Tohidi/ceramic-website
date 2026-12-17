@@ -20,7 +20,7 @@ const aud = (x) => "$" + Math.round(x).toLocaleString("en-AU");
 const cm = (mm) => `${(mm / 10).toFixed(1).replace(/\.0$/, "")} cm`;
 const pct = (x) => `${Math.round(x * 100)}%`;
 
-// Opens on the Grasshopper script's values.
+// Opens on the studio's original design (the script's values).
 const DEFAULTS = {
   width: L.widthMm.default,
   height: L.heightMm.default,
@@ -57,8 +57,6 @@ $("w-min").textContent = cm(L.widthMm.min);
 $("w-max").textContent = cm(L.widthMm.max);
 $("h-min").textContent = cm(L.heightMm.min);
 $("h-max").textContent = cm(L.heightMm.max);
-$("m-min").textContent = L.multiplier.min;
-$("m-max").textContent = L.multiplier.max;
 
 // The sine wave, as Grasshopper's graph mapper: the curve in a gridded box,
 // with its two grips to drag. Across is the height of the mug (foot to rim),
@@ -130,7 +128,7 @@ function syncControls() {
   for (const [k, el] of Object.entries(sliders)) el.value = state[k];
   $("w-out").textContent = cm(state.width);
   $("h-out").textContent = cm(state.height);
-  $("m-out").textContent = state.multiplier.toFixed(3);
+  $("m-out").textContent = state.multiplier.toFixed(2);
   drawGraph();
   const atDefault = ["width", "height", "multiplier"].every((k) => state[k] === DEFAULTS[k]) && sameSine(state.sine, DEFAULTS.sine);
   $("defaults").dataset.atDefault = String(atDefault);
@@ -188,10 +186,10 @@ scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.35;
 const hemi = new THREE.HemisphereLight(0xfff8ee, 0x5a4a3c, 0.5);
 const key = new THREE.DirectionalLight(0xffffff, 2.4);
-key.position.set(-1, 1.6, 1.1).multiplyScalar(600);
+key.position.set(-1, 1.6, 1.1).multiplyScalar(800);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
-Object.assign(key.shadow.camera, { left: -200, right: 200, top: 200, bottom: -200, near: 100, far: 2000 });
+Object.assign(key.shadow.camera, { left: -420, right: 420, top: 420, bottom: -420, near: 100, far: 3000 });
 key.shadow.bias = -0.0004;
 key.shadow.normalBias = 0.6;
 key.shadow.radius = 4;
@@ -226,26 +224,30 @@ const floor = new THREE.Mesh(
   new THREE.MeshLambertMaterial({ color: 0x2a2622, transparent: true, alphaMap: new THREE.CanvasTexture(fade), depthWrite: false }),
 );
 floor.rotation.x = -Math.PI / 2;
-floor.scale.setScalar(500);
+floor.scale.setScalar(1100);
 floor.receiveShadow = true;
 scene.add(floor);
 
 let view = "side";
 const TARGET = new THREE.Vector3();
-function frame() {
-  const H = L.heightMm.max, W = L.widthMm.max + 50;
-  const size = Math.max(H, W);
-  const dist = view === "above" ? size * 2.3 : size * 2.6;
-  TARGET.set(0, view === "above" ? state.height * 0.6 : H * 0.4, 0);
+// The camera stands back far enough for the piece as it is now, so a small
+// mug and a tall vase both fill the view. `turn` also sets the direction.
+function frame(turn = false) {
+  const size = Math.max(state.height, state.width + (state.handle ? 60 : 0), 110);
+  const dist = size * (view === "above" ? 2.9 : 3.1);
+  const target = new THREE.Vector3(0, view === "above" ? state.height * 0.6 : state.height * 0.5, 0);
+  const dir = turn
+    ? (view === "above" ? new THREE.Vector3(0.001, 1, 0.001)
+      : view === "section" ? new THREE.Vector3(0, 0.02, 1)
+      : new THREE.Vector3(0.5, 0.32, 0.84))
+    : camera.position.clone().sub(controls.target);
+  TARGET.copy(target);
   controls.target.copy(TARGET);
-  const dir = view === "above" ? new THREE.Vector3(0.001, 1, 0.001)
-    : view === "section" ? new THREE.Vector3(0, 0.02, 1)
-    : new THREE.Vector3(0.5, 0.32, 0.84);
   camera.position.copy(TARGET).addScaledVector(dir.normalize(), dist);
-  controls.minDistance = size * 0.9;
-  controls.maxDistance = size * 6;
+  controls.minDistance = size * 1.2;
+  controls.maxDistance = size * 7;
   controls.update();
-  // "Profile" looks straight at the side, so the outline is the script's curve
+  // "Profile" looks straight at the side, so the outline is the drawn wave
   body.rotation.y = view === "section" ? 0 : -Math.PI / 5;
 }
 
@@ -261,10 +263,13 @@ for (const b of document.querySelectorAll(".view-btn")) {
   b.addEventListener("click", () => {
     view = b.dataset.view;
     for (const o of document.querySelectorAll(".view-btn")) o.setAttribute("aria-pressed", String(o === b));
-    frame();
+    frame(true);
   });
 }
 const dims = dimensionLines({ scene, camera, viewer });
+// The lines measure the mug itself, not the handle: a plain box of the chosen
+// width and height stands in for it.
+const dimBox = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1));
 renderer.setAnimationLoop(() => {
   controls.update();
   dims.update();
@@ -282,6 +287,7 @@ function toGeometry({ positions, indices, glaze }) {
 
 // ---------------------------------------------------------------- update
 let current = null;
+let framed = false;
 function update() {
   syncControls();
   const shape = { width: state.width, height: state.height, sine: state.sine, multiplier: state.multiplier };
@@ -297,7 +303,7 @@ function update() {
 
   const s = model.stats;
   $("readout").innerHTML = [
-    ["Holds", `${Math.round(s.capacityMl / 10) * 10} ml`],
+    ["Holds", s.capacityMl >= 1000 ? `${(s.capacityMl / 1000).toFixed(1)} L` : `${Math.round(s.capacityMl / 10) * 10} ml`],
     ["Rim", cm(s.rimMm)],
     ["Foot", cm(s.footMm)],
     ["Steepest", `${Math.round(s.overhangDeg)}°`],
@@ -307,19 +313,19 @@ function update() {
   $("printable").textContent = steep
     ? `The wall leans out ${Math.round(s.overhangDeg)}° from upright. Past about ${MUG_GEOMETRY.maxOverhangDeg}° the clay can sag as it prints; the studio will check it with you before printing.`
     : `Printable: the wall leans out at most ${Math.round(s.overhangDeg)}° from upright. Holds is filled to 1 cm under the rim.`;
-  dims.set(body, { widthMm: s.maxWidthMm, heightMm: s.heightMm });
+  dimBox.scale.set(state.width, state.height, state.width);
+  dimBox.position.set(0, state.height / 2, 0);
+  dims.set(dimBox, { widthMm: state.width, heightMm: state.height });
+  frame(!framed);
+  framed = true;
 
   // the same mug priced both ways, so the difference the handle makes shows
-  const noHandle = { ...MUG_PRICING, labour: MUG_PRICING.labour.filter((l) => !l.handle) };
-  const priceOf = (handle) => {
-    const st = handle === state.handle ? s : buildMug({ ...shape, handle }, MUG_GRAPHS, MUG_GEOMETRY).stats;
-    return mugPrice(st, state.clay, state.glaze, handle ? MUG_PRICING : noHandle);
-  };
+  const priceOf = (handle) => mugPrice(s, { width: state.width, height: state.height, handle }, state.clay, state.glaze, MUG_PRICING);
   const withH = priceOf(true), withoutH = priceOf(false);
   const pb = state.handle ? withH : withoutH;
   $("handle-yes").textContent = `${aud(roundPrice(withH.total))} · made separately, attached by hand`;
   $("handle-no").textContent = `${aud(roundPrice(withoutH.total))} · a cup to hold in both hands`;
-  $("handle-out").textContent = `+${aud(roundPrice(withH.total) - roundPrice(withoutH.total))}`;
+  $("handle-out").textContent = `+${aud(MUG_PRICING.handleExtra)}`;
   current = { model, pb };
   $("price").textContent = `${aud(roundPrice(pb.total))} AUD`;
   $("price-sub").textContent = MUG_PRICING.gstRegistered ? "incl. GST, plus delivery" : "plus delivery";
@@ -339,17 +345,18 @@ function renderBreakdown(pb) {
   rows.push(`<tr><td>Margin<div class="detail">${pct(MUG_PRICING.margin)} of the price</div></td><td class="amt">${aud(pb.margin)}</td></tr>`);
   rows.push(`<tr><td>Payment fees</td><td class="amt">${aud(pb.fees)}</td></tr>`);
   if (pb.gst) rows.push(`<tr><td>GST</td><td class="amt">${aud(pb.gst)}</td></tr>`);
+  if (pb.handle) rows.push(`<tr><td>Handle<div class="detail">Made separately and attached by hand</div></td><td class="amt">${aud(pb.handle)}</td></tr>`);
   rows.push(`<tr class="total"><td>Price${MUG_PRICING.gstRegistered ? "" : " (GST not charged)"}</td><td class="amt">${aud(pb.total)}</td></tr>`);
   $("breakdown").innerHTML = rows.join("");
 }
 
-// the two grips, as Grasshopper shows them: x, y of each
+// the two grips of the wave: x, y of each, enough to rebuild it
 const sineCode = () => { const S = state.sine; return [S.crestX, S.crestY, S.crossX, S.crossY].map((v) => v.toFixed(3)).join(", "); };
 
 function specs() {
   return [
     `${cm(state.width)} wide × ${cm(state.height)} high`,
-    `Sine wave grips (${sineCode()}), multiplier ${state.multiplier.toFixed(3)}`,
+    `Wave (${sineCode()}), depth ${state.multiplier.toFixed(2)}`,
     state.handle ? "With a handle, made separately and attached by hand" : "Without a handle",
     state.clay.name,
     `${state.glaze.name} glaze`,
@@ -387,7 +394,7 @@ $("add").addEventListener("click", () => {
     return;
   }
   basket.add({
-    code: `mug/w${state.width}/h${state.height}/s${sineCode().replace(/, /g, "-")}/m${state.multiplier.toFixed(3)}/${state.handle ? "handle" : "cup"}/${state.clay.id}/${state.glaze.id}`,
+    code: `mug/w${state.width}/h${state.height}/s${sineCode().replace(/, /g, "-")}/m${state.multiplier.toFixed(2)}/${state.handle ? "handle" : "cup"}/${state.clay.id}/${state.glaze.id}`,
     title: "Mug",
     price: roundPrice(current.pb.total),
     thumb: thumbnail(),
@@ -404,5 +411,4 @@ $("add").addEventListener("click", () => {
 renderSwatches("clays", CLAYS, "clay");
 renderSwatches("glazes", GLAZES, "glaze");
 resize();
-frame();
 update();
