@@ -347,26 +347,59 @@ export const PRODUCT_MEDIA = {
       {
         "kind": "photo",
         "image": "media/products/woven-vessel/cover.jpg",
-        "title": "Woven vessel",
-        "caption": "3D printed earthenware: an inner and an outer wall joined by crossing layers",
-        "alt": "Woven vessel: 3D printed earthenware: an inner and an outer wall joined by crossing layers",
+        "title": "Woven bowl",
+        "caption": "3D printed earthenware. Inner and outer walls are joined by the crossing layers.",
+        "alt": "Woven bowl: 3D printed earthenware. Inner and outer walls are joined by the crossing layers.",
         "lead": true
       },
       {
         "kind": "photo",
         "image": "media/products/woven-vessel/woven-on-stands.jpg",
-        "title": "On stands",
-        "caption": "Three woven vessels on timber stands",
-        "alt": "On stands: Three woven vessels on timber stands",
-        "check": true
+        "title": "Woven vessels",
+        "caption": "3D printed earthenware, on timber stands.",
+        "alt": "Woven vessels: 3D printed earthenware, on timber stands."
       },
       {
         "kind": "photo",
         "image": "media/products/woven-vessel/woven-vase-80cm.jpg",
         "title": "Woven vase",
-        "caption": "The same weave on a tall vase, 80 cm",
-        "alt": "Woven vase: The same weave on a tall vase, 80 cm",
-        "check": true
+        "caption": "3D printed earthenware, 80 cm tall.",
+        "alt": "Woven vase: 3D printed earthenware, 80 cm tall."
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/woven-vessel/star-weave-from-above.jpg",
+        "title": "Star weave",
+        "caption": "Inner and outer layers connected, seen from above.",
+        "alt": "Star weave: Inner and outer layers connected, seen from above."
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/woven-vessel/star-weave-terracotta.jpg",
+        "title": "Star weave, terracotta",
+        "caption": "Inner and outer layers connected.",
+        "alt": "Star weave, terracotta: Inner and outer layers connected."
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/woven-vessel/connected-layers.jpg",
+        "title": "Connected layers",
+        "caption": "Glazed: the weave between the walls shows through the openings.",
+        "alt": "Connected layers: Glazed: the weave between the walls shows through the openings."
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/woven-vessel/glazed-collection.jpg",
+        "title": "After glazing",
+        "caption": "A collection of the vessels after the glaze firing.",
+        "alt": "After glazing: A collection of the vessels after the glaze firing."
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/woven-vessel/solid-cylinder.jpg",
+        "title": "Solid cylinder",
+        "caption": "For comparison: the same clay and volume, printed as one solid wall.",
+        "alt": "Solid cylinder: For comparison: the same clay and volume, printed as one solid wall."
       }
     ],
     "cover": "media/products/woven-vessel/cover.jpg"
@@ -634,74 +667,6 @@ export const WORKS_COLLECTIONS = [
       }
     ],
     "cover": "media/works/3d-printed-vessels/fibonacci-glazed.jpg"
-  },
-  {
-    "id": "woven-vessels",
-    "title": "Woven Vessels",
-    "subtitle": "From my PhD: an inner and an outer wall, joined",
-    "paragraphs": [
-      "Each vessel is printed as an inner and an outer layer, with two layers crossing between them like a weave. The connections let air move through the channels inside the wall, the same idea as my self-cooling earth wall at a small scale.",
-      "A solid clay cylinder and a woven vessel can have the same clay and the same volume, and hold the same water, yet behave differently: pour boiling water into the woven one and it loses its heat much faster."
-    ],
-    "items": [
-      {
-        "kind": "photo",
-        "image": "media/works/woven-vessels/woven-on-stands.jpg",
-        "title": "Woven vessels",
-        "caption": "3D printed earthenware, on timber stands.",
-        "alt": "Woven vessels: 3D printed earthenware, on timber stands."
-      },
-      {
-        "kind": "photo",
-        "image": "media/works/woven-vessels/woven-bowl.jpg",
-        "title": "Woven bowl",
-        "caption": "3D printed earthenware. Inner and outer walls are joined by the crossing layers.",
-        "alt": "Woven bowl: 3D printed earthenware. Inner and outer walls are joined by the crossing layers."
-      },
-      {
-        "kind": "photo",
-        "image": "media/works/woven-vessels/woven-vase-80cm.jpg",
-        "title": "Woven vase",
-        "caption": "3D printed earthenware, 80 cm tall.",
-        "alt": "Woven vase: 3D printed earthenware, 80 cm tall."
-      },
-      {
-        "kind": "photo",
-        "image": "media/works/woven-vessels/star-weave-from-above.jpg",
-        "title": "Star weave",
-        "caption": "Inner and outer layers connected, seen from above.",
-        "alt": "Star weave: Inner and outer layers connected, seen from above."
-      },
-      {
-        "kind": "photo",
-        "image": "media/works/woven-vessels/star-weave-terracotta.jpg",
-        "title": "Star weave, terracotta",
-        "caption": "Inner and outer layers connected.",
-        "alt": "Star weave, terracotta: Inner and outer layers connected."
-      },
-      {
-        "kind": "photo",
-        "image": "media/works/woven-vessels/connected-layers.jpg",
-        "title": "Connected layers",
-        "caption": "Glazed: the weave between the walls shows through the openings.",
-        "alt": "Connected layers: Glazed: the weave between the walls shows through the openings."
-      },
-      {
-        "kind": "photo",
-        "image": "media/works/woven-vessels/glazed-collection.jpg",
-        "title": "After glazing",
-        "caption": "A collection of the vessels after the glaze firing.",
-        "alt": "After glazing: A collection of the vessels after the glaze firing."
-      },
-      {
-        "kind": "photo",
-        "image": "media/works/woven-vessels/solid-cylinder.jpg",
-        "title": "Solid cylinder",
-        "caption": "For comparison: the same clay and volume, printed as one solid wall.",
-        "alt": "Solid cylinder: For comparison: the same clay and volume, printed as one solid wall."
-      }
-    ],
-    "cover": "media/works/woven-vessels/woven-on-stands.jpg"
   },
   {
     "id": "handmade-ceramics",

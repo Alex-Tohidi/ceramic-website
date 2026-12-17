@@ -1,5 +1,10 @@
 # One line per file, in the order to show them: file name | title | caption
 # A caption starting with "?" was written by Claude, not taken from your own text: it shows in red until checked.
-cover.jpg | Woven vessel | 3D printed earthenware: an inner and an outer wall joined by crossing layers
-woven-on-stands.jpg | On stands | ? Three woven vessels on timber stands
-woven-vase-80cm.jpg | Woven vase | ? The same weave on a tall vase, 80 cm
+cover.jpg | Woven bowl | 3D printed earthenware. Inner and outer walls are joined by the crossing layers.
+woven-on-stands.jpg | Woven vessels | 3D printed earthenware, on timber stands.
+woven-vase-80cm.jpg | Woven vase | 3D printed earthenware, 80 cm tall.
+star-weave-from-above.jpg | Star weave | Inner and outer layers connected, seen from above.
+star-weave-terracotta.jpg | Star weave, terracotta | Inner and outer layers connected.
+connected-layers.jpg | Connected layers | Glazed: the weave between the walls shows through the openings.
+glazed-collection.jpg | After glazing | A collection of the vessels after the glaze firing.
+solid-cylinder.jpg | Solid cylinder | For comparison: the same clay and volume, printed as one solid wall.
