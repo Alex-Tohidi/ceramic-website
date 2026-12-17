@@ -1,6 +1,7 @@
 // Parts shared by every product page, added here once so each product gets
 // them without its own copy:
-//  - under the 3D preview, a note that the render is indicative
+//  - under the 3D preview, a note that the render is indicative (under the
+//    price card on a phone, where the 3D view is pinned)
 //  - in the price card, a box for the visitor's own requests, which goes into
 //    the basket and the order email with the design (see js/basket.js)
 //  - on every product page, a line inviting custom sizes and designs
@@ -20,6 +21,20 @@ if (viewer && !document.getElementById("render-note")) {
   p.textContent = RENDER_NOTE;
   viewer.after(p);
 }
+
+// On a phone the 3D view is pinned at the top of the screen, so the note moves
+// out of it, to just under the price card, and the view gets the room. On a
+// wider screen it goes back under the view.
+const note = document.getElementById("render-note");
+const pinned = window.matchMedia("(max-width: 900px), (orientation: landscape) and (max-height: 560px)");
+function placeNote() {
+  const priceCard = document.querySelector(".price-card");
+  if (!note || !viewer) return;
+  if (pinned.matches && priceCard) priceCard.after(note);
+  else viewer.after(note);
+}
+placeNote();
+pinned.addEventListener("change", placeNote);
 
 const card = document.querySelector(".price-card");
 if (card && !document.getElementById("special-request")) {

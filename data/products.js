@@ -58,6 +58,14 @@ export const PRODUCTS = [
     href: "products/wall-pieces.html",
     tagline: "Openwork discs printed in clay and glazed by hand, made to hang on the wall.",
     cta: "See it →",
+    cover: "media/products/wall-pieces/alter-8-cover.jpg",
+    coverAlt: "Alter 8, a green openwork wall hanger in front of its pattern drawn in light",
+  },
+  {
+    id: "mugs",
+    name: "Mugs",
+    href: "products/mugs.html",
+    tagline: "A printed clay mug whose wall follows a sine wave. Set the width, height, wave and multiplier, then the clay and glaze.",
   },
 ];
 

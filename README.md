@@ -9,8 +9,8 @@ The studio site has two halves:
   shown under the configurator. Now: the Pendant light Muqarnas
   (`products/pendant-light-muqarnas.html`), Babel in Bloom
   (`products/babel-in-bloom.html`), the Frequency Flower
-  (`products/frequency-flower.html`) and the Candle holder
-  (`products/candle-holder.html`). Add a product by adding an entry there.
+  (`products/frequency-flower.html`), the Candle holder
+  (`products/candle-holder.html`) and Mugs (`products/mugs.html`). Add a product by adding an entry there.
 - **Works** (`works.html`, `data/works.js`): one-of-a-kind art pieces, made to
   commission and not sold as products. Slots are placeholders until photographs
   are added.
@@ -44,6 +44,7 @@ and the site follows; no code to edit.
 | `media/products/frequency-flower/` | The Frequency Flower's home page card |
 | `media/products/candle-holder/` | The Candle holder page, and its home page card |
 | `media/products/wall-pieces/` | The Wall pieces page, and its home page card |
+| `media/products/mugs/` | Under the Mugs designer, and its home page card |
 | `media/works/` | The Works page (one-of-a-kind pieces), first four on the home page |
 | `media/works/<collection>/` | A collection under the pieces on the Works page (3D printed vessels, Woven vessels, Handmade ceramics): its photos, and `about.txt` like an architecture project. `media/works/order.txt` sets their order |
 | `media/architecture/<project>/` | One project on the Architecture page each: its photos and clips, and `about.txt` (first line the name, second line a subtitle, then the text, with a blank line between paragraphs) |
@@ -223,6 +224,63 @@ holder's own hours (finishing 0.25 h, glazing 0.5 h, packing 0.25 h,
 ordering 0.5 h, print setup 0.25 h), no cord or bulb, 24 pieces sharing a
 kiln load and a 20% margin (the pendant's is 35%). Clay and print time come from the volume of the shape. Change the
 hours in `CANDLE_PRICING` in `js/candle-config.js`.
+
+## Mugs
+
+The mug designer (`products/mugs.html`, `js/mug-config.js`,
+`js/mug-geometry.js`, `js/mug-pricing.js`, `js/mug-app.js`) follows the
+Grasshopper definition `Design files/testmug.gh`. There, each 1 mm layer is a
+circle of radius `155 × Linear(Sine(t))`, t running from 0 at the foot to 1
+at the rim, where Sine and Linear are its two graph mappers. Their grips, as
+saved in the script, are in `MUG_GRAPHS`.
+
+The controls (the page never says "Grasshopper"; visitors do not know it):
+
+- **Width**, 7 to 25 cm: the widest point, outside. It replaces the script's
+  155 base radius. **Height**, 10 to 30 cm. Both are plain sliders, as on the
+  other products.
+- **Wave**: the script's sine graph, drawn as a graph (left the foot, right
+  the rim, up wider) with its two grips to drag or move with the arrow keys.
+  The first grip sits on a crest, the second where the wave crosses its
+  middle line; closer together means more waves, further apart in height
+  means deeper ones. The grips stay at least `sineMinGap` apart across,
+  which allows up to 12 waves.
+- **Depth**, a plain slider: the slope of the script's linear graph (A in
+  `A·x + B`, its "multiplier"). 0 is a straight wall; higher makes the wave
+  deeper. **Every design is printable**: the wall never leans more than 45°
+  from upright (`maxOverhangDeg`, the owner's limit of 40 to 50°). When a
+  choice would pass it, the depth is held back to the deepest wave that
+  prints (`printableDepth` in `js/mug-geometry.js`), the slider rests there
+  and a note says why.
+
+**Default** sets everything back to the script's values (11 cm wide, the
+saved sine grips, depth 1.15) and 10 cm high, the nearest allowed height to
+the script's 9 cm. Under the depth: what the mug holds (filled to 1 cm
+under the rim), the rim and foot, and the steepest lean of the wall. The
+washing note is `MUG_COPY.care`.
+The 3D view stands back to fit the piece as it is, and its dimension lines
+measure the mug without the handle.
+
+The mug has a 4 mm wall, a 6 mm floor and an optional handle; it is glazed
+inside and out with the candle holder's glaze shader, the bottom 4 mm left
+bare.
+
+**Price** (`MUG_PRICING` in `js/mug-config.js`, `js/mug-pricing.js`): the
+pendant's build-up, with
+
+- the mug's own hours: finishing 0.1 h, glazing 0.2 h (dipped), packing
+  0.1 h, ordering and file prep 0.15 h, print setup 0.1 h;
+- a kiln share that follows the size (`kilnShare`): a load holds 10 pieces
+  the size of a pendant (30 cm across and high), and smaller pieces share it
+  by the room they take, up to 80 small mugs;
+- a 20% margin, as the candle holder;
+- **the handle, a fixed $25** on the price (`handleExtra`): it is made
+  separately and attached by hand (`MUG_COPY.handle`). Both choices show
+  their price.
+
+That gives about $85 for the smallest cup (7 × 10 cm, no handle), $130 for
+the default with a handle, $180 at 15 × 15 cm, $255 at 18 × 20 cm and $485
+for the largest (25 × 30 cm, about 9 litres).
 
 ## Pricing (Muqarnas pendant)
 
