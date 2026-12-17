@@ -24,7 +24,7 @@ The site has four parts:
     (pattern 4 to 8, diameter, wall height and wall shape, printable by
     construction).
   - Wall pieces: `products/wall-pieces.html`, `js/wall-*.js`,
-    `data/wall-patterns.js` (pattern 3 to 24 by size, diameter, thickness;
+    `data/wall-patterns.js` (pattern 4 to 17, fewer on small pieces; diameter, height;
     glazed on the front only).
 - **Works** (`works.html`, `js/works-page.js`, `data/works.js`): one-of-a-kind
   art pieces made to commission, not sold as products.

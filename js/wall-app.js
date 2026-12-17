@@ -56,9 +56,9 @@ function fitFrequency() {
   $("freq-max").textContent = max;
   if (state.frequency > max) state.frequency = max;
   freq.value = state.frequency;
-  $("freq-note").textContent = state.diameter < L.diameterMm.max
+  $("freq-note").textContent = max < L.frequency.max
     ? `Up to ${max} loops at ${cm(state.diameter)} across; a larger piece takes more.`
-    : `Up to ${max} loops at the largest size.`;
+    : `Every pattern, ${L.frequency.min} to ${max}, at this size.`;
 }
 
 function renderSwatches(boxId, items, key) {
@@ -253,7 +253,7 @@ function renderBreakdown(pb) {
 function specs() {
   return [
     `Pattern of ${state.frequency} loops`,
-    `Ø ${cm(state.diameter)} × ${cm(state.thickness)} thick`,
+    `Ø ${cm(state.diameter)} × ${cm(state.thickness)} high`,
     state.clay.name,
     `${state.glaze.name} glaze, on the front`,
   ];

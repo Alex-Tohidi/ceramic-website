@@ -12,15 +12,15 @@ const build = (o = {}, opt) => buildWall({ frequency: 8, diameter: 250, thicknes
 const stats = (o) => build(o, { meshless: true }).stats;
 const price = (o = {}) => wallPrice(stats(o), CLAYS[0], GLAZES[1], WALL_PRICING).total;
 
-test("limits are the owner's: diameter 15 to 35 cm, thickness up to 5 cm", () => {
+test("limits are the owner's: pattern 4 to 17, diameter 15 to 35 cm, height up to 5 cm", () => {
   assert.deepEqual([L.diameterMm.min, L.diameterMm.max], [150, 350]);
   assert.equal(L.thicknessMm.max, 50);
   assert.ok(L.thicknessMm.min >= 10 && L.thicknessMm.min < L.thicknessMm.max);
-  assert.deepEqual([L.frequency.min, L.frequency.max], [3, 31]);
+  assert.deepEqual([L.frequency.min, L.frequency.max], [4, 17]);
 });
 
-test("every frequency 3 to 31 has its Rhino pattern: n loops through the centre, reaching radius 1", () => {
-  assert.deepEqual(WALL_FREQUENCIES, Array.from({ length: 29 }, (_, i) => i + 3));
+test("every frequency 4 to 17 has its Rhino pattern: n loops through the centre, reaching radius 1", () => {
+  assert.deepEqual(WALL_FREQUENCIES, Array.from({ length: 14 }, (_, i) => i + 4));
   for (const n of WALL_FREQUENCIES) {
     const loops = wallLoops(n);
     assert.equal(loops.length, n);
@@ -63,7 +63,7 @@ test("the mesh is sound: whole triangles, every attribute per vertex, the front 
 });
 
 test("the outside of the rim is the diameter chosen, and the piece is as thick as chosen", () => {
-  for (const [f, d, t] of [[3, 150, 15], [8, 250, 25], [24, 350, 50]]) {
+  for (const [f, d, t] of [[4, 150, 15], [8, 250, 25], [17, 350, 50]]) {
     const m = build({ frequency: f, diameter: d, thickness: t });
     let r = 0, top = 0;
     for (let i = 0; i < m.positions.length; i += 3) {

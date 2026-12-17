@@ -230,8 +230,8 @@ The wall piece designer (`js/wall-config.js`, `js/wall-geometry.js`,
 torus pattern as an openwork disc to hang on the wall. It is printed flat:
 every layer is the same plan, so nothing overhangs and every design prints.
 
-- **Pattern**, 3 up to 24: the owner's curves from `Flat patterns.3dm`
-  (Design files), kept in `data/wall-patterns.js`. In that file every
+- **Pattern**, 4 up to 17: the owner's curves from `Flat patterns.3dm`
+  (Design files), frequencies 4 to 17 kept in `data/wall-patterns.js`. In that file every
   frequency n is n copies of one curve turned about the centre, each a
   periodic cubic B-spline through n control points, so only those points are
   kept. The candle holder's patterns are the same curves. Each loop is a rib
@@ -239,13 +239,13 @@ every layer is the same plan, so nothing overhangs and every design prints.
   a solid hub; the top edges are rounded as a bead of clay is.
 - **Most loops for the size**: at least 35% of the face inside the rim stays
   open (`minOpenShare`), so a smaller piece offers fewer loops: up to 9 at
-  15 cm, 15 at 25 cm, 20 at 30 cm and 24 at 35 cm. The owner's frequency 17
+  15 cm, 13 at 20 cm, and all 17 from 24.5 cm up. The owner's frequency 17
   piece of about 30 cm is 42% open. The list is `WALL_MAX_FREQUENCY`; the
   tests print a new one if the geometry changes.
 - **Rim**: a 6 mm wall that follows the outermost loops, lobe by lobe, with
   the inward corners softened, as on the candle holder.
-- **Diameter**, 15 to 35 cm across the rim. **Thickness**, 1.5 to 5 cm from
-  the wall to the front (never thinner than the candle holder's 15 mm face).
+- **Diameter** (width), 15 to 35 cm across the rim. **Height**, 1.5 to 5 cm from
+  the wall to the glazed front (never thinner than the candle holder's 15 mm face).
 - **Glaze on the front only**: the tops of the loops, hub and rim, running
   2 mm down the sides. In the preview it breaks paler over the rounded edges
   and pools darker and glassier where loops cross.

@@ -12,10 +12,10 @@ export const WALL_LIMITS = {
   // number of loops in the pattern (the Kheper torus frequency). Smaller
   // pieces stop lower, so the face never closes up (see maxFrequency in
   // js/wall-geometry.js and minOpenShare below).
-  frequency: { min: 3, max: 31, default: 8 },
+  frequency: { min: 4, max: 17, default: 8 },
   // across the outside of the rim
   diameterMm: { min: 150, max: 350, step: 5, default: 250 },
-  // from the wall to the glazed front: the height of the print.
+  // height: from the wall to the glazed front, the height of the print.
   // Never under 1.5 cm: the depth of the candle holder's face, the least
   // that hangs without flexing and shows the pattern's shadows.
   thicknessMm: { min: 15, max: 50, step: 1, default: 25 },
@@ -26,7 +26,7 @@ export const WALL_LIMITS = {
 // maxFrequency() in js/wall-geometry.js; tests/wall.test.mjs checks that this
 // list still matches it, so after changing the geometry, run the tests and
 // copy in the list they print.
-export const WALL_MAX_FREQUENCY = [9,10,10,10,11,11,12,12,12,13,13,13,14,14,15,15,15,16,16,17,17,17,18,18,18,19,19,20,20,20,21,21,21,22,22,23,23,23,24,24,24];
+export const WALL_MAX_FREQUENCY = [9,10,10,10,11,11,12,12,12,13,13,13,14,14,15,15,15,16,16,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17];
 
 /** The highest frequency offered at this diameter. */
 export function wallMaxFrequency(diameterMm) {
