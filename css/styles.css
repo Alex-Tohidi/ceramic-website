@@ -596,11 +596,6 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
 #supports .mode-btn svg { width: 34px; color: var(--muted); }
 #supports .mode-btn[aria-checked="true"] svg { color: var(--ink); }
 
-.ff-physics summary { cursor: pointer; font-weight: 500; display: flex; align-items: baseline; gap: 10px; list-style: none; }
-.ff-physics summary::-webkit-details-marker { display: none; }
-.ff-physics summary::after { content: "+"; margin-left: auto; color: var(--muted); font-family: var(--font-label); }
-.ff-physics[open] summary::after { content: "–"; }
-.ff-physics[open] summary { margin-bottom: 12px; }
 .ff-row { display: flex; justify-content: space-between; font-size: 14px; margin-top: 12px; }
 .ff-row output { color: var(--muted); font-family: var(--font-label); font-variant-numeric: tabular-nums; }
 
@@ -769,3 +764,20 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
   .gh-readout { grid-template-columns: 1fr 1fr; }
   .gh-readout div:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
+
+/* Under-construction note (Frequency Flower, Woven vessel) */
+.build-note { margin: 22px 0 28px; padding: 20px 22px 18px; border: 1px solid var(--ink); border-left-width: 4px; background: var(--surface); }
+.build-note .label { margin: 0 0 8px; color: var(--ink); letter-spacing: .18em; }
+.build-note .label::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; background: var(--ink); vertical-align: 1px; animation: build-pulse 2.4s ease-in-out infinite; }
+.build-note h2 { margin: 0 0 10px; font-size: calc(30px * var(--display-scale, 1)); line-height: 1.05; }
+.build-note p { margin: 0 0 14px; }
+.build-note .btn { margin-top: 4px; }
+.build-note .small { margin: 12px 0 0; }
+.build-code { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 16px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.build-code .label { margin: 0; color: var(--muted); }
+.build-code .label::before { display: none; }
+.build-no { font-family: var(--font-label); font-size: 17px; letter-spacing: .08em; font-weight: 600; }
+.build-code .link-btn { margin-left: auto; }
+@keyframes build-pulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .build-note .label::before { animation: none; } }
+.build-note-wide { max-width: 640px; }

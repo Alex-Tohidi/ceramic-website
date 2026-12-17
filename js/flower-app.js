@@ -14,8 +14,6 @@ const DIA = { min: 200, max: 400, step: 10, default: 300 };
 const SUPPORT_NOTES = {
   centre: "A single cord at the middle",
   petals: "A small disc under the centre ring",
-  rim3: "Three cords at the edge",
-  rim6: "Six cords at the edge",
 };
 const C_UP = new THREE.Color("#e3a15a");
 const C_DOWN = new THREE.Color("#6f9be8");
@@ -38,22 +36,24 @@ const freq = $("freq");
 Object.assign(freq, { min: FREQ.min, max: FREQ.max, step: 1, value: state.n });
 $("freq-min").textContent = FREQ.min;
 $("freq-max").textContent = FREQ.max;
+// the sheet is rebuilt as the slider moves, once per frame at most
+let pending = 0;
+function rebuildSoon() {
+  if (pending) return;
+  pending = requestAnimationFrame(() => { pending = 0; rebuild(); });
+}
 freq.addEventListener("input", () => {
   state.n = +freq.value;
-  $("freq-out").textContent = `${state.n} petals`;
-  drawPlan();
-});
-freq.addEventListener("change", () => {
   state.fold = defaultSymmetry(state.n);
-  rebuild();
+  $("freq-out").textContent = `${state.n} petals`;
+  rebuildSoon();
 });
 
 const dia = $("dia");
 Object.assign(dia, { min: DIA.min, max: DIA.max, step: DIA.step, value: state.dia });
 $("dia-min").textContent = cm(DIA.min);
 $("dia-max").textContent = cm(DIA.max);
-dia.addEventListener("input", () => { $("dia-out").textContent = cm(+dia.value); });
-dia.addEventListener("change", () => { state.dia = +dia.value; rebuild(); });
+dia.addEventListener("input", () => { state.dia = +dia.value; $("dia-out").textContent = cm(state.dia); rebuildSoon(); });
 
 function radioButtons(box, items, isOn, onPick, render) {
   box.innerHTML = "";
@@ -81,11 +81,7 @@ function renderSupports() {
   });
 }
 function supportIcon(k) {
-  const dots = k === "centre" ? [[20, 20]] : k === "petals" ? [[20, 20], [24, 20], [16, 20], [20, 24], [20, 16]]
-    : Array.from({ length: k === "rim3" ? 3 : 6 }, (_, i) => {
-      const a = -Math.PI / 2 + (i * 2 * Math.PI) / (k === "rim3" ? 3 : 6);
-      return [20 + 15 * Math.cos(a), 20 + 15 * Math.sin(a)];
-    });
+  const dots = k === "centre" ? [[20, 20]] : [[20, 20], [24, 20], [16, 20], [20, 24], [20, 16]];
   return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-opacity=".45"/>${dots.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="currentColor"/>`).join("")}</svg>`;
 }
 function renderFolds() {
@@ -144,6 +140,11 @@ $("copy").addEventListener("click", async (e) => {
   setTimeout(() => { b.textContent = "Copy the folded points for Rhino"; }, 2200);
 });
 
+/** The design number the visitor quotes when they get in touch. */
+function designNumber() {
+  return ["FF", `F${state.n}`, `D${state.dia / 10}`, state.support === "centre" ? "C" : "R", state.fold === 1 ? "FREE" : `${state.fold}X`, state.clay.id === "porcelain" ? "POR" : "TER"].join("-");
+}
+
 function summary() {
   const items = [
     `Frequency ${state.n}`,
@@ -152,10 +153,19 @@ function summary() {
     state.fold === 1 ? "free fold" : `${state.fold}-fold`,
     state.clay.name,
   ];
+  const code = designNumber();
   $("summary").innerHTML = items.map((s) => `<li>${s}</li>`).join("");
-  const body = `Hello,\n\nI'd like to ask about a Frequency Flower:\n\n${items.map((s) => `- ${s}`).join("\n")}\n\n`;
-  $("ask").href = `mailto:alex.tohidi@outlook.com?subject=${encodeURIComponent(`Frequency Flower, frequency ${state.n}`)}&body=${encodeURIComponent(body)}`;
+  $("design-no").textContent = code;
+  const body = `Hello,\n\nI'd like to talk about a Frequency Flower.\n\nDesign number: ${code}\n${items.map((s) => `- ${s}`).join("\n")}\n\nWhat I have in mind:\n\n`;
+  $("ask").href = `mailto:alex.tohidi@outlook.com?subject=${encodeURIComponent(`Frequency Flower ${code}`)}&body=${encodeURIComponent(body)}`;
 }
+
+$("copy-no").addEventListener("click", async (e) => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(designNumber()); b.textContent = "Copied"; }
+  catch { b.textContent = "Select it to copy"; }
+  setTimeout(() => { b.textContent = "Copy"; }, 2000);
+});
 
 // ---------------------------------------------------------- flat plan (SVG)
 // The loops of the torus pattern are drawn as the two families of spirals
@@ -239,7 +249,7 @@ function setView(v) {
   const R = state.dia / 2;
   controls.reset();
   camera.up.set(0, 0, 1);
-  const target = new THREE.Vector3(0, 0, state.support.startsWith("rim") ? -R * 0.15 : -R * 0.45);
+  const target = new THREE.Vector3(0, 0, -R * 0.45);
   // step back on narrow (portrait) screens so the whole sheet fits
   const f = Math.max(1, 1.1 / (camera.aspect || 1));
   if (v === "plan") { camera.up.set(0, 1, 0); camera.position.set(0, 0.001, R * 4.6 * f); }
@@ -274,8 +284,10 @@ function rebuild() {
   buildPlanGhost();
   drawPins();
   paintLines(true);
-  setView(state.view);
+  // keep the visitor's own view while the frequency changes; a new size reframes
+  if (framedDia !== state.dia) { framedDia = state.dia; setView(state.view); }
 }
+let framedDia = 0;
 
 // the flat pattern, faint, at the height the sheet hangs from
 function buildPlanGhost() {

@@ -64,6 +64,19 @@
         <h1>Frequency Flower</h1>
         <p class="panel-lede">The pattern of the Muqarnas pendant, laid flat and cut from a sheet. Every line is a hinge. Hold it up and gravity folds the petals into a form of their own.</p>
 
+        <aside class="build-note" aria-labelledby="build-note-title">
+          <p class="label">Under construction</p>
+          <h2 id="build-note-title">Not ready to order online yet</h2>
+          <p>This part of the website is still being built and will be updated soon. If you like a design, get in touch with its design number and let's talk about what you need.</p>
+          <div class="build-code">
+            <span class="label">Design number</span>
+            <output id="design-no" class="build-no"></output>
+            <button type="button" class="link-btn" id="copy-no">Copy</button>
+          </div>
+          <a class="btn" id="ask" href="mailto:alex.tohidi@outlook.com">Get in touch about this design</a>
+          <p class="small muted">Email <a href="mailto:alex.tohidi@outlook.com">alex.tohidi@outlook.com</a>. Your email opens with the design number and settings filled in.</p>
+        </aside>
+
         <fieldset class="group">
           <legend>
             <span class="step">01</span> Frequency
@@ -98,13 +111,8 @@
           <p class="legend-note" id="fold-note"></p>
         </fieldset>
 
-        <fieldset class="group">
-          <legend><span class="step">05</span> Clay</legend>
-          <div class="swatches" id="clays" role="radiogroup" aria-label="Clay"></div>
-        </fieldset>
-
-        <details class="group ff-physics">
-          <summary><span class="step">06</span> Sheet and gravity</summary>
+        <fieldset class="group ff-physics">
+          <legend><span class="step">05</span> Sheet and gravity</legend>
           <label class="ff-row" for="grav"><span>Gravity</span><output id="grav-out"></output></label>
           <input type="range" id="grav" min="0" max="100" step="1" value="60" />
           <label class="ff-row" for="hinge"><span>Hinge stiffness</span><output id="hinge-out"></output></label>
@@ -113,18 +121,17 @@
           <label class="ff-row" for="edge"><span>Panel stiffness</span><output id="edge-out"></output></label>
           <input type="range" id="edge" min="10" max="100" step="1" value="100" />
           <p class="legend-note">100 keeps every triangle rigid. Lower values let the sheet stretch like fabric.</p>
-        </details>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span class="step">06</span> Clay</legend>
+          <div class="swatches" id="clays" role="radiogroup" aria-label="Clay"></div>
+        </fieldset>
 
         <div class="ff-card">
-          <div class="price-row">
-            <div>
-              <div class="price">On request</div>
-              <div class="price-sub">Made to order from your folded design</div>
-            </div>
-            <a class="btn" id="ask" href="mailto:alex.tohidi@outlook.com">Ask about this design</a>
-          </div>
+          <div class="price">On request</div>
+          <div class="price-sub">Made to order once this product is ready. Your design so far:</div>
           <ul class="summary" id="summary"></ul>
-          <p class="small muted">The email opens with your frequency, size, hanging and clay filled in.</p>
           <button type="button" class="link-btn" id="copy">Copy the folded points for Rhino</button>
           <p class="small muted">Copies every point as {x, y, z}, in mm. Paste into a Grasshopper panel to rebuild the shape.</p>
         </div>

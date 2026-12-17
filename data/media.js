@@ -149,6 +149,7 @@ export const PRODUCT_MEDIA = {
         "title": "Frequency Flower",
         "caption": "Frequency 18, hung from the centre and folded by gravity in the browser",
         "alt": "Frequency Flower: Frequency 18, hung from the centre and folded by gravity in the browser",
+        "check": true,
         "lead": true
       }
     ],

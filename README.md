@@ -315,5 +315,11 @@ fold rhythm and the clay, and the sheet folds live.
   stretchy panels, hinge stiffness, gravity), plus tethers that stop the
   many small triangles from stretching. Fold rhythms are the divisors of n:
   n-fold would lock the sheet flat.
-- No price yet: the page shows "On request" and an email button with the
-  design filled in. "Copy the folded points for Rhino" copies the vertices.
+- Hanging: from the centre point, or from the ring of centre triangles.
+  Frequency and diameter redraw the sheet live as the slider moves.
+- Not for sale online yet: a large "Under construction" note at the top of
+  the options shows a design number (for example `FF-F12-D30-C-3X-POR`:
+  frequency, diameter in cm, C centre point or R centre ring, fold rhythm,
+  clay) and an email button with the design filled in. The Woven vessel page
+  has the same note with design number `WV-01`. Remove the notes (the
+  `build-note` blocks) once the products can be ordered. "Copy the folded points for Rhino" copies the vertices.

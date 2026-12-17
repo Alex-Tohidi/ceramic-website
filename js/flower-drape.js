@@ -124,8 +124,6 @@ export function defaultSymmetry(n) {
 export const SUPPORTS = {
   centre: "From the centre point",
   petals: "From the ring of centre triangles",
-  rim3: "Three points on the rim",
-  rim6: "Six points on the rim",
 };
 
 /**
@@ -154,10 +152,6 @@ export class Drape {
     this.support = kind;
     const pinned = new Set();
     if (kind === "petals") { pinned.add(0); for (let j = 0; j < M.n; j++) pinned.add(M.idx(1, j)); }
-    else if (kind === "rim3" || kind === "rim6") {
-      const c = kind === "rim3" ? 3 : 6;
-      for (let m = 0; m < c; m++) pinned.add(M.rim[Math.round((m * M.n) / c) % M.n]);
-    }
     else pinned.add(0);
     this.pinned = pinned;
     this.W = Float64Array.from(this.invMass, (w, i) => (pinned.has(i) ? 0 : w));
@@ -182,12 +176,11 @@ export class Drape {
   drop() {
     const { V, R } = this.M, W = this.W, P = this.P;
     const m = this.fold >= 2 ? this.fold : 3;
-    const hang = this.support.startsWith("rim");
     V.forEach((v, i) => {
       let z = 0;
       if (W[i]) {
         const r = Math.hypot(v[0], v[1]), th = Math.atan2(v[1], v[0]);
-        z = (hang ? -0.02 * (R - r) : -0.01 * r) + 0.012 * r * Math.cos(m * th) + (this.fold < 2 ? 0.004 * R * Math.sin(i * 12.9898) : 0);
+        z = -0.01 * r + 0.012 * r * Math.cos(m * th) + (this.fold < 2 ? 0.004 * R * Math.sin(i * 12.9898) : 0);
       }
       P[3 * i] = v[0]; P[3 * i + 1] = v[1]; P[3 * i + 2] = z;
     });

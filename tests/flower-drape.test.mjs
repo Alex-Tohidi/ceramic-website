@@ -33,7 +33,7 @@ test("fold rhythms are the divisors of the frequency", () => {
 });
 
 test("gravity folds the sheet down without tearing it", () => {
-  for (const [n, support] of [[12, "centre"], [17, "rim3"], [24, "petals"]]) {
+  for (const [n, support] of [[12, "centre"], [17, "centre"], [24, "petals"]]) {
     const d = new Drape(n, 150, support);
     for (let i = 0; i < 200; i++) d.step();
     const s = d.stats();
