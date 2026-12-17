@@ -54,6 +54,12 @@ export const PRODUCTS = [
     cover: "media/products/wall-pieces/alter-8-cover.jpg",
     coverAlt: "Alter 8, a green openwork wall hanger in front of its pattern drawn in light",
   },
+  {
+    id: "mugs",
+    name: "Mugs",
+    href: "products/mugs.html",
+    tagline: "A printed clay mug whose wall follows a sine wave. Set the width, height, wave and multiplier, then the clay and glaze.",
+  },
 ];
 
 // attach each product's photos and clips from its media folder

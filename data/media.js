@@ -141,6 +141,43 @@ export const PRODUCT_MEDIA = {
     ],
     "cover": "media/products/candle-holder/DSCF6219.jpg"
   },
+  "mugs": {
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/products/mugs/001.jpg",
+        "title": "Two cups",
+        "caption": "Two turquoise cups, one flared and one bellied, glazed inside and out",
+        "alt": "Two cups: Two turquoise cups, one flared and one bellied, glazed inside and out",
+        "check": true
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/mugs/002.jpg",
+        "title": "Turquoise cup",
+        "caption": "A tall cup with a gentle wave, turquoise glaze over speckled clay",
+        "alt": "Turquoise cup: A tall cup with a gentle wave, turquoise glaze over speckled clay",
+        "check": true
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/mugs/003.jpg",
+        "title": "Before glazing",
+        "caption": "A straight cup, fired bare, its printed layers showing",
+        "alt": "Before glazing: A straight cup, fired bare, its printed layers showing",
+        "check": true
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/mugs/004.jpg",
+        "title": "Sine wave forms",
+        "caption": "Printed forms with one and two bulges, in a purple glaze",
+        "alt": "Sine wave forms: Printed forms with one and two bulges, in a purple glaze",
+        "check": true
+      }
+    ],
+    "cover": "media/products/mugs/001.jpg"
+  },
   "pendant-light-muqarnas": {
     "items": [
       {
