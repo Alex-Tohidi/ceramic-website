@@ -647,3 +647,75 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
   .lead-wide .work:first-child { grid-column: auto; }
   .lead-wide .work:first-child .work-media { aspect-ratio: 4 / 5; }
 }
+
+/* mugs: Grasshopper-style number sliders. Each is a slider as it sits on the
+   Grasshopper canvas: its name in a block on the left, a groove with a grip
+   that carries the value, and the little output nub on the right edge where a
+   wire would leave. Drawn in the Kiln tokens, square, monochrome. */
+.gh-default {
+  margin-left: auto; border: 1px solid var(--line); background: none; color: var(--muted);
+  font: 500 var(--label-size)/1 var(--font-label); letter-spacing: var(--label-track); text-transform: uppercase;
+  padding: 6px 10px; cursor: pointer;
+}
+.gh-default:hover, .gh-default:focus-visible { color: var(--ink); border-color: var(--ink); }
+.gh-default[data-at-default="true"] { opacity: 0.45; }
+.gh-panel { display: grid; gap: 10px; padding-right: 6px; }
+.gh-slider {
+  position: relative; display: grid; grid-template-columns: 108px 1fr; height: 38px;
+  border: 1px solid var(--line); background: var(--surface);
+  transition: border-color 0.15s;
+}
+.gh-slider:hover { border-color: color-mix(in srgb, var(--ink) 40%, var(--line)); }
+.gh-slider:focus-within { border-color: var(--ink); }
+.gh-name {
+  display: flex; align-items: center; padding: 0 10px; border-right: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  font: 500 var(--label-size)/1.15 var(--font-label); letter-spacing: var(--label-track); text-transform: uppercase;
+  color: var(--ink); cursor: ew-resize;
+}
+.gh-rail { position: relative; margin: 0 16px 0 14px; }
+.gh-rail::before { /* the groove, with a tick every tenth of the range */
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 7px; transform: translateY(-50%);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background:
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 10%) 0 0 / 100% 100% no-repeat;
+}
+.gh-grip {
+  position: absolute; top: 50%; left: var(--p, 50%); width: 8px; height: 18px;
+  transform: translate(-50%, -50%); background: var(--ink); pointer-events: none;
+  transition: transform 0.12s;
+}
+.gh-slider:active .gh-grip, .gh-slider:focus-within .gh-grip { transform: translate(-50%, -50%) scaleY(1.15); }
+.gh-val {
+  position: absolute; top: 50%; left: var(--p, 50%); transform: translate(9px, -50%);
+  padding: 1px 5px; background: var(--surface); color: var(--ink); white-space: nowrap; pointer-events: none;
+  font: 500 12px/1.3 var(--font-label); font-variant-numeric: tabular-nums;
+}
+.gh-val small { color: var(--muted); font-size: 10px; margin-left: 2px; }
+.gh-slider[data-flip="true"] .gh-val { transform: translate(calc(-100% - 9px), -50%); }
+.gh-rail input[type="range"] {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize;
+  -webkit-appearance: none; appearance: none;
+}
+.gh-rail input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 8px; height: 30px; }
+.gh-rail input[type="range"]::-moz-range-thumb { width: 8px; height: 30px; border: 0; }
+.gh-nub {
+  position: absolute; right: -6px; top: 50%; width: 11px; height: 11px; transform: translateY(-50%);
+  border: 1px solid var(--muted); border-radius: 50%; background: var(--bg); pointer-events: none;
+}
+.gh-slider:focus-within .gh-nub { border-color: var(--ink); background: var(--ink); }
+.gh-readout {
+  display: grid; grid-template-columns: repeat(4, 1fr); margin: 14px 0 0;
+  border: 1px solid var(--line); border-left: 0;
+}
+.gh-readout div { padding: 8px 10px; border-left: 1px solid var(--line); min-width: 0; }
+.gh-readout dt { color: var(--muted); font: 500 10px/1.2 var(--font-label); letter-spacing: var(--label-track); text-transform: uppercase; }
+.gh-readout dd { margin: 4px 0 0; font: 500 14px/1.2 var(--font-label); font-variant-numeric: tabular-nums; }
+.legend-note.warn { color: var(--ink); }
+.care-note { margin-top: 16px; padding: 12px 14px; border-left: 2px solid var(--ink); background: var(--surface); }
+.care-note p { margin: 6px 0 0; font-size: 14px; }
+@media (max-width: 560px) {
+  .gh-readout { grid-template-columns: 1fr 1fr; }
+  .gh-readout div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .gh-slider { grid-template-columns: 84px 1fr; height: 44px; }
+}

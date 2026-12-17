@@ -8,8 +8,8 @@ The studio site has two halves:
   with its own configurator, live price and its own photographs and films,
   shown under the configurator. Now: the Pendant light Muqarnas
   (`products/pendant-light-muqarnas.html`), Babel in Bloom
-  (`products/babel-in-bloom.html`) and the Candle holder
-  (`products/candle-holder.html`). Add a product by adding an entry there.
+  (`products/babel-in-bloom.html`), the Candle holder
+  (`products/candle-holder.html`) and Mugs (`products/mugs.html`). Add a product by adding an entry there.
 - **Works** (`works.html`, `data/works.js`): one-of-a-kind art pieces, made to
   commission and not sold as products. Slots are placeholders until photographs
   are added.
@@ -42,6 +42,7 @@ and the site follows; no code to edit.
 | `media/products/babel-in-bloom/` | Under the Babel in Bloom configurator, and its home page card |
 | `media/products/candle-holder/` | The Candle holder page, and its home page card |
 | `media/products/wall-pieces/` | The Wall pieces page, and its home page card |
+| `media/products/mugs/` | Under the Mugs designer, and its home page card |
 | `media/works/` | The Works page (one-of-a-kind pieces), first four on the home page |
 | `media/works/<collection>/` | A collection under the pieces on the Works page (3D printed vessels, Woven vessels, Handmade ceramics): its photos, and `about.txt` like an architecture project. `media/works/order.txt` sets their order |
 | `media/architecture/<project>/` | One project on the Architecture page each: its photos and clips, and `about.txt` (first line the name, second line a subtitle, then the text, with a blank line between paragraphs) |
@@ -221,6 +222,38 @@ holder's own hours (finishing 0.25 h, glazing 0.5 h, packing 0.25 h,
 ordering 0.5 h, print setup 0.25 h), no cord or bulb, 24 pieces sharing a
 kiln load and a 20% margin (the pendant's is 35%). Clay and print time come from the volume of the shape. Change the
 hours in `CANDLE_PRICING` in `js/candle-config.js`.
+
+## Mugs
+
+The mug designer (`products/mugs.html`, `js/mug-config.js`,
+`js/mug-geometry.js`, `js/mug-pricing.js`, `js/mug-app.js`) follows the
+Grasshopper definition `Design files/testmug.gh`. There, each 1 mm layer is a
+circle of radius `155 × Linear(Sine(t))`, t running from 0 at the foot to 1
+at the rim, where Sine and Linear are its two graph mappers. Their grips, as
+saved in the script, are in `MUG_GRAPHS`.
+
+The four sliders, drawn like Grasshopper number sliders:
+
+- **Width**, 7 to 13 cm: the widest point, outside. It replaces the script's
+  155 base radius.
+- **Height**, 6 to 13 cm (the script's Height slider).
+- **Sine wave**: how many bulges the sine graph makes up the wall. 1.00 is the
+  graph as saved (crest at mid-height).
+- **Multiplier**: the slope of the linear graph (A in `A·x + B`). 0 is a
+  straight cylinder; higher makes the bulge deeper.
+
+**Default** sets all four back to the script's values (11 cm wide, 9 cm high,
+1.00, 1.153); a double click on a slider's name resets that one. Under the
+sliders: what it holds (filled to 1 cm under the rim), the rim and foot, and
+the steepest lean of the wall, with a warning past 45° (`maxOverhangDeg`).
+The washing note is `MUG_COPY.care`.
+
+The mug has a 4 mm wall, a 6 mm floor and an optional pulled handle; it is
+glazed inside and out with the candle holder's glaze shader, the bottom 4 mm
+left bare. The price is the pendant's build-up with the mug's own hours
+(finishing 0.2 h, handle 0.25 h, glazing 0.4 h, packing 0.2 h, ordering 0.3 h,
+print setup 0.2 h), 30 mugs sharing a kiln load and a 20% margin. Change them
+in `MUG_PRICING` in `js/mug-config.js`.
 
 ## Pricing (Muqarnas pendant)
 

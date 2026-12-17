@@ -1,0 +1,4 @@
+# Mugs: photos and short clips of the mugs, shown under the designer.
+# One line per file, in the order to show them: file name | title | caption
+# A caption starting with "?" shows in red until you check it and delete the "?".
+# cover.jpg (optional) is the home page card and the first, larger picture.

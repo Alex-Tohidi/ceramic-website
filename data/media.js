@@ -141,6 +141,10 @@ export const PRODUCT_MEDIA = {
     ],
     "cover": "media/products/candle-holder/DSCF6219.jpg"
   },
+  "mugs": {
+    "items": [],
+    "cover": null
+  },
   "pendant-light-muqarnas": {
     "items": [
       {
