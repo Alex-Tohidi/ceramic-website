@@ -3,7 +3,7 @@
 // js/flower-drape.js; this file is the 3D view, the flat plan and the controls.
 
 import * as THREE from "three";
-import { TrackballControls } from "three/addons/controls/TrackballControls.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Drape, FREQ, SUPPORTS, symmetryOptions, defaultSymmetry, dihedral } from "./flower-drape.js";
 import { CLAYS } from "./config.js";
 import "./site.js";
@@ -230,8 +230,13 @@ try {
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(32, 1, 1, 20000);
   camera.up.set(0, 0, 1);
-  controls = new TrackballControls(camera, renderer.domElement);
-  Object.assign(controls, { rotateSpeed: 3, zoomSpeed: 1.1, panSpeed: 0.7, dynamicDampingFactor: 0.15 });
+  // as on the other product pages: turn and zoom only, no panning, so the
+  // piece always stays in the middle of the view
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.enablePan = false;
+  controls.minPolarAngle = 0; // straight down from above
+  controls.maxPolarAngle = Math.PI; // and straight up from below
   scene.add(new THREE.HemisphereLight(0xfff6ea, 0x3a3026, 1.1));
   const key = new THREE.DirectionalLight(0xfff1e0, 2.2);
   key.position.set(300, -260, 520);
@@ -247,16 +252,15 @@ function setView(v) {
   for (const b of document.querySelectorAll(".view-btn")) b.setAttribute("aria-pressed", String(b.dataset.view === v));
   if (!camera) return;
   const R = state.dia / 2;
-  controls.reset();
-  camera.up.set(0, 0, 1);
   const target = new THREE.Vector3(0, 0, -R * 0.45);
   // step back on narrow (portrait) screens so the whole sheet fits
   const f = Math.max(1, 1.1 / (camera.aspect || 1));
-  if (v === "plan") { camera.up.set(0, 1, 0); camera.position.set(0, 0.001, R * 4.6 * f); }
+  if (v === "plan") camera.position.set(0, -0.001 * R, R * 4.6 * f);
   else if (v === "below") camera.position.set(R * 0.9 * f, -R * 1.1 * f, -R * 3.6 * f);
   else camera.position.set(R * 2.4 * f, -R * 2.9 * f, R * 0.9 * f);
   controls.target.copy(target);
-  if (v === "plan") camera.position.add(new THREE.Vector3(target.x, target.y, 0));
+  controls.minDistance = R * 1.6;
+  controls.maxDistance = R * 12;
   camera.lookAt(target);
   controls.update();
 }
@@ -365,7 +369,6 @@ function resize() {
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
-  controls.handleResize();
 }
 new ResizeObserver(resize).observe(viewer);
 
