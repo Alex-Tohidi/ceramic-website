@@ -13,6 +13,13 @@ export const PRODUCT_MEDIA = {
       },
       {
         "kind": "photo",
+        "image": "media/products/babel-in-bloom/babel-in-bloom-unlit.jpg",
+        "title": "Unlit",
+        "caption": "The geometry without the light",
+        "alt": "Unlit: The geometry without the light"
+      },
+      {
+        "kind": "photo",
         "image": "media/products/babel-in-bloom/babel-in-bloom-from-above.jpg",
         "title": "From above",
         "caption": "The plan: circles of the torus, one per level",
