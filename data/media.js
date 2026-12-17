@@ -23,8 +23,7 @@ export const PRODUCT_MEDIA = {
         "image": "media/products/babel-in-bloom/babel-in-bloom-lit.jpg",
         "title": "Lit from inside",
         "caption": "The light in the base glows through every arch",
-        "alt": "Lit from inside: The light in the base glows through every arch",
-        "check": true
+        "alt": "Lit from inside: The light in the base glows through every arch"
       },
       {
         "kind": "clip",
