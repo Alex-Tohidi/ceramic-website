@@ -31,8 +31,8 @@ export const MUG_LIMITS = {
   heightMm: { min: 100, max: 300, step: 1, default: 100 }, // foot to rim
   multiplier: { min: 0, max: 3, step: 0.01, default: Math.round(MUG_GRAPHS.linear.A * 100) / 100 },
   // the sine graph's grips stay inside its 0..1 square, at least this far
-  // apart across (a closer pair makes ribs too fine to print)
-  sineMinGap: 0.08,
+  // apart across: 0.04 is 12 waves from foot to rim
+  sineMinGap: 0.04,
 };
 
 export const MUG_GEOMETRY = {
@@ -40,7 +40,9 @@ export const MUG_GEOMETRY = {
   baseMm: 6, // floor thickness
   footBareMm: 4, // unglazed band at the foot, so it can stand in the kiln
   headroomMm: 10, // filled to this far under the rim, for the capacity
-  maxOverhangDeg: 45, // steeper than this from upright and the clay may sag
+  // The wall never leans more than this from upright (the owner's limit, 40
+  // to 50 degrees): the depth is held back until it does not.
+  maxOverhangDeg: 45,
   // the handle: a flat strap, made separately and joined by hand after
   // printing. Sizes are for a mug 10 cm high; it grows with taller pieces.
   handle: { widthMm: 13, thickMm: 8, top: 0.78, bottom: 0.3, reachMm: 26, growsFromMm: 100, maxScale: 2.2 },

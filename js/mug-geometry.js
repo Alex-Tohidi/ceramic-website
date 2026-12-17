@@ -43,6 +43,32 @@ export function profile(p, Gr, G) {
   return { radius, scale: k };
 }
 
+/** The steepest lean of the wall from upright, either way, in degrees. */
+export function steepestDeg(p, Gr, G) {
+  const prof = profile(p, Gr, G), N = 400, H = p.height;
+  let steep = 0;
+  for (let i = 0; i < N; i++) {
+    const dr = prof.radius((H * (i + 1)) / N) - prof.radius((H * i) / N);
+    steep = Math.max(steep, Math.abs(Math.atan2(dr, H / N)));
+  }
+  return (steep * 180) / Math.PI;
+}
+
+/**
+ * The deepest wave that still prints: the largest multiplier, up to the one
+ * asked for, whose wall leans no more than G.maxOverhangDeg. The lean only
+ * grows with the multiplier, so a bisection finds it.
+ */
+export function printableDepth(p, Gr, G) {
+  if (steepestDeg(p, Gr, G) <= G.maxOverhangDeg) return p.multiplier;
+  let lo = 0, hi = p.multiplier;
+  for (let i = 0; i < 24; i++) {
+    const mid = (lo + hi) / 2;
+    if (steepestDeg({ ...p, multiplier: mid }, Gr, G) <= G.maxOverhangDeg) lo = mid; else hi = mid;
+  }
+  return lo;
+}
+
 // Points along the centre line, with the unit normal pointing outwards.
 function centreLine(p, prof, from, n) {
   const H = p.height, out = [];
@@ -63,7 +89,7 @@ function section(p, prof, G) {
   const r0 = prof.radius(0) + h;
   const N = 8;
   for (let k = 0; k <= N; k++) pts.push([(r0 * k) / N, 0, 0]); // underneath
-  const n = Math.max(40, Math.ceil(H / 1.5));
+  const n = Math.max(80, Math.ceil(H / 0.75));
   for (const c of centreLine(p, prof, 0, n).slice(1)) { // outside, up
     const z = Math.max(0, c.z + c.nz * h);
     pts.push([c.r + c.nr * h, z, z > G.footBareMm ? 1 : 0]);
@@ -170,8 +196,8 @@ export function mugStats(p, prof, G, handle = null) {
     if (zm > G.footBareMm) outside += TAU * (rm + h) * ds;
     if (zm > B) inside += TAU * (rm - h) * ds;
     if (zm > B && zm < H - G.headroomMm) capacity += Math.PI * (rm - h) ** 2 * (z1 - z0);
-    // printed foot up: an overhang is the wall leaning outwards
-    steepest = Math.max(steepest, (Math.atan2(r1 - r0, z1 - z0) * 180) / Math.PI);
+    // the lean from upright, outwards or inwards
+    steepest = Math.max(steepest, Math.abs((Math.atan2(r1 - r0, z1 - z0) * 180) / Math.PI));
     maxR = Math.max(maxR, r0 + h, r1 + h);
   }
   const floor = Math.PI * (prof.radius(B) - h) ** 2;

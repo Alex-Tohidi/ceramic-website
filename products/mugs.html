@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mugs · A.T. 3D Earth</title>
-  <meta name="description" content="Design a 3D-printed ceramic mug: set its width, height and the sine wave of its wall, choose the clay and glaze, and see the price." />
+  <meta name="description" content="Design a 3D-printed ceramic mug: set its width, height and the wave of its wall, choose the clay and glaze, and see the price." />
   <link rel="icon" type="image/png" sizes="32x32" href="../brand/logo/favicon-32.png" />
   <link rel="apple-touch-icon" href="../brand/logo/apple-touch-icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,7 +50,7 @@
 
       <section class="panel" aria-label="Options">
         <h1>Mugs</h1>
-        <p class="panel-lede">A cup printed in clay, one millimetre layer at a time. Its wall follows a sine wave that you draw yourself. Made to order.</p>
+        <p class="panel-lede">A cup printed in clay, one millimetre layer at a time. Its wall follows a wave that you draw yourself. Made to order.</p>
 
         <fieldset class="group">
           <legend>
@@ -72,11 +72,11 @@
 
         <fieldset class="group">
           <legend>
-            <span class="step">03</span> Sine wave
+            <span class="step">03</span> Wave
             <output id="sine-out" class="value"></output>
           </legend>
           <div class="graph" id="graph">
-            <svg id="graph-svg" viewBox="0 0 300 200" role="img" aria-label="The sine wave of the wall, from the foot on the left to the rim on the right">
+            <svg id="graph-svg" viewBox="0 0 300 200" role="img" aria-label="The wave of the wall, from the foot on the left to the rim on the right">
               <g id="graph-grid"></g>
               <path id="graph-fill" />
               <path id="graph-curve" />
@@ -92,10 +92,10 @@
 
         <fieldset class="group">
           <legend>
-            <span class="step">04</span> Wave depth
+            <span class="step">04</span> Depth
             <output id="m-out" class="value"></output>
           </legend>
-          <input type="range" id="multiplier" aria-label="Wave depth" />
+          <input type="range" id="multiplier" aria-label="Depth of the wave" />
           <div class="range-ends"><span>straight wall</span><span>how far the wave moves the wall</span><span>deepest</span></div>
           <dl class="gh-readout" id="readout" aria-live="polite"></dl>
           <p class="legend-note" id="printable"></p>

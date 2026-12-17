@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildMug, graphValue, profile, bulges } from "../js/mug-geometry.js";
+import { buildMug, graphValue, profile, bulges, printableDepth, steepestDeg } from "../js/mug-geometry.js";
 import { mugPrice, piecesPerLoad, roundPrice } from "../js/mug-pricing.js";
 import { MUG_LIMITS as L, MUG_GRAPHS, MUG_GEOMETRY, MUG_PRICING, CLAYS, GLAZES } from "../js/mug-config.js";
 
@@ -64,4 +64,24 @@ test("prices sit in the owner's range for mugs: about $90 small, under $250 at 1
   const small = roundPrice(price({ width: 70, height: 100, handle: false }));
   assert.ok(small >= 75 && small <= 100, `small ${small}`);
   assert.ok(roundPrice(price({ width: 150, height: 150 })) <= 250);
+});
+
+test("the depth is held back so the wall never leans past the limit", () => {
+  const lim = MUG_GEOMETRY.maxOverhangDeg;
+  assert.equal(lim, 45);
+  const many = { crestX: 0.5, crestY: 0.6, crossX: 0.54, crossY: 0.3 }; // 12 waves
+  for (const o of [{}, { multiplier: 3 }, { sine: many, multiplier: 3 }, { width: 250, height: 100, multiplier: 3 }]) {
+    const p = { ...DEF, ...o };
+    const d = printableDepth(p, MUG_GRAPHS, MUG_GEOMETRY);
+    assert.ok(d <= p.multiplier);
+    assert.ok(steepestDeg({ ...p, multiplier: d }, MUG_GRAPHS, MUG_GEOMETRY) <= lim + 0.01);
+    assert.ok(build({ ...o, multiplier: d }).stats.overhangDeg <= lim + 0.5);
+  }
+  // a gentle design is left alone
+  const gentle = { ...DEF, multiplier: 0.3 };
+  assert.equal(printableDepth(gentle, MUG_GRAPHS, MUG_GEOMETRY), 0.3);
+});
+
+test("more than four waves fit between the grips", () => {
+  assert.ok(1 / (2 * L.sineMinGap) >= 12);
 });

@@ -6,7 +6,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import {
   MUG_LIMITS as L, MUG_GRAPHS, MUG_GEOMETRY, MUG_PRICING, MUG_COPY, CLAYS, GLAZES,
 } from "./mug-config.js";
-import { buildMug, sineGraph, bulges } from "./mug-geometry.js";
+import { buildMug, sineGraph, bulges, printableDepth } from "./mug-geometry.js";
 import { mugPrice, roundPrice } from "./mug-pricing.js";
 import { setBackgroundTint } from "./site.js";
 import { basket } from "./basket.js";
@@ -123,12 +123,18 @@ function drawGraph() {
   $("sine-out").textContent = `${n.toFixed(n < 10 ? 1 : 0).replace(/\.0$/, "")} ${Math.abs(n - 1) < 0.05 ? "wave" : "waves"}`;
 }
 
+// The depth in use: the one asked for, held back so the wall stays printable.
+const depth = () => printableDepth(
+  { width: state.width, height: state.height, sine: state.sine, multiplier: state.multiplier }, MUG_GRAPHS, MUG_GEOMETRY);
+
 const sameSine = (a, b) => ["crestX", "crestY", "crossX", "crossY"].every((k) => Math.abs(a[k] - b[k]) < 1e-9);
 function syncControls() {
   for (const [k, el] of Object.entries(sliders)) el.value = state[k];
+  // the depth slider rests at the deepest wave that prints
+  sliders.multiplier.value = depth();
   $("w-out").textContent = cm(state.width);
   $("h-out").textContent = cm(state.height);
-  $("m-out").textContent = state.multiplier.toFixed(2);
+  $("m-out").textContent = depth().toFixed(2);
   drawGraph();
   const atDefault = ["width", "height", "multiplier"].every((k) => state[k] === DEFAULTS[k]) && sameSine(state.sine, DEFAULTS.sine);
   $("defaults").dataset.atDefault = String(atDefault);
@@ -290,7 +296,8 @@ let current = null;
 let framed = false;
 function update() {
   syncControls();
-  const shape = { width: state.width, height: state.height, sine: state.sine, multiplier: state.multiplier };
+  const d = depth();
+  const shape = { width: state.width, height: state.height, sine: state.sine, multiplier: d };
   const model = buildMug({ ...shape, handle: state.handle }, MUG_GRAPHS, MUG_GEOMETRY);
   body.geometry.dispose();
   body.geometry = toGeometry(model);
@@ -308,11 +315,11 @@ function update() {
     ["Foot", cm(s.footMm)],
     ["Steepest", `${Math.round(s.overhangDeg)}°`],
   ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
-  const steep = s.overhangDeg > MUG_GEOMETRY.maxOverhangDeg;
-  $("printable").classList.toggle("warn", steep);
-  $("printable").textContent = steep
-    ? `The wall leans out ${Math.round(s.overhangDeg)}° from upright. Past about ${MUG_GEOMETRY.maxOverhangDeg}° the clay can sag as it prints; the studio will check it with you before printing.`
-    : `Printable: the wall leans out at most ${Math.round(s.overhangDeg)}° from upright. Holds is filled to 1 cm under the rim.`;
+  const held = d < state.multiplier - 0.005;
+  $("printable").classList.toggle("warn", held);
+  $("printable").textContent = held
+    ? `Depth is held at ${d.toFixed(2)}: any deeper and the wall would lean more than ${MUG_GEOMETRY.maxOverhangDeg}° from upright, which clay cannot print. For a deeper wave, use fewer waves or a taller, narrower mug.`
+    : `Printable: the wall leans at most ${Math.round(s.overhangDeg)}° from upright (the limit is ${MUG_GEOMETRY.maxOverhangDeg}°). Holds is filled to 1 cm under the rim.`;
   dimBox.scale.set(state.width, state.height, state.width);
   dimBox.position.set(0, state.height / 2, 0);
   dims.set(dimBox, { widthMm: state.width, heightMm: state.height });
@@ -356,7 +363,7 @@ const sineCode = () => { const S = state.sine; return [S.crestX, S.crestY, S.cro
 function specs() {
   return [
     `${cm(state.width)} wide × ${cm(state.height)} high`,
-    `Wave (${sineCode()}), depth ${state.multiplier.toFixed(2)}`,
+    `Wave (${sineCode()}), depth ${depth().toFixed(2)}`,
     state.handle ? "With a handle, made separately and attached by hand" : "Without a handle",
     state.clay.name,
     `${state.glaze.name} glaze`,
@@ -394,7 +401,7 @@ $("add").addEventListener("click", () => {
     return;
   }
   basket.add({
-    code: `mug/w${state.width}/h${state.height}/s${sineCode().replace(/, /g, "-")}/m${state.multiplier.toFixed(2)}/${state.handle ? "handle" : "cup"}/${state.clay.id}/${state.glaze.id}`,
+    code: `mug/w${state.width}/h${state.height}/s${sineCode().replace(/, /g, "-")}/m${depth().toFixed(2)}/${state.handle ? "handle" : "cup"}/${state.clay.id}/${state.glaze.id}`,
     title: "Mug",
     price: roundPrice(current.pb.total),
     thumb: thumbnail(),

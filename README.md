@@ -237,20 +237,25 @@ The controls (the page never says "Grasshopper"; visitors do not know it):
 - **Width**, 7 to 25 cm: the widest point, outside. It replaces the script's
   155 base radius. **Height**, 10 to 30 cm. Both are plain sliders, as on the
   other products.
-- **Sine wave**: the sine graph itself, drawn as a graph (left the foot, right
+- **Wave**: the script's sine graph, drawn as a graph (left the foot, right
   the rim, up wider) with its two grips to drag or move with the arrow keys.
   The first grip sits on a crest, the second where the wave crosses its
   middle line; closer together means more waves, further apart in height
-  means deeper ones. The grips stay at least `sineMinGap` apart across.
-- **Wave depth**, a plain slider: the slope of the script's linear graph (A in
+  means deeper ones. The grips stay at least `sineMinGap` apart across,
+  which allows up to 12 waves.
+- **Depth**, a plain slider: the slope of the script's linear graph (A in
   `A·x + B`, its "multiplier"). 0 is a straight wall; higher makes the wave
-  deeper.
+  deeper. **Every design is printable**: the wall never leans more than 45°
+  from upright (`maxOverhangDeg`, the owner's limit of 40 to 50°). When a
+  choice would pass it, the depth is held back to the deepest wave that
+  prints (`printableDepth` in `js/mug-geometry.js`), the slider rests there
+  and a note says why.
 
 **Default** sets everything back to the script's values (11 cm wide, the
 saved sine grips, depth 1.15) and 10 cm high, the nearest allowed height to
-the script's 9 cm. Under the wave depth: what the mug holds (filled to 1 cm
-under the rim), the rim and foot, and the steepest lean of the wall, with a
-warning past 45° (`maxOverhangDeg`). The washing note is `MUG_COPY.care`.
+the script's 9 cm. Under the depth: what the mug holds (filled to 1 cm
+under the rim), the rim and foot, and the steepest lean of the wall. The
+washing note is `MUG_COPY.care`.
 The 3D view stands back to fit the piece as it is, and its dimension lines
 measure the mug without the handle.
 
