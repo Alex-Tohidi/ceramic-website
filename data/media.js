@@ -196,6 +196,15 @@ export const PRODUCT_MEDIA = {
       },
       {
         "kind": "clip",
+        "clip": "media/products/pendant-light-muqarnas/hung-and-lit.mp4",
+        "poster": "media/products/pendant-light-muqarnas/hung-and-lit.jpg",
+        "title": "Hung and lit",
+        "caption": "Green glaze, from the inside out to the shade on its chain",
+        "alt": "Hung and lit: Green glaze, from the inside out to the shade on its chain",
+        "check": true
+      },
+      {
+        "kind": "clip",
         "clip": "media/products/pendant-light-muqarnas/lit-from-below.mp4",
         "poster": "media/products/pendant-light-muqarnas/lit-from-below.jpg",
         "title": "Lit from below",
