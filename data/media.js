@@ -165,9 +165,8 @@ export const PRODUCT_MEDIA = {
         "clip": "media/products/pendant-light-muqarnas/printing.mp4",
         "poster": "media/products/pendant-light-muqarnas/printing.jpg",
         "title": "Printing the shade",
-        "caption": "Clay printer, layer by layer",
-        "alt": "Printing the shade: Clay printer, layer by layer",
-        "check": true
+        "caption": "Built layer by layer",
+        "alt": "Printing the shade: Built layer by layer"
       },
       {
         "kind": "photo",
