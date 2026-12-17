@@ -232,23 +232,31 @@ circle of radius `155 × Linear(Sine(t))`, t running from 0 at the foot to 1
 at the rim, where Sine and Linear are its two graph mappers. Their grips, as
 saved in the script, are in `MUG_GRAPHS`.
 
-The four sliders, drawn like Grasshopper number sliders:
+The controls:
 
 - **Width**, 7 to 13 cm: the widest point, outside. It replaces the script's
-  155 base radius.
-- **Height**, 6 to 13 cm (the script's Height slider).
-- **Sine wave**: how many bulges the sine graph makes up the wall. 1.00 is the
-  graph as saved (crest at mid-height).
-- **Multiplier**: the slope of the linear graph (A in `A·x + B`). 0 is a
-  straight cylinder; higher makes the bulge deeper.
+  155 base radius. **Height**, 6 to 13 cm (the script's Height slider). Both
+  are plain sliders, as on the other products.
+- **Sine wave**: the sine graph itself, drawn as Grasshopper's graph mapper
+  (left the foot, right the rim, up wider) with its two grips to drag or move
+  with the arrow keys. The first grip sits on a crest, the second where the
+  wave crosses its middle line; closer together means more waves, further
+  apart in height means deeper ones. The grips stay at least `sineMinGap`
+  apart across.
+- **Multiplier**, a plain slider: the slope of the linear graph (A in
+  `A·x + B`). 0 is a straight cylinder; higher makes the wave deeper.
 
-**Default** sets all four back to the script's values (11 cm wide, 9 cm high,
-1.00, 1.153); a double click on a slider's name resets that one. Under the
-sliders: what it holds (filled to 1 cm under the rim), the rim and foot, and
-the steepest lean of the wall, with a warning past 45° (`maxOverhangDeg`).
-The washing note is `MUG_COPY.care`.
+**Default** sets everything back to the script's values (11 cm wide, 9 cm
+high, the saved sine grips, 1.153). Under the multiplier: what the mug holds
+(filled to 1 cm under the rim), the rim and foot, and the steepest lean of the
+wall, with a warning past 45° (`maxOverhangDeg`). The washing note is
+`MUG_COPY.care`.
 
-The mug has a 4 mm wall, a 6 mm floor and an optional pulled handle; it is
+**Handle**: the handle is made separately and attached to the mug by hand
+(`MUG_COPY.handle`), so the two choices show their own prices and the
+difference between them.
+
+The mug has a 4 mm wall, a 6 mm floor and an optional handle; it is
 glazed inside and out with the candle holder's glaze shader, the bottom 4 mm
 left bare. The price is the pendant's build-up with the mug's own hours
 (finishing 0.2 h, handle 0.25 h, glazing 0.4 h, packing 0.2 h, ordering 0.3 h,

@@ -6,7 +6,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import {
   MUG_LIMITS as L, MUG_GRAPHS, MUG_GEOMETRY, MUG_PRICING, MUG_COPY, CLAYS, GLAZES,
 } from "./mug-config.js";
-import { buildMug } from "./mug-geometry.js";
+import { buildMug, sineGraph, bulges } from "./mug-geometry.js";
 import { mugPrice, roundPrice } from "./mug-pricing.js";
 import { setBackgroundTint } from "./site.js";
 import { basket } from "./basket.js";
@@ -20,64 +20,124 @@ const aud = (x) => "$" + Math.round(x).toLocaleString("en-AU");
 const cm = (mm) => `${(mm / 10).toFixed(1).replace(/\.0$/, "")} cm`;
 const pct = (x) => `${Math.round(x * 100)}%`;
 
-// The four sliders, in the order of the Grasshopper script, opening on its values.
-const SLIDERS = [
-  { key: "width", name: "Width", range: L.widthMm, digits: 0, unit: "mm", label: "Width, at the widest point" },
-  { key: "height", name: "Height", range: L.heightMm, digits: 0, unit: "mm", label: "Height" },
-  { key: "waves", name: "Sine wave", range: L.waves, digits: 2, unit: "", label: "Sine wave: bulges up the wall" },
-  { key: "multiplier", name: "Multiplier", range: L.multiplier, digits: 3, unit: "", label: "Linear multiplier: depth of the bulge" },
-];
-const DEFAULTS = Object.fromEntries(SLIDERS.map((s) => [s.key, s.range.default]));
+// Opens on the Grasshopper script's values.
+const DEFAULTS = {
+  width: L.widthMm.default,
+  height: L.heightMm.default,
+  multiplier: L.multiplier.default,
+  sine: { ...MUG_GRAPHS.sine },
+};
 
 const state = {
   ...DEFAULTS,
+  sine: { ...DEFAULTS.sine },
   handle: true,
   clay: CLAYS[0],
   glaze: GLAZES.find((g) => g.id === "brown") ?? GLAZES[0],
 };
 
 $("care").textContent = MUG_COPY.care;
+$("handle-note").textContent = MUG_COPY.handle;
 $("variability-checkout").textContent = MUG_COPY.variability;
 $("shipping").textContent = MUG_COPY.shipping;
 
 // ------------------------------------------------------------- controls
-const rows = {};
-for (const s of SLIDERS) {
-  const row = document.createElement("div");
-  row.className = "gh-slider";
-  const id = `gh-${s.key}`;
-  row.innerHTML = `<label class="gh-name" for="${id}">${s.name}</label>
-    <div class="gh-rail">
-      <input type="range" id="${id}" aria-label="${s.label}" />
-      <span class="gh-grip" aria-hidden="true"></span>
-      <output class="gh-val" for="${id}"></output>
-    </div>
-    <span class="gh-nub" aria-hidden="true"></span>`;
-  const input = row.querySelector("input");
-  Object.assign(input, { min: s.range.min, max: s.range.max, step: s.range.step, value: state[s.key] });
-  input.addEventListener("input", () => { state[s.key] = +input.value; update(); });
-  // a double click on the name sets that one slider back, as typing its value would
-  row.querySelector(".gh-name").addEventListener("dblclick", () => { state[s.key] = DEFAULTS[s.key]; syncSliders(); update(); });
-  rows[s.key] = { row, input, out: row.querySelector("output"), s };
-  $("gh-sliders").appendChild(row);
+function slider(id, range, key) {
+  const el = $(id);
+  Object.assign(el, { min: range.min, max: range.max, step: range.step ?? 1, value: state[key] });
+  el.addEventListener("input", () => { state[key] = +el.value; update(); });
+  return el;
+}
+const sliders = {
+  width: slider("width", L.widthMm, "width"),
+  height: slider("height", L.heightMm, "height"),
+  multiplier: slider("multiplier", L.multiplier, "multiplier"),
+};
+$("w-min").textContent = cm(L.widthMm.min);
+$("w-max").textContent = cm(L.widthMm.max);
+$("h-min").textContent = cm(L.heightMm.min);
+$("h-max").textContent = cm(L.heightMm.max);
+$("m-min").textContent = L.multiplier.min;
+$("m-max").textContent = L.multiplier.max;
+
+// The sine wave, as Grasshopper's graph mapper: the curve in a gridded box,
+// with its two grips to drag. Across is the height of the mug (foot to rim),
+// up is the width.
+const GW = 300, GH = 200;
+const gx = (x) => x * GW, gy = (y) => (1 - y) * GH;
+{
+  const lines = [];
+  for (let i = 1; i < 10; i++) {
+    lines.push(`<line class="${i === 5 ? "major" : ""}" x1="${gx(i / 10)}" y1="0" x2="${gx(i / 10)}" y2="${GH}"/>`);
+    lines.push(`<line class="${i === 5 ? "major" : ""}" x1="0" y1="${gy(i / 10)}" x2="${GW}" y2="${gy(i / 10)}"/>`);
+  }
+  $("graph-grid").innerHTML = lines.join("");
+}
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+function setGrip(which, x, y) {
+  const S = state.sine, other = which === "crest" ? S.crossX : S.crestX;
+  x = clamp01(x);
+  // the two grips never come closer across than the finest wave that prints
+  if (Math.abs(x - other) < L.sineMinGap) {
+    const side = x >= other ? 1 : -1;
+    x = other + side * L.sineMinGap;
+    if (x < 0 || x > 1) x = other - side * L.sineMinGap;
+  }
+  S[`${which}X`] = x;
+  S[`${which}Y`] = clamp01(y);
+  update();
+}
+for (const which of ["crest", "cross"]) {
+  const grip = $(`grip-${which}`);
+  const at = (e) => {
+    const r = $("graph").getBoundingClientRect();
+    setGrip(which, (e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height);
+  };
+  grip.addEventListener("pointerdown", (e) => { grip.setPointerCapture(e.pointerId); grip.classList.add("dragging"); e.preventDefault(); grip.focus(); });
+  grip.addEventListener("pointermove", (e) => { if (grip.hasPointerCapture(e.pointerId)) at(e); });
+  for (const ev of ["pointerup", "pointercancel"]) grip.addEventListener(ev, () => grip.classList.remove("dragging"));
+  grip.addEventListener("keydown", (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const step = e.shiftKey ? 0.05 : 0.01;
+    setGrip(which, state.sine[`${which}X`] + d[0] * step, state.sine[`${which}Y`] + d[1] * step);
+  });
 }
 
-function syncSliders() {
-  for (const { row, input, out, s } of Object.values(rows)) {
-    input.value = state[s.key];
-    const p = (state[s.key] - s.range.min) / (s.range.max - s.range.min);
-    row.style.setProperty("--p", `${(p * 100).toFixed(2)}%`);
-    row.dataset.flip = String(p > 0.62);
-    out.innerHTML = `${state[s.key].toFixed(s.digits)}${s.unit ? `<small>${s.unit}</small>` : ""}`;
-    input.setAttribute("aria-valuetext", `${state[s.key].toFixed(s.digits)} ${s.unit}`.trim());
+function drawGraph() {
+  const S = state.sine, pts = [];
+  for (let i = 0; i <= 150; i++) {
+    const t = i / 150;
+    pts.push(`${gx(t).toFixed(1)},${gy(clamp01(sineGraph(t, S))).toFixed(1)}`);
   }
-  const atDefault = SLIDERS.every((s) => Math.abs(state[s.key] - DEFAULTS[s.key]) < 1e-9);
+  $("graph-curve").setAttribute("d", `M${pts.join(" L")}`);
+  $("graph-fill").setAttribute("d", `M0,${GH} L${pts.join(" L")} L${GW},${GH} Z`);
+  const link = $("graph-link");
+  link.setAttribute("x1", gx(S.crestX)); link.setAttribute("y1", gy(S.crestY));
+  link.setAttribute("x2", gx(S.crossX)); link.setAttribute("y2", gy(S.crossY));
+  for (const which of ["crest", "cross"]) {
+    const g = $(`grip-${which}`);
+    g.style.setProperty("--x", `${(S[`${which}X`] * 100).toFixed(2)}%`);
+    g.style.setProperty("--y", `${((1 - S[`${which}Y`]) * 100).toFixed(2)}%`);
+  }
+  const n = bulges(S);
+  $("sine-out").textContent = `${n.toFixed(n < 10 ? 1 : 0).replace(/\.0$/, "")} ${Math.abs(n - 1) < 0.05 ? "wave" : "waves"}`;
+}
+
+const sameSine = (a, b) => ["crestX", "crestY", "crossX", "crossY"].every((k) => Math.abs(a[k] - b[k]) < 1e-9);
+function syncControls() {
+  for (const [k, el] of Object.entries(sliders)) el.value = state[k];
+  $("w-out").textContent = cm(state.width);
+  $("h-out").textContent = cm(state.height);
+  $("m-out").textContent = state.multiplier.toFixed(3);
+  drawGraph();
+  const atDefault = ["width", "height", "multiplier"].every((k) => state[k] === DEFAULTS[k]) && sameSine(state.sine, DEFAULTS.sine);
   $("defaults").dataset.atDefault = String(atDefault);
 }
 
 $("defaults").addEventListener("click", () => {
-  Object.assign(state, DEFAULTS);
-  syncSliders();
+  Object.assign(state, DEFAULTS, { sine: { ...DEFAULTS.sine } });
   update();
 });
 
@@ -223,10 +283,9 @@ function toGeometry({ positions, indices, glaze }) {
 // ---------------------------------------------------------------- update
 let current = null;
 function update() {
-  syncSliders();
-  const model = buildMug({
-    width: state.width, height: state.height, waves: state.waves, multiplier: state.multiplier, handle: state.handle,
-  }, MUG_GRAPHS, MUG_GEOMETRY);
+  syncControls();
+  const shape = { width: state.width, height: state.height, sine: state.sine, multiplier: state.multiplier };
+  const model = buildMug({ ...shape, handle: state.handle }, MUG_GRAPHS, MUG_GEOMETRY);
   body.geometry.dispose();
   body.geometry = toGeometry(model);
 
@@ -250,8 +309,17 @@ function update() {
     : `Printable: the wall leans out at most ${Math.round(s.overhangDeg)}° from upright. Holds is filled to 1 cm under the rim.`;
   dims.set(body, { widthMm: s.maxWidthMm, heightMm: s.heightMm });
 
-  const P = state.handle ? MUG_PRICING : { ...MUG_PRICING, labour: MUG_PRICING.labour.filter((l) => !l.handle) };
-  const pb = mugPrice(s, state.clay, state.glaze, P);
+  // the same mug priced both ways, so the difference the handle makes shows
+  const noHandle = { ...MUG_PRICING, labour: MUG_PRICING.labour.filter((l) => !l.handle) };
+  const priceOf = (handle) => {
+    const st = handle === state.handle ? s : buildMug({ ...shape, handle }, MUG_GRAPHS, MUG_GEOMETRY).stats;
+    return mugPrice(st, state.clay, state.glaze, handle ? MUG_PRICING : noHandle);
+  };
+  const withH = priceOf(true), withoutH = priceOf(false);
+  const pb = state.handle ? withH : withoutH;
+  $("handle-yes").textContent = `${aud(roundPrice(withH.total))} · made separately, attached by hand`;
+  $("handle-no").textContent = `${aud(roundPrice(withoutH.total))} · a cup to hold in both hands`;
+  $("handle-out").textContent = `+${aud(roundPrice(withH.total) - roundPrice(withoutH.total))}`;
   current = { model, pb };
   $("price").textContent = `${aud(roundPrice(pb.total))} AUD`;
   $("price-sub").textContent = MUG_PRICING.gstRegistered ? "incl. GST, plus delivery" : "plus delivery";
@@ -275,11 +343,14 @@ function renderBreakdown(pb) {
   $("breakdown").innerHTML = rows.join("");
 }
 
+// the two grips, as Grasshopper shows them: x, y of each
+const sineCode = () => { const S = state.sine; return [S.crestX, S.crestY, S.crossX, S.crossY].map((v) => v.toFixed(3)).join(", "); };
+
 function specs() {
   return [
     `${cm(state.width)} wide × ${cm(state.height)} high`,
-    `Sine wave ${state.waves.toFixed(2)}, multiplier ${state.multiplier.toFixed(3)}`,
-    state.handle ? "With a handle" : "Without a handle",
+    `Sine wave grips (${sineCode()}), multiplier ${state.multiplier.toFixed(3)}`,
+    state.handle ? "With a handle, made separately and attached by hand" : "Without a handle",
     state.clay.name,
     `${state.glaze.name} glaze`,
   ];
@@ -316,7 +387,7 @@ $("add").addEventListener("click", () => {
     return;
   }
   basket.add({
-    code: `mug/w${state.width}/h${state.height}/s${state.waves.toFixed(2)}/m${state.multiplier.toFixed(3)}/${state.handle ? "handle" : "cup"}/${state.clay.id}/${state.glaze.id}`,
+    code: `mug/w${state.width}/h${state.height}/s${sineCode().replace(/, /g, "-")}/m${state.multiplier.toFixed(3)}/${state.handle ? "handle" : "cup"}/${state.clay.id}/${state.glaze.id}`,
     title: "Mug",
     price: roundPrice(current.pb.total),
     thumb: thumbnail(),

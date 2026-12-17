@@ -10,14 +10,24 @@
 
 const TAU = Math.PI * 2;
 
-/** The sine graph mapper, with `waves` bulges from foot to rim. */
-export function sineGraph(t, waves, S) {
-  return S.crossY + (S.crestY - S.crossY) * Math.cos(Math.PI * waves * (t - S.crestX));
+/**
+ * Grasshopper's sine graph: it passes through its two grips, the first at a
+ * crest and the second where the wave crosses its middle line. The distance
+ * between them is a quarter of a wave.
+ */
+export function sineGraph(t, S) {
+  const q = S.crossX - S.crestX || 1e-6;
+  return S.crossY + (S.crestY - S.crossY) * Math.cos((Math.PI / 2) * (t - S.crestX) / q);
 }
 
 /** Linear(Sine(t)): the radius before scaling, never below a small floor. */
-export function graphValue(t, { waves, multiplier }, Gr) {
-  return Math.max(0.02, multiplier * sineGraph(t, waves, Gr.sine) + Gr.linear.B);
+export function graphValue(t, { sine, multiplier }, Gr) {
+  return Math.max(0.02, multiplier * sineGraph(t, sine ?? Gr.sine) + Gr.linear.B);
+}
+
+/** How many bulges the sine graph makes from foot to rim. */
+export function bulges(S) {
+  return 1 / (2 * Math.abs(S.crossX - S.crestX));
 }
 
 /**
@@ -72,7 +82,7 @@ function section(p, prof, G) {
 }
 
 /**
- * @param {{width:number,height:number,waves:number,multiplier:number,handle?:boolean}} p
+ * @param {{width:number,height:number,sine?:object,multiplier:number,handle?:boolean}} p
  * @param {object} Gr  MUG_GRAPHS
  * @param {object} G   MUG_GEOMETRY
  */

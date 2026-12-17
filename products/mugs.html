@@ -50,16 +50,56 @@
 
       <section class="panel" aria-label="Options">
         <h1>Mugs</h1>
-        <p class="panel-lede">A cup printed in clay, one millimetre layer at a time. Its wall follows a sine wave, set with the same sliders as the studio's Grasshopper script. Made to order.</p>
+        <p class="panel-lede">A cup printed in clay, one millimetre layer at a time. Its wall follows a sine wave, drawn and set as in the studio's Grasshopper script. Made to order.</p>
 
         <fieldset class="group">
           <legend>
-            <span class="step">01</span> Shape
-            <button type="button" class="gh-default" id="defaults" title="Set the sliders back to the values in the Grasshopper script">Default</button>
+            <span class="step">01</span> Width
+            <output id="w-out" class="value"></output>
           </legend>
-          <div class="gh-panel" id="gh-sliders" role="group" aria-label="Shape sliders"></div>
+          <input type="range" id="width" aria-label="Width" />
+          <div class="range-ends"><span id="w-min"></span><span>across the widest point</span><span id="w-max"></span></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>
+            <span class="step">02</span> Height
+            <output id="h-out" class="value"></output>
+          </legend>
+          <input type="range" id="height" aria-label="Height" />
+          <div class="range-ends"><span id="h-min"></span><span>table to the rim</span><span id="h-max"></span></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>
+            <span class="step">03</span> Sine wave
+            <output id="sine-out" class="value"></output>
+          </legend>
+          <div class="graph" id="graph">
+            <svg id="graph-svg" viewBox="0 0 300 200" role="img" aria-label="The sine wave of the wall, from the foot on the left to the rim on the right">
+              <g id="graph-grid"></g>
+              <path id="graph-fill" />
+              <path id="graph-curve" />
+              <line id="graph-link" />
+            </svg>
+            <button type="button" class="grip" id="grip-crest" aria-label="Crest grip: drag, or use the arrow keys"></button>
+            <button type="button" class="grip" id="grip-cross" aria-label="Second grip: drag, or use the arrow keys"></button>
+            <span class="graph-end graph-wide">Wider ↑</span>
+          </div>
+          <div class="range-ends"><span>foot</span><span>height of the mug →</span><span>rim</span></div>
+          <p class="legend-note">The wall of the mug, drawn as in Grasshopper: left is the foot, right is the rim, up is wider. Drag the two grips. Moving them closer together makes more waves; moving them apart in height makes the waves deeper.</p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>
+            <span class="step">04</span> Multiplier
+            <output id="m-out" class="value"></output>
+          </legend>
+          <input type="range" id="multiplier" aria-label="Linear multiplier" />
+          <div class="range-ends"><span id="m-min"></span><span>straight wall → deeper wave</span><span id="m-max"></span></div>
           <dl class="gh-readout" id="readout" aria-live="polite"></dl>
           <p class="legend-note" id="printable"></p>
+          <button type="button" class="default-btn" id="defaults">Default <span>Back to the values in the Grasshopper script</span></button>
           <aside class="care-note" aria-label="Care">
             <span class="label">A note on washing</span>
             <p id="care"></p>
@@ -67,20 +107,24 @@
         </fieldset>
 
         <fieldset class="group">
-          <legend><span class="step">02</span> Handle</legend>
+          <legend>
+            <span class="step">05</span> Handle
+            <output id="handle-out" class="value"></output>
+          </legend>
           <div class="glaze-mode" id="handles" role="radiogroup" aria-label="Handle">
-            <button type="button" class="mode-btn" role="radio" data-handle="yes" aria-checked="true"><span>With a handle<small>Pulled and joined by hand</small></span></button>
-            <button type="button" class="mode-btn" role="radio" data-handle="no" aria-checked="false"><span>Without<small>A cup to hold in both hands</small></span></button>
+            <button type="button" class="mode-btn" role="radio" data-handle="yes" aria-checked="true"><span>With a handle<small id="handle-yes"></small></span></button>
+            <button type="button" class="mode-btn" role="radio" data-handle="no" aria-checked="false"><span>Without<small id="handle-no"></small></span></button>
           </div>
+          <p class="legend-note" id="handle-note"></p>
         </fieldset>
 
         <fieldset class="group">
-          <legend><span class="step">03</span> Clay</legend>
+          <legend><span class="step">06</span> Clay</legend>
           <div class="swatches" id="clays" role="radiogroup"></div>
         </fieldset>
 
         <fieldset class="group">
-          <legend><span class="step">04</span> Glaze</legend>
+          <legend><span class="step">07</span> Glaze</legend>
           <div class="swatches" id="glazes" role="radiogroup"></div>
           <p class="legend-note">Glazed inside and out; the foot stays bare clay so it can stand in the kiln.</p>
         </fieldset>

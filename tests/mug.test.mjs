@@ -1,16 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildMug, graphValue, profile } from "../js/mug-geometry.js";
+import { buildMug, graphValue, profile, bulges } from "../js/mug-geometry.js";
 import { mugPrice } from "../js/mug-pricing.js";
 import { MUG_LIMITS as L, MUG_GRAPHS, MUG_GEOMETRY, MUG_PRICING, CLAYS, GLAZES } from "../js/mug-config.js";
 
-const DEF = { width: L.widthMm.default, height: L.heightMm.default, waves: L.waves.default, multiplier: L.multiplier.default };
+const DEF = { width: L.widthMm.default, height: L.heightMm.default, sine: MUG_GRAPHS.sine, multiplier: L.multiplier.default };
 const build = (o = {}) => buildMug({ ...DEF, ...o }, MUG_GRAPHS, MUG_GEOMETRY);
 
 test("defaults are the Grasshopper script's: 90 mm high, linear slope 1.153", () => {
   assert.equal(L.heightMm.default, 90);
   assert.equal(L.multiplier.default, 1.153);
-  assert.equal(L.waves.default, 1);
+  assert.ok(Math.abs(bulges(MUG_GRAPHS.sine) - 1) < 0.01); // one bulge, crest at mid-height
   // the script's radii: 155 × Linear(Sine(t)), widest about 55 mm
   const mid = 155 * graphValue(0.5, DEF, MUG_GRAPHS);
   assert.ok(Math.abs(mid - 55.1) < 0.3, `mid radius ${mid}`);
@@ -18,7 +18,7 @@ test("defaults are the Grasshopper script's: 90 mm high, linear slope 1.153", ()
 });
 
 test("the widest point is the chosen width", () => {
-  for (const o of [{}, { width: 70, waves: 3, multiplier: 2 }, { width: 130, waves: 0.5, multiplier: 0.2 }]) {
+  for (const o of [{}, { width: 70, sine: { crestX: 0.3, crestY: 0.6, crossX: 0.45, crossY: 0.3 }, multiplier: 2 }, { width: 130, sine: { crestX: 0, crestY: 0.5, crossX: 1, crossY: 0.2 }, multiplier: 0.2 }]) {
     const s = build(o).stats;
     assert.ok(Math.abs(s.maxWidthMm - (o.width ?? DEF.width)) < 0.6, `${s.maxWidthMm}`);
   }

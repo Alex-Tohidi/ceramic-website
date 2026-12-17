@@ -24,8 +24,8 @@ The site has four parts:
     (pattern 4 to 8, diameter, wall height and wall shape, printable by
     construction).
   - Mugs: `products/mugs.html`, `js/mug-*.js` (width, height and the sine
-    and linear graphs of `Design files/testmug.gh`, as Grasshopper-style
-    sliders with a Default button).
+    and linear graphs of `Design files/testmug.gh`: plain sliders, the sine
+    wave as a draggable Grasshopper-style graph, and a Default button).
 - **Works** (`works.html`, `js/works-page.js`, `data/works.js`): one-of-a-kind
   art pieces made to commission, not sold as products.
 - **Architecture** (`architecture.html` lists projects,
