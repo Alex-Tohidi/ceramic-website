@@ -251,9 +251,10 @@ The controls (the page never says "Grasshopper"; visitors do not know it):
   prints (`printableDepth` in `js/mug-geometry.js`), the slider rests there
   and a note says why.
 
-**Default** sets everything back to the script's values (11 cm wide, the
-saved sine grips, depth 1.15) and 10 cm high, the nearest allowed height to
-the script's 9 cm. Under the depth: what the mug holds (filled to 1 cm
+**Default** sets everything back to the studio's standard mug, the owner's
+choice: a straight mug 11 cm wide and 10 cm high (depth 0, the wave graph at
+the script's saved grips, ready for when depth is raised). The script's own
+depth was 1.15. Under the depth: what the mug holds (filled to 1 cm
 under the rim), the rim and foot, and the steepest lean of the wall. The
 washing note is `MUG_COPY.care`.
 The 3D view stands back to fit the piece as it is, and its dimension lines
@@ -276,8 +277,8 @@ pendant's build-up, with
   separately and attached by hand (`MUG_COPY.handle`). Both choices show
   their price.
 
-That gives about $85 for the smallest cup (7 × 10 cm, no handle), $130 for
-the default with a handle, $180 at 15 × 15 cm, $255 at 18 × 20 cm and $485
+That gives about $85 for the smallest cup (7 × 10 cm, no handle), $145 for
+the default straight mug with a handle, $180 at 15 × 15 cm, $255 at 18 × 20 cm and $485
 for the largest (25 × 30 cm, about 9 litres).
 
 ## Pricing (Muqarnas pendant)

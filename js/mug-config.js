@@ -25,11 +25,12 @@ export const MUG_GRAPHS = {
 };
 
 export const MUG_LIMITS = {
-  // The owner's ranges. The script's own values are 110 mm wide (2 × 155 ×
-  // 0.355) and 90 mm high; the default height is the nearest allowed, 100.
+  // The owner's ranges. The page opens on the owner's chosen design (Dec
+  // 2026): a straight mug 11 cm wide and 10 cm high, depth 0. The script's
+  // own depth is MUG_GRAPHS.linear.A (1.15).
   widthMm: { min: 70, max: 250, step: 1, default: 110 }, // widest, outside
   heightMm: { min: 100, max: 300, step: 1, default: 100 }, // foot to rim
-  multiplier: { min: 0, max: 3, step: 0.01, default: Math.round(MUG_GRAPHS.linear.A * 100) / 100 },
+  multiplier: { min: 0, max: 3, step: 0.01, default: 0 },
   // the sine graph's grips stay inside its 0..1 square, at least this far
   // apart across: 0.04 is 12 waves from foot to rim
   sineMinGap: 0.04,
