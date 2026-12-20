@@ -20,7 +20,7 @@ const aud = (x) => "$" + Math.round(x).toLocaleString("en-AU");
 const cm = (mm) => `${(mm / 10).toFixed(1).replace(/\.0$/, "")} cm`;
 const pct = (x) => `${Math.round(x * 100)}%`;
 
-// Opens on the studio's original design (the script's values).
+// Opens on the studio's standard mug: straight, 11 × 10 cm (js/mug-config.js).
 const DEFAULTS = {
   width: L.widthMm.default,
   height: L.heightMm.default,
