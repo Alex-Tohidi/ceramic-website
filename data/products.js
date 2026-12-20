@@ -35,6 +35,7 @@ export const PRODUCTS = [
     href: "products/frequency-flower.html",
     tagline: "The pendant's frequency pattern as a hinged sheet. Choose 3 to 31 petals and watch gravity fold it, live.",
     cta: "Fold yours →",
+    status: "Not ready to order online yet",
   },
   {
     id: "candle-holder",
