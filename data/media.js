@@ -200,8 +200,7 @@ export const PRODUCT_MEDIA = {
         "poster": "media/products/pendant-light-muqarnas/hung-and-lit.jpg",
         "title": "Hung and lit",
         "caption": "Green glaze, seen from inside, then hung on its chain",
-        "alt": "Hung and lit: Green glaze, seen from inside, then hung on its chain",
-        "check": true
+        "alt": "Hung and lit: Green glaze, seen from inside, then hung on its chain"
       },
       {
         "kind": "clip",
