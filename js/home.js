@@ -11,6 +11,7 @@ document.getElementById("home-products").innerHTML = PRODUCTS.map((p) => p.soon
       <div>
         <div class="product-name">${esc(p.name)}</div>
         <p>${esc(p.tagline)}</p>
+        ${p.status ? `<p class="label product-status">${esc(p.status)}</p>` : ""}
         <span class="link">${esc(p.cta ?? "Design yours →")}</span>
       </div>
     </a>`).join("");

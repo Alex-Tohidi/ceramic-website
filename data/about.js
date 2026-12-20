@@ -16,13 +16,11 @@ export const ABOUT = {
     src: "media/about/portrait.jpg",
     alt: "Alexander Tohidi in front of a blackboard of torus drawings, holding a printed torus",
     caption: "Alexander Tohidi, with a printed torus.",
-    check: true, // written by Claude: shown in red until checked
   },
 
-  quote: "Earth and clay are arguably the definition of matter itself: everything else we build with is ultimately extracted from them. The oldest material we have, and yet full of untapped possibility.",
+  quote: "Earth and clay are arguably the definition of matter itself: everything else we build with is ultimately extracted from earth. The oldest material we have, and yet full of untapped possibility.",
 
   story: [
-    "My Master of Philosophy at UNSW, Designing for Extreme Heat: Strategies towards 3D Printing of Earth Structures, produced printed ceramic and cob prototypes up to a one-to-one wall segment in local clay and fibre, and a published paper on self-shading printed earth walls.",
     "Before the studio came twenty years in architecture, structural and digital engineering on major Australian projects, and teaching computational design at the University of Sydney and UNSW. I have led a clay 3D-printing programme for an industrial additive-manufacturing company, worked in concrete and large-scale plastic 3D printing, and built superadobe domes with community groups.",
   ],
 
