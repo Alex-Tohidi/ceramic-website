@@ -30,14 +30,6 @@ export const PRODUCTS = [
     tagline: "A porcelain tower of stepped levels cut with arched openings, glazed like snow on a mountain. Choose the frequency, diameter, height, glaze and light.",
   },
   {
-    id: "frequency-flower",
-    name: "Frequency Flower",
-    href: "products/frequency-flower.html",
-    tagline: "The pendant's frequency pattern as a hinged sheet. Choose 3 to 31 petals and watch gravity fold it, live.",
-    cta: "Fold yours →",
-    status: "Not ready to order online yet",
-  },
-  {
     id: "candle-holder",
     name: "Candle holder",
     href: "products/candle-holder.html",
@@ -67,6 +59,14 @@ export const PRODUCTS = [
     name: "Mugs",
     href: "products/mugs.html",
     tagline: "A printed clay mug whose wall follows a sine wave. Set the width, height, wave and multiplier, then the clay and glaze.",
+  },
+  {
+    id: "frequency-flower",
+    name: "Frequency Flower",
+    href: "products/frequency-flower.html",
+    tagline: "The pendant's frequency pattern as a hinged sheet. Choose 3 to 31 petals and watch gravity fold it, live.",
+    cta: "Fold yours →",
+    status: "Not ready to order online yet",
   },
 ];
 
