@@ -380,6 +380,7 @@ button.work-media.play { cursor: pointer; }
 .product > div { padding: 24px 0; }
 .product-name { font-size: calc(24px * var(--display-scale)); }
 .product p { color: var(--muted); }
+.product p.product-status { color: var(--ink); margin: 0 0 14px; }
 .product .link { font-size: 14px; border-bottom: 1px solid var(--ink); }
 .product:hover .link { opacity: 0.7; }
 .product.placeholder { display: block; padding: 0; border: 0; background: none; }

@@ -13,6 +13,13 @@ export const PRODUCT_MEDIA = {
       },
       {
         "kind": "photo",
+        "image": "media/products/babel-in-bloom/babel-in-bloom-unlit.jpg",
+        "title": "Unlit",
+        "caption": "The geometry without the light",
+        "alt": "Unlit: The geometry without the light"
+      },
+      {
+        "kind": "photo",
         "image": "media/products/babel-in-bloom/babel-in-bloom-from-above.jpg",
         "title": "From above",
         "caption": "The plan: circles of the torus, one per level",
@@ -23,8 +30,7 @@ export const PRODUCT_MEDIA = {
         "image": "media/products/babel-in-bloom/babel-in-bloom-lit.jpg",
         "title": "Lit from inside",
         "caption": "The light in the base glows through every arch",
-        "alt": "Lit from inside: The light in the base glows through every arch",
-        "check": true
+        "alt": "Lit from inside: The light in the base glows through every arch"
       },
       {
         "kind": "clip",
@@ -204,37 +210,41 @@ export const PRODUCT_MEDIA = {
       },
       {
         "kind": "clip",
+        "clip": "media/products/pendant-light-muqarnas/hung-and-lit.mp4",
+        "poster": "media/products/pendant-light-muqarnas/hung-and-lit.jpg",
+        "title": "Hung and lit",
+        "caption": "Green glaze, seen from inside, then hung on its chain",
+        "alt": "Hung and lit: Green glaze, seen from inside, then hung on its chain"
+      },
+      {
+        "kind": "clip",
         "clip": "media/products/pendant-light-muqarnas/lit-from-below.mp4",
         "poster": "media/products/pendant-light-muqarnas/lit-from-below.jpg",
         "title": "Lit from below",
-        "caption": "Glazed porcelain, the cells catching the light",
-        "alt": "Lit from below: Glazed porcelain, the cells catching the light",
-        "check": true
+        "caption": "Lit with a candle inside, the cells catch the light",
+        "alt": "Lit from below: Lit with a candle inside, the cells catch the light"
       },
       {
         "kind": "clip",
         "clip": "media/products/pendant-light-muqarnas/printing.mp4",
         "poster": "media/products/pendant-light-muqarnas/printing.jpg",
         "title": "Printing the shade",
-        "caption": "Clay printer, layer by layer",
-        "alt": "Printing the shade: Clay printer, layer by layer",
-        "check": true
+        "caption": "Built layer by layer",
+        "alt": "Printing the shade: Built layer by layer"
       },
       {
         "kind": "photo",
         "image": "media/products/pendant-light-muqarnas/lit-glow.jpg",
         "title": "Lit, from below",
-        "caption": "The glow through the cells",
-        "alt": "Lit, from below: The glow through the cells",
-        "check": true
+        "caption": "The glow through the shell",
+        "alt": "Lit, from below: The glow through the shell"
       },
       {
         "kind": "photo",
         "image": "media/products/pendant-light-muqarnas/on-the-printer.jpg",
         "title": "On the printer",
-        "caption": "Printed in dark clay",
-        "alt": "On the printer: Printed in dark clay",
-        "check": true
+        "caption": "Printed in Terracotta",
+        "alt": "On the printer: Printed in Terracotta"
       }
     ],
     "cover": "media/products/pendant-light-muqarnas/cover.jpg"
@@ -452,20 +462,6 @@ export const WORKS_MEDIA = [
   },
   {
     "kind": "photo",
-    "image": "media/works/20251210_133252.jpg",
-    "title": "Large glazed vessel",
-    "caption": "",
-    "alt": "Large glazed vessel"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20251203_115627.jpg",
-    "title": "In the kiln",
-    "caption": "",
-    "alt": "In the kiln"
-  },
-  {
-    "kind": "photo",
     "image": "media/works/20251129_181134.jpg",
     "title": "Terracotta vessels",
     "caption": "",
@@ -477,13 +473,6 @@ export const WORKS_MEDIA = [
     "title": "Planter in flower",
     "caption": "",
     "alt": "Planter in flower"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20251009_135129.jpg",
-    "title": "Looped terracotta bowl",
-    "caption": "",
-    "alt": "Looped terracotta bowl"
   },
   {
     "kind": "photo",
