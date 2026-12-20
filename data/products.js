@@ -19,6 +19,30 @@ import { PRODUCT_MEDIA } from "./media.js";
 
 export const PRODUCTS = [
   {
+    id: "mugs",
+    name: "Mugs",
+    href: "products/mugs.html",
+    tagline: "A printed clay mug whose wall follows a sine wave. Set the width, height, wave and multiplier, then the clay and glaze.",
+  },
+  {
+    id: "candle-holder",
+    name: "Candle holder",
+    href: "products/candle-holder.html",
+    tagline: "Casts a beautiful light at night and keeps tea, coffee and food warm while you serve. Choose the pattern, size, wall shape, clay and glaze.",
+    // the home page card picture (the product page keeps its own order)
+    cover: "media/products/candle-holder/lit-flower.jpg",
+    coverAlt: "Candle holder lit from inside, glowing through the flower pattern",
+  },
+  {
+    id: "wall-pieces",
+    name: "Wall pieces",
+    href: "products/wall-pieces.html",
+    tagline: "Openwork discs printed in clay and glazed by hand, made to hang on the wall.",
+    cta: "See it →",
+    cover: "media/products/wall-pieces/alter-8-cover.jpg",
+    coverAlt: "Alter 8, a green openwork wall hanger in front of its pattern drawn in light",
+  },
+  {
     id: "pendant-light-muqarnas",
     name: "Pendant light Muqarnas",
     href: "products/pendant-light-muqarnas.html",
@@ -31,36 +55,12 @@ export const PRODUCTS = [
     tagline: "A porcelain tower of stepped levels cut with arched openings, glazed like snow on a mountain. Choose the frequency, diameter, height, glaze and light.",
   },
   {
-    id: "candle-holder",
-    name: "Candle holder",
-    href: "products/candle-holder.html",
-    tagline: "Casts a beautiful light at night and keeps tea, coffee and food warm while you serve. Choose the pattern, size, wall shape, clay and glaze.",
-    // the home page card picture (the product page keeps its own order)
-    cover: "media/products/candle-holder/lit-flower.jpg",
-    coverAlt: "Candle holder lit from inside, glowing through the flower pattern",
-  },
-  {
     id: "woven-vessel",
     name: "Woven vessel",
     href: "products/woven-vessel.html",
     tagline: "Two walls of clay, printed together and joined by crossing layers like a weave. Configurator to come.",
     status: "Not ready to order online yet",
     cta: "See it →",
-  },
-  {
-    id: "wall-pieces",
-    name: "Wall pieces",
-    href: "products/wall-pieces.html",
-    tagline: "Openwork discs printed in clay and glazed by hand, made to hang on the wall.",
-    cta: "See it →",
-    cover: "media/products/wall-pieces/alter-8-cover.jpg",
-    coverAlt: "Alter 8, a green openwork wall hanger in front of its pattern drawn in light",
-  },
-  {
-    id: "mugs",
-    name: "Mugs",
-    href: "products/mugs.html",
-    tagline: "A printed clay mug whose wall follows a sine wave. Set the width, height, wave and multiplier, then the clay and glaze.",
   },
 ];
 
