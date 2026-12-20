@@ -11,6 +11,7 @@ import { PRODUCT_MEDIA } from "./media.js";
 //   id, name, href       the product page
 //   tagline              one line on the home page card
 //   soon                 true: shown as "coming soon", no link
+//   status               optional short line on the card, e.g. "Not ready to order online yet"
 //
 // Photos and clips are NOT listed here: they are the files in
 // media/products/<id>/ (see the README, "Changing photos"). The home page
@@ -43,6 +44,7 @@ export const PRODUCTS = [
     name: "Woven vessel",
     href: "products/woven-vessel.html",
     tagline: "Two walls of clay, printed together and joined by crossing layers like a weave. Configurator to come.",
+    status: "Not ready to order online yet",
     cta: "See it →",
   },
   {
