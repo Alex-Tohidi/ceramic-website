@@ -26,12 +26,12 @@ const DEFAULTS = {
   height: L.heightMm.default,
   multiplier: L.multiplier.default,
   sine: { ...MUG_GRAPHS.sine },
+  handle: false, // the owner's standard mug is a cup without a handle
 };
 
 const state = {
   ...DEFAULTS,
   sine: { ...DEFAULTS.sine },
-  handle: true,
   clay: CLAYS[0],
   glaze: GLAZES.find((g) => g.id === "brown") ?? GLAZES[0],
 };
@@ -136,7 +136,8 @@ function syncControls() {
   $("h-out").textContent = cm(state.height);
   $("m-out").textContent = depth().toFixed(2);
   drawGraph();
-  const atDefault = ["width", "height", "multiplier"].every((k) => state[k] === DEFAULTS[k]) && sameSine(state.sine, DEFAULTS.sine);
+  for (const o of document.querySelectorAll("#handles .mode-btn")) o.setAttribute("aria-checked", String((o.dataset.handle === "yes") === state.handle));
+  const atDefault = ["width", "height", "multiplier", "handle"].every((k) => state[k] === DEFAULTS[k]) && sameSine(state.sine, DEFAULTS.sine);
   $("defaults").dataset.atDefault = String(atDefault);
 }
 
@@ -148,7 +149,6 @@ $("defaults").addEventListener("click", () => {
 for (const b of document.querySelectorAll("#handles .mode-btn")) {
   b.addEventListener("click", () => {
     state.handle = b.dataset.handle === "yes";
-    for (const o of document.querySelectorAll("#handles .mode-btn")) o.setAttribute("aria-checked", String(o === b));
     update();
   });
 }
@@ -315,7 +315,7 @@ function update() {
     ["Foot", cm(s.footMm)],
     ["Steepest", `${Math.round(s.overhangDeg)}°`],
   ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
-  const held = d < state.multiplier - 0.005;
+  const held = Math.abs(d) < Math.abs(state.multiplier) - 0.005;
   $("printable").classList.toggle("warn", held);
   $("printable").textContent = held
     ? `Depth is held at ${d.toFixed(2)}: any deeper and the wall would lean more than ${MUG_GEOMETRY.maxOverhangDeg}° from upright, which clay cannot print. For a deeper wave, use fewer waves or a taller, narrower mug.`

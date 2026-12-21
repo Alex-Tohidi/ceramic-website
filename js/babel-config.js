@@ -6,7 +6,7 @@
 export const BABEL_LIMITS = {
   // the frequency is the number of circles in the plan and the number of
   // levels in the tower
-  frequency: { min: 5, max: 17, default: 8 },
+  frequency: { min: 5, max: 11, default: 8 },
   // base diameter; the quote is for 37 cm
   diameterMm: { min: 200, max: 370, step: 10, default: 370 },
   // Height, base included. The default and the least is the golden ratio
@@ -57,6 +57,16 @@ export const BABEL_PRICING = {
   // A small tower still takes a share of a kiln load and a minimum of work.
   minKilnShare: 0.4,
   minDays: 0.5,
+  // Studio price (owner, December 2026): the quote build-up above came out
+  // too high, so every tower is marked down along a straight line through
+  // these two set prices. They are for the tower alone; the page adds the
+  // LED light ($120) on top, so with the default green glaze it shows $1,500
+  // for the smallest standard tower and $3,800 for the largest. The blue
+  // glaze surcharge and the light are not marked down.
+  setPrices: [
+    { frequency: 5, diameterMm: 370, heightMm: 600, tower: 1380 },
+    { frequency: 11, diameterMm: 370, heightMm: 1200, tower: 3680 },
+  ],
   gstRegistered: false,
   gstRate: 0.1,
 };
