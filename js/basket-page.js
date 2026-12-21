@@ -1,6 +1,7 @@
 import "./site.js";
 import { basket } from "./basket.js";
 import { PRICING, COPY, ORDER_EMAIL } from "./config.js";
+import { loadFile, attachLine, kb } from "./attachments.js";
 
 const $ = (id) => document.getElementById(id);
 const aud = (x) => "$" + x.toLocaleString("en-AU", { maximumFractionDigits: 0 });
@@ -19,6 +20,9 @@ function render(items) {
       <div class="bi-main">
         <div class="bi-title">${esc(i.title)}</div>
         <ul class="bi-specs">${i.specs.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+        ${i.attachments?.length ? `<ul class="sketch-list bi-sketches">${i.attachments.map((a) => `
+          <li class="sketch-item" data-file="${esc(a.id)}">${a.type.startsWith("image/") ? `<img alt="Your sketch ${esc(a.name)}" />` : `<span class="sketch-tag">PDF</span>`}
+            <span class="sketch-name">${esc(a.name)}</span><span class="sketch-size">${esc(kb(a.size))}</span></li>`).join("")}</ul>` : ""}
         <div class="bi-code">${esc(i.code)}</div>
       </div>
       <div class="bi-side">
@@ -32,6 +36,24 @@ function render(items) {
       </div>
     </li>`).join("");
   $("subtotal").textContent = `${aud(basket.subtotal())} AUD`;
+  showThumbs();
+}
+
+// Sketch pictures, read back from where the basket keeps them.
+const urls = new Map();
+async function fileUrl(id) {
+  if (!urls.has(id)) {
+    const f = await loadFile(id);
+    urls.set(id, f?.blob ? URL.createObjectURL(f.blob) : null);
+  }
+  return urls.get(id);
+}
+function showThumbs() {
+  document.querySelectorAll("#basket-items .sketch-item[data-file] img").forEach(async (img) => {
+    const url = await fileUrl(img.closest("[data-file]").dataset.file);
+    if (url) img.src = url;
+    else img.replaceWith(Object.assign(document.createElement("span"), { className: "sketch-tag", textContent: "—" }));
+  });
 }
 basket.subscribe(render);
 
@@ -50,11 +72,49 @@ function orderText() {
   basket.items().forEach((i, n) => {
     lines.push(`${n + 1}. ${i.title} × ${i.qty}  ${aud(i.price * i.qty)} AUD`);
     for (const s of i.specs) lines.push(`   ${s}`);
+    if (i.attachments?.length) lines.push(`   ${attachLine(i.attachments)}`);
     lines.push(`   Design code: ${i.code}`, "");
   });
   lines.push(`Subtotal: ${aud(basket.subtotal())} AUD${PRICING.gstRegistered ? " incl. GST" : ""}, plus delivery`);
+  if (allFiles().length) lines.push("", "I have attached my sketches to this email.");
   lines.push("", "Name:", "Delivery address:", "Phone:");
   return lines.join("\n");
+}
+
+const allFiles = () => basket.items().flatMap((i) => i.attachments ?? []);
+
+// In the order dialog: each sketch with a button to save it, as an email
+// link cannot attach files itself.
+async function showDialogFiles() {
+  const files = allFiles();
+  $("order-files").hidden = files.length === 0;
+  $("order-file-list").replaceChildren(...await Promise.all(files.map(async (a) => {
+    const li = document.createElement("li");
+    li.className = "sketch-item";
+    const name = document.createElement("span");
+    name.className = "sketch-name";
+    name.textContent = a.name;
+    const size = document.createElement("span");
+    size.className = "sketch-size";
+    size.textContent = kb(a.size);
+    li.append(name, size);
+    const url = await fileUrl(a.id);
+    if (url) {
+      const save = document.createElement("a");
+      save.className = "link-btn";
+      save.href = url;
+      save.download = a.name;
+      save.textContent = "Save";
+      save.setAttribute("aria-label", `Save ${a.name}`);
+      li.append(save);
+    } else {
+      const gone = document.createElement("span");
+      gone.className = "sketch-size";
+      gone.textContent = "not found here: attach your own copy";
+      li.append(gone);
+    }
+    return li;
+  })));
 }
 
 const dialog = $("order-dialog");
@@ -64,6 +124,7 @@ $("request").addEventListener("click", () => {
   const mail = $("mail");
   mail.hidden = !ORDER_EMAIL;
   if (ORDER_EMAIL) mail.href = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent("Order request")}&body=${encodeURIComponent(text)}`;
+  showDialogFiles();
   dialog.showModal();
 });
 $("copy").addEventListener("click", async () => {

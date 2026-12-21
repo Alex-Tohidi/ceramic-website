@@ -528,6 +528,44 @@ dialog pre {
 .request-box textarea:focus { outline: 1px solid var(--ink); outline-offset: 1px; }
 .request-box .small { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
 
+/* Sketches attached to a request (js/attachments.js): a quiet dashed slot,
+   then each file as a row with its picture, name and size. */
+.sketch-attach { margin-top: 10px; }
+.sketch-pick {
+  display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box;
+  padding: 11px 12px; font: inherit; font-size: 13px; color: var(--ink); text-align: left;
+  background: transparent; border: 1px dashed var(--line); border-radius: var(--radius);
+  cursor: pointer; transition: border-color 0.15s, background 0.15s;
+}
+.sketch-pick:hover { border-color: var(--muted); background: var(--bg); }
+.sketch-pick:focus-visible { outline: 1px solid var(--ink); outline-offset: 1px; }
+.sketch-pick[hidden] { display: none; }
+.sketch-plus {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none;
+  border: 1px solid var(--line); font-size: 15px; line-height: 1; color: var(--muted);
+}
+.sketch-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.sketch-list:empty { display: none; }
+.sketch-item {
+  display: grid; grid-template-columns: 40px 1fr auto auto; align-items: center; gap: 10px;
+  padding: 6px 8px 6px 6px; background: var(--bg); border: 1px solid var(--line); font-size: 13px;
+}
+.sketch-item img { width: 40px; height: 40px; object-fit: cover; display: block; background: var(--ink); }
+.sketch-tag {
+  display: grid; place-items: center; width: 40px; height: 40px;
+  font-family: var(--font-label); font-size: var(--label-size); letter-spacing: var(--label-track);
+  color: var(--muted); border: 1px solid var(--line);
+}
+.sketch-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sketch-size { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.sketch-error { margin: 6px 0 0; font-size: 12px; color: var(--ink); border-left: 2px solid var(--muted); padding-left: 8px; }
+.bi-sketches { margin: 4px 0 6px; max-width: 420px; }
+.bi-sketches .sketch-item { grid-template-columns: 40px 1fr auto; }
+.order-files { margin: 0 0 14px; font-size: 13px; }
+.order-files p { margin: 0 0 6px; color: var(--muted); }
+.order-files strong { color: var(--ink); font-weight: 500; }
+.order-files .sketch-item { grid-template-columns: 1fr auto auto; padding-left: 10px; }
+
 @media (min-width: 700px) {
   .product-media .work-lead { grid-column: span 2; }
   .product-media .work-lead .work-media { aspect-ratio: auto; min-height: 240px; }

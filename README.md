@@ -23,6 +23,14 @@ clips 7 s, silent, H.264, under about 2 MB.
 The basket lives in the visitor's browser. Payment is not connected yet: the
 basket ends in an order request emailed to `ORDER_EMAIL`.
 
+Visitors can attach up to three sketches or drawings to a piece, in the
+"Your requests" box on every product page (`js/attachments.js`). Photos are
+shrunk in their browser to 1600 px JPEGs; PDFs must be under 1.5 MB. As an
+email link cannot carry files, the basket keeps the files in the browser, the
+order email names them, and the order dialog offers each one to save so the
+visitor can attach it before sending. Limits are in `LIMITS` at the top of
+`js/attachments.js`.
+
 The look ("Kiln": dark room, lit object, Cormorant Garamond headings and
 Hanken Grotesk text) is set by the colour and type tokens at the top of
 `css/styles.css`.
@@ -111,6 +119,7 @@ It can be hosted as-is on GitHub Pages, Netlify, Cloudflare Pages or any web hos
 | `js/pricing.js` | The price build-up. |
 | `js/app.js` | The configurator page: 3D preview, controls, price panel, add to basket. |
 | `js/basket.js`, `js/basket-page.js` | The basket and the order request. |
+| `js/attachments.js` | Sketches attached to a request: checks, shrinking, keeping them with the basket. |
 | `js/site.js` | Shared by every page: basket count, background, design direction picker. |
 | `tools/export_profiles.py` | Exports a profile curve from a Rhino `.3dm` file. |
 

@@ -40,7 +40,8 @@ The site has four parts:
 Shared by every page: `js/site.js` (basket count, lattice background, footer
 year), `js/background.js`, `css/styles.css`. Every product page also loads
 `js/product-template.js` (render note and the "Your requests" box) and
-`js/product-media.js` (its photos under the configurator).
+`js/product-media.js` (its photos under the configurator). Sketches a
+visitor attaches in "Your requests" are handled by `js/attachments.js`.
 
 ## Run and test
 
