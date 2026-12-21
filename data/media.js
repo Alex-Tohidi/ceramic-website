@@ -371,6 +371,31 @@ export const PRODUCT_MEDIA = {
         "caption": "The same weave on a tall vase, 80 cm",
         "alt": "Woven vase: The same weave on a tall vase, 80 cm",
         "check": true
+      },
+      {
+        "kind": "clip",
+        "clip": "media/products/woven-vessel/woven-candle-lit.mp4",
+        "poster": "media/products/woven-vessel/woven-candle-lit.jpg",
+        "title": "Candle lit",
+        "caption": "A pink and white glazed vessel with a candle inside, seen from above and below",
+        "alt": "Candle lit: A pink and white glazed vessel with a candle inside, seen from above and below",
+        "check": true
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/woven-vessel/woven-white.jpg",
+        "title": "White weave",
+        "caption": "A woven vessel in white glaze",
+        "alt": "White weave: A woven vessel in white glaze",
+        "check": true
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/woven-vessel/woven-from-above.jpg",
+        "title": "From above",
+        "caption": "Woven vessels from above: white glaze over brown clay",
+        "alt": "From above: Woven vessels from above: white glaze over brown clay",
+        "check": true
       }
     ],
     "cover": "media/products/woven-vessel/cover.jpg"
