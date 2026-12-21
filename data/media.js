@@ -174,9 +174,8 @@ export const PRODUCT_MEDIA = {
         "kind": "photo",
         "image": "media/products/mugs/004.jpg",
         "title": "Sine wave forms",
-        "caption": "Printed forms with one and two bulges, in a purple glaze",
-        "alt": "Sine wave forms: Printed forms with one and two bulges, in a purple glaze",
-        "check": true
+        "caption": "Printed forms with one and two bulges, in a purple glaze, tallest in the set 40 cm",
+        "alt": "Sine wave forms: Printed forms with one and two bulges, in a purple glaze, tallest in the set 40 cm"
       }
     ],
     "cover": "media/products/mugs/001.jpg"
