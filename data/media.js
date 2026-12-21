@@ -377,9 +377,8 @@ export const PRODUCT_MEDIA = {
         "clip": "media/products/woven-vessel/woven-candle-lit.mp4",
         "poster": "media/products/woven-vessel/woven-candle-lit.jpg",
         "title": "Candle lit",
-        "caption": "A pink and white glazed vessel with a candle inside, seen from above and below",
-        "alt": "Candle lit: A pink and white glazed vessel with a candle inside, seen from above and below",
-        "check": true
+        "caption": "A red copper and brown glazed vessel with a candle inside, seen from above and side",
+        "alt": "Candle lit: A red copper and brown glazed vessel with a candle inside, seen from above and side"
       },
       {
         "kind": "photo",
