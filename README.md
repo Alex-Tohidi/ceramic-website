@@ -54,7 +54,7 @@ and the site follows; no code to edit.
 | `media/products/wall-pieces/` | The Wall pieces page, and its home page card |
 | `media/products/mugs/` | Under the Mugs designer, and its home page card |
 | `media/works/` | The Works page (one-of-a-kind pieces), first four on the home page |
-| `media/works/<collection>/` | A collection under the pieces on the Works page (3D printed vessels, Woven vessels, Handmade ceramics): its photos, and `about.txt` like an architecture project. `media/works/order.txt` sets their order |
+| `media/works/<collection>/` | A collection under the pieces on the Works page (3D printed vessels, Handmade ceramics): its photos, and `about.txt` like an architecture project. `media/works/order.txt` sets their order |
 | `media/architecture/<project>/` | One project on the Architecture page each: its photos and clips, and `about.txt` (first line the name, second line a subtitle, then the text, with a blank line between paragraphs) |
 | `media/home/cover.mp4` | The video at the top of the home page (keep this name) |
 | `media/architecture/order.txt` | The order of the Architecture projects, one folder name per line; a line `## Name` starts a group (now "Building in earth" and "Computation"). Folders not listed go at the end of the first group. |
@@ -341,5 +341,6 @@ fold rhythm and the clay, and the sheet folds live.
 - Not for sale online yet: a large "Under construction" note at the top of
   the options shows a design number (for example `FF-F12-D30-C-3X-POR`:
   frequency, diameter in cm, C centre point or R centre ring, fold rhythm,
-  clay) and an email button with the design filled in. Remove the note (the
-  `build-note` block) once it can be ordered. "Copy the folded points for Rhino" copies the vertices.
+  clay) and an email button with the design filled in. The Woven vessel page
+  has the same note with design number `WV-01`. Remove the notes (the
+  `build-note` blocks) once the products can be ordered. "Copy the folded points for Rhino" copies the vertices.
