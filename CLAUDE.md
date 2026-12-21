@@ -30,6 +30,9 @@ The site has four parts:
     and linear graphs of `Design files/testmug.gh`: plain sliders, the
     wave as a draggable graph, a Default button, and a depth held back so
     the wall never leans past 45°; the page never says "Grasshopper").
+  - Frequency Flower: `products/frequency-flower.html`, `js/flower-*.js`
+    (the pendant's frequency pattern as a hinged sheet folded by gravity;
+    not for sale online yet).
 - **Works** (`works.html`, `js/works-page.js`, `data/works.js`): one-of-a-kind
   art pieces made to commission, not sold as products.
 - **Architecture** (`architecture.html` lists projects,
@@ -43,7 +46,8 @@ The site has four parts:
 Shared by every page: `js/site.js` (basket count, lattice background, footer
 year), `js/background.js`, `css/styles.css`. Every product page also loads
 `js/product-template.js` (render note and the "Your requests" box) and
-`js/product-media.js` (its photos under the configurator).
+`js/product-media.js` (its photos under the configurator). Sketches a
+visitor attaches in "Your requests" are handled by `js/attachments.js`.
 
 ## Run and test
 

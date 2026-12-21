@@ -25,11 +25,12 @@ export const MUG_GRAPHS = {
 };
 
 export const MUG_LIMITS = {
-  // The owner's ranges. The script's own values are 110 mm wide (2 × 155 ×
-  // 0.355) and 90 mm high; the default height is the nearest allowed, 100.
+  // The owner's ranges. The page opens on the owner's chosen design (Dec
+  // 2026): a near-straight mug 11 cm wide and 10 cm high, depth 0.03 (so the wave grips visibly move it). The script's
+  // own depth is MUG_GRAPHS.linear.A (1.15).
   widthMm: { min: 70, max: 250, step: 1, default: 110 }, // widest, outside
   heightMm: { min: 100, max: 300, step: 1, default: 100 }, // foot to rim
-  multiplier: { min: 0, max: 3, step: 0.01, default: Math.round(MUG_GRAPHS.linear.A * 100) / 100 },
+  multiplier: { min: -3, max: 3, step: 0.01, default: 0.03 }, // below 0 the wave turns over: bulges become waists
   // the sine graph's grips stay inside its 0..1 square, at least this far
   // apart across: 0.04 is 12 waves from foot to rim
   sineMinGap: 0.04,
@@ -57,18 +58,22 @@ export const MUG_GEOMETRY = {
 export const MUG_PRICING = {
   ...PRICING,
   glazeSides: 1, // glazeAreaCm2 already counts inside and outside
-  print: { ...PRICING.print, setupHours: 0.1 },
+  // A mug is dipped: a thin coat, and what runs off goes back in the bucket,
+  // so it uses about a third of the glaze per cm² of a brushed pendant.
+  glazeMaterialsReference: { ...PRICING.glazeMaterialsReference, areaCm2: PRICING.glazeMaterialsReference.areaCm2 * 3 },
+  print: { ...PRICING.print, setupHours: 0.05 },
   hardware: {},
   labour: [
     { label: "Finishing", detail: "Trimming the rim, sponging, cleaning before bisque", hours: 0.1 },
-    { label: "Glazing", detail: "Dipping and cleaning the foot", hours: 0.2 },
+    { label: "Glazing", detail: "Dipping and cleaning the foot", hours: 0.1 },
     { label: "Packing", hours: 0.1 },
-    { label: "Ordering and file prep", detail: "Customer contact, preparing the print file", hours: 0.15 },
+    { label: "Ordering and file prep", detail: "Customer contact, preparing the print file", hours: 0.05 },
   ],
   kiln: { ...PRICING.kiln, pieceName: "mugs" },
-  kilnShare: { pieces: 10, widthMm: 300, heightMm: 300, maxPieces: 80 },
+  kilnShare: { pieces: 10, widthMm: 300, heightMm: 300, maxPieces: 100 },
   handleExtra: 25, // added to the customer price as it is
   reverseGlazeExtra: 0,
+  failureRate: 0.1, // a small, plain-walled piece cracks less often than a pendant
   margin: 0.2, // as the candle holder
 };
 

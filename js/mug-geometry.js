@@ -20,9 +20,16 @@ export function sineGraph(t, S) {
   return S.crossY + (S.crestY - S.crossY) * Math.cos((Math.PI / 2) * (t - S.crestX) / q);
 }
 
-/** Linear(Sine(t)): the radius before scaling, never below a small floor. */
+/**
+ * Linear(Sine(t)): the radius before scaling, never below a small floor.
+ * A negative multiplier turns the wave over about its middle line, so crests
+ * become troughs and the wave keeps the same height either way.
+ */
 export function graphValue(t, { sine, multiplier }, Gr) {
-  return Math.max(0.02, multiplier * sineGraph(t, sine ?? Gr.sine) + Gr.linear.B);
+  const S = sine ?? Gr.sine;
+  const y = sineGraph(t, S);
+  const wave = multiplier < 0 ? 2 * S.crossY - y : y;
+  return Math.max(0.02, Math.abs(multiplier) * wave + Gr.linear.B);
 }
 
 /** How many bulges the sine graph makes from foot to rim. */
@@ -55,9 +62,10 @@ export function steepestDeg(p, Gr, G) {
 }
 
 /**
- * The deepest wave that still prints: the largest multiplier, up to the one
- * asked for, whose wall leans no more than G.maxOverhangDeg. The lean only
- * grows with the multiplier, so a bisection finds it.
+ * The deepest wave that still prints: the multiplier nearest the one asked
+ * for, on the same side of 0, whose wall leans no more than
+ * G.maxOverhangDeg. A negative multiplier turns the wave over. The lean only
+ * grows as the multiplier moves away from 0, so a bisection finds it.
  */
 export function printableDepth(p, Gr, G) {
   if (steepestDeg(p, Gr, G) <= G.maxOverhangDeg) return p.multiplier;

@@ -4,13 +4,15 @@ import { buildMug, graphValue, profile, bulges, printableDepth, steepestDeg } fr
 import { mugPrice, piecesPerLoad, roundPrice } from "../js/mug-pricing.js";
 import { MUG_LIMITS as L, MUG_GRAPHS, MUG_GEOMETRY, MUG_PRICING, CLAYS, GLAZES } from "../js/mug-config.js";
 
-const DEF = { width: L.widthMm.default, height: L.heightMm.default, sine: MUG_GRAPHS.sine, multiplier: L.multiplier.default };
+// the script's own shape, which most tests use: the owner's default is a plain cylinder
+const DEF = { width: L.widthMm.default, height: L.heightMm.default, sine: MUG_GRAPHS.sine, multiplier: MUG_GRAPHS.linear.A };
 const build = (o = {}) => buildMug({ ...DEF, ...o }, MUG_GRAPHS, MUG_GEOMETRY);
 
-test("limits are the owner's; defaults follow the script", () => {
+test("limits and defaults are the owner's: a near-straight mug 11 × 10 cm", () => {
   assert.deepEqual([L.widthMm.min, L.widthMm.max], [70, 250]);
   assert.deepEqual([L.heightMm.min, L.heightMm.max], [100, 300]);
-  assert.equal(L.multiplier.default, 1.15);
+  assert.equal(L.multiplier.default, 0.03);
+  assert.equal(L.heightMm.default, 100);
   assert.ok(Math.abs(bulges(MUG_GRAPHS.sine) - 1) < 0.01); // one bulge, crest at mid-height
   // the script's radii: 155 × Linear(Sine(t)), widest about 55 mm
   const mid = 155 * graphValue(0.5, { sine: MUG_GRAPHS.sine, multiplier: MUG_GRAPHS.linear.A }, MUG_GRAPHS);
@@ -60,10 +62,11 @@ test("the kiln share follows the size: a pendant-sized piece is 10 to a load", (
   assert.ok(piecesPerLoad({ width: 250, height: 300 }, MUG_PRICING) < 20);
 });
 
-test("prices sit in the owner's range for mugs: about $90 small, under $250 at 15 cm", () => {
-  const small = roundPrice(price({ width: 70, height: 100, handle: false }));
-  assert.ok(small >= 75 && small <= 100, `small ${small}`);
-  assert.ok(roundPrice(price({ width: 150, height: 150 })) <= 250);
+test("the owner's price: the standard mug is $70 without a handle, $95 with", () => {
+  const std = { width: 110, height: 100, multiplier: L.multiplier.default };
+  assert.equal(roundPrice(price({ ...std, handle: false })), 70);
+  assert.equal(roundPrice(price({ ...std, handle: true })), 95);
+  assert.ok(roundPrice(price({ width: 150, height: 150 })) <= 150);
 });
 
 test("the depth is held back so the wall never leans past the limit", () => {
@@ -76,6 +79,13 @@ test("the depth is held back so the wall never leans past the limit", () => {
     assert.ok(d <= p.multiplier);
     assert.ok(steepestDeg({ ...p, multiplier: d }, MUG_GRAPHS, MUG_GEOMETRY) <= lim + 0.01);
     assert.ok(build({ ...o, multiplier: d }).stats.overhangDeg <= lim + 0.5);
+  }
+  // a negative depth turns the wave over and is held back the same way
+  for (const o of [{ multiplier: -3 }, { sine: many, multiplier: -3 }]) {
+    const p = { ...DEF, ...o };
+    const d = printableDepth(p, MUG_GRAPHS, MUG_GEOMETRY);
+    assert.ok(d < 0 && d >= p.multiplier);
+    assert.ok(steepestDeg({ ...p, multiplier: d }, MUG_GRAPHS, MUG_GEOMETRY) <= lim + 0.01);
   }
   // a gentle design is left alone
   const gentle = { ...DEF, multiplier: 0.3 };
