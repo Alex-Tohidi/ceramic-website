@@ -384,9 +384,8 @@ export const PRODUCT_MEDIA = {
         "kind": "photo",
         "image": "media/products/woven-vessel/woven-white.jpg",
         "title": "White weave",
-        "caption": "A woven vessel in white glaze",
-        "alt": "White weave: A woven vessel in white glaze",
-        "check": true
+        "caption": "A woven porcelain vessel, fighting the gravity by relying on plasticity of clay",
+        "alt": "White weave: A woven porcelain vessel, fighting the gravity by relying on plasticity of clay"
       },
       {
         "kind": "photo",
