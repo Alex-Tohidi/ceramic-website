@@ -53,8 +53,7 @@ export const PRODUCT_MEDIA = {
         "image": "media/products/babel-in-bloom/babel-in-bloom-arches-close-up.jpg",
         "title": "The arches, close up",
         "caption": "Printed layers and woven texture, lit from inside at night",
-        "alt": "The arches, close up: Printed layers and woven texture, lit from inside at night",
-        "check": true
+        "alt": "The arches, close up: Printed layers and woven texture, lit from inside at night"
       }
     ],
     "cover": "media/products/babel-in-bloom/babel-in-bloom-tower.jpg"
