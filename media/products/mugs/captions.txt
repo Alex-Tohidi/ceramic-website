@@ -2,7 +2,8 @@
 # One line per file, in the order to show them: file name | title | caption
 # A caption starting with "?" shows in red until you check it and delete the "?".
 # cover.jpg (optional) is the home page card and the first, larger picture.
-001.jpg | Two cups | ?Two turquoise cups, one flared and one bellied, glazed inside and out
-002.jpg | Turquoise cup | ?A tall cup with a gentle wave, turquoise glaze over speckled clay
-003.jpg | Before glazing | ?A straight cup, fired bare, its printed layers showing
-004.jpg | Sine wave forms | ?Printed forms with one and two bulges, in a purple glaze
+001.jpg | Two cups | Copper glazed inside and out
+002.jpg | Turquoise cup | A tall cup with a gentle wave, turquoise glaze over speckled clay
+003.jpg | Before glazing | No glaze
+004.jpg | Sine wave forms | Printed forms with one and two bulges, in a purple glaze, tallest in the set 40 cm
+005.jpg | Turquoise and brown drip | A wavy printed mug, turquoise glaze running in drips over a dark brown base

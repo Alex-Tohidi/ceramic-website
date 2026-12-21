@@ -3,10 +3,12 @@
 //  - under the 3D preview, a note that the render is indicative (under the
 //    price card on a phone, where the 3D view is pinned)
 //  - in the price card, a box for the visitor's own requests, which goes into
-//    the basket and the order email with the design (see js/basket.js)
+//    the basket and the order email with the design (see js/basket.js), with
+//    room to attach a sketch or drawing (see js/attachments.js)
 //  - on every product page, a line inviting custom sizes and designs
 
 import { ORDER_EMAIL } from "./config.js";
+import { pending, prepare, ACCEPT, LIMITS, kb } from "./attachments.js";
 
 const CUSTOM_NOTE = "For a custom size or design, contact us.";
 
@@ -44,8 +46,87 @@ if (card && !document.getElementById("special-request")) {
     <label for="special-request">Your requests <span class="optional">optional</span></label>
     <textarea id="special-request" rows="3" maxlength="1000"
       placeholder="Anything else for this piece: a colour you have in mind, a size or a date you need it by…"></textarea>
-    <p class="small">Sent with your order request. We will reply before anything is made.</p>`;
+    <div class="sketch-attach">
+      <input type="file" id="sketch-file" accept="${ACCEPT}" multiple hidden />
+      <button type="button" class="sketch-pick" id="sketch-pick" aria-describedby="sketch-hint">
+        <span class="sketch-plus" aria-hidden="true">+</span> Attach a sketch or drawing
+      </button>
+      <p class="small" id="sketch-hint">For a special shape, size or glaze. JPG, PNG or PDF, up to ${LIMITS.maxFiles} files. Photos are made smaller here; a PDF must be under ${kb(LIMITS.pdfBytes)}.</p>
+      <ul class="sketch-list" id="sketch-list" aria-live="polite"></ul>
+      <p class="sketch-error" id="sketch-error" role="alert" hidden></p>
+    </div>
+    <p class="small">Sent with your order request. We will look at it and reply before anything is made.</p>`;
   card.prepend(box);
+  setUpSketches(box);
+}
+
+function setUpSketches(box) {
+  const input = box.querySelector("#sketch-file");
+  const pick = box.querySelector("#sketch-pick");
+  const list = box.querySelector("#sketch-list");
+  const error = box.querySelector("#sketch-error");
+  const urls = new Map();
+  const showError = (msg) => { error.textContent = msg; error.hidden = !msg; };
+
+  pick.addEventListener("click", () => input.click());
+  input.addEventListener("change", async () => {
+    const files = [...input.files];
+    input.value = "";
+    showError("");
+    const messages = [];
+    for (const file of files) {
+      if (pending.list().length >= LIMITS.maxFiles) {
+        messages.push(`Up to ${LIMITS.maxFiles} files for each piece. For more, send them by email.`);
+        break;
+      }
+      try {
+        pending.add(await prepare(file));
+      } catch (e) {
+        messages.push(e.message);
+      }
+    }
+    showError(messages.join(" "));
+  });
+
+  list.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-remove]");
+    if (b) pending.remove(b.dataset.remove);
+  });
+
+  pending.subscribe((files) => {
+    for (const [id, url] of urls) if (!files.some((f) => f.id === id)) { URL.revokeObjectURL(url); urls.delete(id); }
+    list.replaceChildren(...files.map((f) => {
+      const li = document.createElement("li");
+      li.className = "sketch-item";
+      if (f.type.startsWith("image/")) {
+        if (!urls.has(f.id)) urls.set(f.id, URL.createObjectURL(f.blob));
+        const img = document.createElement("img");
+        img.src = urls.get(f.id);
+        img.alt = `Your sketch ${f.name}`;
+        li.append(img);
+      } else {
+        const tag = document.createElement("span");
+        tag.className = "sketch-tag";
+        tag.textContent = "PDF";
+        li.append(tag);
+      }
+      const name = document.createElement("span");
+      name.className = "sketch-name";
+      name.textContent = f.name;
+      const size = document.createElement("span");
+      size.className = "sketch-size";
+      size.textContent = kb(f.size);
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "link-btn";
+      rm.dataset.remove = f.id;
+      rm.textContent = "Remove";
+      rm.setAttribute("aria-label", `Remove ${f.name}`);
+      li.append(name, size, rm);
+      return li;
+    }));
+    pick.hidden = files.length >= LIMITS.maxFiles;
+  });
 }
 
 // For a custom size or design, contact us: under the price, or under the

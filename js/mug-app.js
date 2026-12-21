@@ -11,6 +11,7 @@ import { mugPrice, roundPrice } from "./mug-pricing.js";
 import { setBackgroundTint } from "./site.js";
 import { basket } from "./basket.js";
 import { ORDER_EMAIL } from "./config.js";
+import { pending, attachLine } from "./attachments.js";
 import { addLayerLines } from "./layerLines.js";
 import { candleMaterial } from "./candle-material.js";
 import { dimensionLines } from "./dimensionLines.js";
@@ -20,18 +21,18 @@ const aud = (x) => "$" + Math.round(x).toLocaleString("en-AU");
 const cm = (mm) => `${(mm / 10).toFixed(1).replace(/\.0$/, "")} cm`;
 const pct = (x) => `${Math.round(x * 100)}%`;
 
-// Opens on the studio's original design (the script's values).
+// Opens on the studio's standard mug: straight, 11 × 10 cm (js/mug-config.js).
 const DEFAULTS = {
   width: L.widthMm.default,
   height: L.heightMm.default,
   multiplier: L.multiplier.default,
   sine: { ...MUG_GRAPHS.sine },
+  handle: false, // the owner's standard mug is a cup without a handle
 };
 
 const state = {
   ...DEFAULTS,
   sine: { ...DEFAULTS.sine },
-  handle: true,
   clay: CLAYS[0],
   glaze: GLAZES.find((g) => g.id === "brown") ?? GLAZES[0],
 };
@@ -136,7 +137,8 @@ function syncControls() {
   $("h-out").textContent = cm(state.height);
   $("m-out").textContent = depth().toFixed(2);
   drawGraph();
-  const atDefault = ["width", "height", "multiplier"].every((k) => state[k] === DEFAULTS[k]) && sameSine(state.sine, DEFAULTS.sine);
+  for (const o of document.querySelectorAll("#handles .mode-btn")) o.setAttribute("aria-checked", String((o.dataset.handle === "yes") === state.handle));
+  const atDefault = ["width", "height", "multiplier", "handle"].every((k) => state[k] === DEFAULTS[k]) && sameSine(state.sine, DEFAULTS.sine);
   $("defaults").dataset.atDefault = String(atDefault);
 }
 
@@ -148,7 +150,6 @@ $("defaults").addEventListener("click", () => {
 for (const b of document.querySelectorAll("#handles .mode-btn")) {
   b.addEventListener("click", () => {
     state.handle = b.dataset.handle === "yes";
-    for (const o of document.querySelectorAll("#handles .mode-btn")) o.setAttribute("aria-checked", String(o === b));
     update();
   });
 }
@@ -315,7 +316,7 @@ function update() {
     ["Foot", cm(s.footMm)],
     ["Steepest", `${Math.round(s.overhangDeg)}°`],
   ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
-  const held = d < state.multiplier - 0.005;
+  const held = Math.abs(d) < Math.abs(state.multiplier) - 0.005;
   $("printable").classList.toggle("warn", held);
   $("printable").textContent = held
     ? `Depth is held at ${d.toFixed(2)}: any deeper and the wall would lean more than ${MUG_GEOMETRY.maxOverhangDeg}° from upright, which clay cannot print. For a deeper wave, use fewer waves or a taller, narrower mug.`
@@ -396,6 +397,7 @@ $("add").addEventListener("click", () => {
       ...specs().map((x) => `- ${x}`),
       `- Price shown: ${aud(roundPrice(current.pb.total))} AUD`,
       ...(request ? ["", `My requests: ${request}`] : []),
+      ...(pending.list().length ? ["", `${attachLine(pending.list())} (attached to this email)`] : []),
     ];
     location.href = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent("Mug order")}&body=${encodeURIComponent(lines.join("\n"))}`;
     return;

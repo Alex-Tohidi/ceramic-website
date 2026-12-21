@@ -39,6 +39,20 @@ export const PRODUCT_MEDIA = {
         "title": "The openings",
         "caption": "Arches cut by hand through the printed walls",
         "alt": "The openings: Arches cut by hand through the printed walls"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/babel-in-bloom/babel-in-bloom-lit-from-above.jpg",
+        "title": "Lit, from above",
+        "caption": "The crown and the petals of each level, with the light on in the studio",
+        "alt": "Lit, from above: The crown and the petals of each level, with the light on in the studio"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/babel-in-bloom/babel-in-bloom-arches-close-up.jpg",
+        "title": "The arches, close up",
+        "caption": "Printed layers and woven texture, lit from inside at night",
+        "alt": "The arches, close up: Printed layers and woven texture, lit from inside at night"
       }
     ],
     "cover": "media/products/babel-in-bloom/babel-in-bloom-tower.jpg"
@@ -167,33 +181,36 @@ export const PRODUCT_MEDIA = {
         "kind": "photo",
         "image": "media/products/mugs/001.jpg",
         "title": "Two cups",
-        "caption": "Two turquoise cups, one flared and one bellied, glazed inside and out",
-        "alt": "Two cups: Two turquoise cups, one flared and one bellied, glazed inside and out",
-        "check": true
+        "caption": "Copper glazed inside and out",
+        "alt": "Two cups: Copper glazed inside and out"
       },
       {
         "kind": "photo",
         "image": "media/products/mugs/002.jpg",
         "title": "Turquoise cup",
         "caption": "A tall cup with a gentle wave, turquoise glaze over speckled clay",
-        "alt": "Turquoise cup: A tall cup with a gentle wave, turquoise glaze over speckled clay",
-        "check": true
+        "alt": "Turquoise cup: A tall cup with a gentle wave, turquoise glaze over speckled clay"
       },
       {
         "kind": "photo",
         "image": "media/products/mugs/003.jpg",
         "title": "Before glazing",
-        "caption": "A straight cup, fired bare, its printed layers showing",
-        "alt": "Before glazing: A straight cup, fired bare, its printed layers showing",
-        "check": true
+        "caption": "No glaze",
+        "alt": "Before glazing: No glaze"
       },
       {
         "kind": "photo",
         "image": "media/products/mugs/004.jpg",
         "title": "Sine wave forms",
-        "caption": "Printed forms with one and two bulges, in a purple glaze",
-        "alt": "Sine wave forms: Printed forms with one and two bulges, in a purple glaze",
-        "check": true
+        "caption": "Printed forms with one and two bulges, in a purple glaze, tallest in the set 40 cm",
+        "alt": "Sine wave forms: Printed forms with one and two bulges, in a purple glaze, tallest in the set 40 cm"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/mugs/005.jpg",
+        "title": "Turquoise and brown drip",
+        "caption": "A wavy printed mug, turquoise glaze running in drips over a dark brown base",
+        "alt": "Turquoise and brown drip: A wavy printed mug, turquoise glaze running in drips over a dark brown base"
       }
     ],
     "cover": "media/products/mugs/001.jpg"
@@ -410,6 +427,36 @@ export const PRODUCT_MEDIA = {
         "title": "Solid cylinder",
         "caption": "For comparison: the same clay and volume, printed as one solid wall.",
         "alt": "Solid cylinder: For comparison: the same clay and volume, printed as one solid wall."
+      },
+      {
+        "kind": "clip",
+        "clip": "media/products/woven-vessel/woven-candle-lit.mp4",
+        "poster": "media/products/woven-vessel/woven-candle-lit.jpg",
+        "title": "Candle lit",
+        "caption": "A red copper and brown glazed vessel with a candle inside, seen from above and side",
+        "alt": "Candle lit: A red copper and brown glazed vessel with a candle inside, seen from above and side"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/woven-vessel/woven-white.jpg",
+        "title": "White weave",
+        "caption": "A woven porcelain vessel, fighting the gravity by relying on plasticity of clay",
+        "alt": "White weave: A woven porcelain vessel, fighting the gravity by relying on plasticity of clay"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/woven-vessel/woven-from-above.jpg",
+        "title": "From above",
+        "caption": "Woven vessels from above: terracotta clay with washed white glaze",
+        "alt": "From above: Woven vessels from above: terracotta clay with washed white glaze"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/woven-vessel/woven-drip-glaze.jpg",
+        "title": "Drip glaze",
+        "caption": "A woven vase with green and blue glaze running over the clay",
+        "alt": "Drip glaze: A woven vase with green and blue glaze running over the clay",
+        "check": true
       }
     ],
     "cover": "media/products/woven-vessel/cover.jpg"
@@ -678,6 +725,13 @@ export const WORKS_COLLECTIONS = [
         "title": "Green vessels",
         "caption": "Wheel-thrown stoneware, green and Shino glazes, gas fired.",
         "alt": "Green vessels: Wheel-thrown stoneware, green and Shino glazes, gas fired."
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/vase-roses-reflection.jpg",
+        "title": "Vase with roses",
+        "caption": "Hand thrown stoneware on the wheel, green glaze. Roses, reflection.",
+        "alt": "Vase with roses: Hand thrown stoneware on the wheel, green glaze. Roses, reflection."
       },
       {
         "kind": "photo",
