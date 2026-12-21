@@ -253,8 +253,8 @@ The controls (the page never says "Grasshopper"; visitors do not know it):
   and a note says why.
 
 **Default** sets everything back to the studio's standard mug, the owner's
-choice: a straight mug 11 cm wide and 10 cm high (depth 0, the wave graph at
-the script's saved grips, ready for when depth is raised), without a handle. The script's own
+choice: a near-straight mug 11 cm wide and 10 cm high (depth 0.03, the wave graph at
+the script's saved grips, so dragging it shapes the wall), without a handle. The script's own
 depth was 1.15. Under the depth: what the mug holds (filled to 1 cm
 under the rim), the rim and foot, and the steepest lean of the wall. The
 washing note is `MUG_COPY.care`.
@@ -281,7 +281,7 @@ pendant's build-up, with
   separately and attached by hand (`MUG_COPY.handle`). Both choices show
   their price.
 
-The owner set the standard straight mug (11 × 10 cm) at $70 without a
+The owner set the standard mug (11 × 10 cm) at $70 without a
 handle, $95 with one. That gives about $55 for the smallest cup (7 × 10 cm,
 no handle), $115 at 15 × 15 cm, $170 at 18 × 20 cm and $355 for the largest
 (25 × 30 cm, about 9 litres), all straight and without a handle. Postage is

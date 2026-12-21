@@ -8,10 +8,10 @@ import { MUG_LIMITS as L, MUG_GRAPHS, MUG_GEOMETRY, MUG_PRICING, CLAYS, GLAZES }
 const DEF = { width: L.widthMm.default, height: L.heightMm.default, sine: MUG_GRAPHS.sine, multiplier: MUG_GRAPHS.linear.A };
 const build = (o = {}) => buildMug({ ...DEF, ...o }, MUG_GRAPHS, MUG_GEOMETRY);
 
-test("limits and defaults are the owner's: a straight mug 11 × 10 cm", () => {
+test("limits and defaults are the owner's: a near-straight mug 11 × 10 cm", () => {
   assert.deepEqual([L.widthMm.min, L.widthMm.max], [70, 250]);
   assert.deepEqual([L.heightMm.min, L.heightMm.max], [100, 300]);
-  assert.equal(L.multiplier.default, 0);
+  assert.equal(L.multiplier.default, 0.03);
   assert.equal(L.heightMm.default, 100);
   assert.ok(Math.abs(bulges(MUG_GRAPHS.sine) - 1) < 0.01); // one bulge, crest at mid-height
   // the script's radii: 155 × Linear(Sine(t)), widest about 55 mm
@@ -62,7 +62,7 @@ test("the kiln share follows the size: a pendant-sized piece is 10 to a load", (
   assert.ok(piecesPerLoad({ width: 250, height: 300 }, MUG_PRICING) < 20);
 });
 
-test("the owner's price: the standard straight mug is $70 without a handle, $95 with", () => {
+test("the owner's price: the standard mug is $70 without a handle, $95 with", () => {
   const std = { width: 110, height: 100, multiplier: L.multiplier.default };
   assert.equal(roundPrice(price({ ...std, handle: false })), 70);
   assert.equal(roundPrice(price({ ...std, handle: true })), 95);
