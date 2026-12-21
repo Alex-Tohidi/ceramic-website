@@ -167,9 +167,8 @@ export const PRODUCT_MEDIA = {
         "kind": "photo",
         "image": "media/products/mugs/003.jpg",
         "title": "Before glazing",
-        "caption": "A straight cup, fired bare, its printed layers showing",
-        "alt": "Before glazing: A straight cup, fired bare, its printed layers showing",
-        "check": true
+        "caption": "No glaze",
+        "alt": "Before glazing: No glaze"
       },
       {
         "kind": "photo",
