@@ -39,6 +39,20 @@ export const PRODUCT_MEDIA = {
         "title": "The openings",
         "caption": "Arches cut by hand through the printed walls",
         "alt": "The openings: Arches cut by hand through the printed walls"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/babel-in-bloom/babel-in-bloom-lit-from-above.jpg",
+        "title": "Lit, from above",
+        "caption": "The crown and the petals of each level, with the light on in the studio",
+        "alt": "Lit, from above: The crown and the petals of each level, with the light on in the studio"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/babel-in-bloom/babel-in-bloom-arches-close-up.jpg",
+        "title": "The arches, close up",
+        "caption": "Printed layers and woven texture, lit from inside at night",
+        "alt": "The arches, close up: Printed layers and woven texture, lit from inside at night"
       }
     ],
     "cover": "media/products/babel-in-bloom/babel-in-bloom-tower.jpg"

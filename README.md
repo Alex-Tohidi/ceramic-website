@@ -163,7 +163,7 @@ glaze) so the exact piece can be rebuilt in Grasshopper for slicing.
 
 ## Babel in Bloom
 
-A porcelain tower on the same Kheper torus pattern: the frequency (5 to 17)
+A porcelain tower on the same Kheper torus pattern: the frequency (5 to 11)
 is the number of circles in the plan and the number of levels. Level k sits
 on ring n − k of the pattern, its wall zig-zags between that ring and the one
 inside it, and every other face is cut with an arch. The glaze is sprayed
@@ -178,8 +178,13 @@ The price follows the commission quote (`js/babel-config.js`,
 $4,000, $4,515 and $5,265 at the quoted 110 cm height; other frequencies
 follow straight lines through those points. Other sizes scale clay, printing,
 glaze and kiln share with diameter × height and the hand work with its
-square root. Blue (cobalt) adds $200. The
-round LED light under the tower is an option at a placeholder price.
+square root. That build-up came out too high, so the tower is then marked
+down along a straight line through two set prices (`setPrices` in
+`js/babel-config.js`): with the default green glaze and the LED light, the
+smallest standard tower (frequency 5, 37 cm, 60 cm tall) shows $1,500 and the
+largest (frequency 11, 37 cm, 1.2 m) shows $3,800. Each breakdown line is
+lowered in proportion. Blue (cobalt) adds $200 at full size and the round LED
+light under the tower ($120, a placeholder price) are not marked down.
 
 ## Candle holder
 
