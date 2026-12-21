@@ -23,6 +23,9 @@ The site has four parts:
   - Candle holder: `products/candle-holder.html`, `js/candle-*.js`
     (pattern 4 to 8, diameter, wall height and wall shape, printable by
     construction).
+  - Wall pieces: `products/wall-pieces.html`, `js/wall-*.js`,
+    `data/wall-patterns.js` (pattern 4 to 17, fewer on small pieces; diameter, height;
+    glazed on the front only).
   - Mugs: `products/mugs.html`, `js/mug-*.js` (width, height and the sine
     and linear graphs of `Design files/testmug.gh`: plain sliders, the
     wave as a draggable graph, a Default button, and a depth held back so
@@ -55,7 +58,7 @@ npm test    # node --test tests/*.test.mjs (geometry and pricing), Node 18+
 
 Pages are ES modules, so open them through the server, not as `file://`.
 Run `npm test` after any change to `js/geometry.js`, `js/pricing.js`,
-`js/babel-*.js`, `js/candle-*.js`, `js/mug-*.js` or `js/config.js`. For visual changes, take a screenshot with
+`js/babel-*.js`, `js/candle-*.js`, `js/wall-*.js`, `js/mug-*.js` or `js/config.js`. For visual changes, take a screenshot with
 Playwright (Chromium is preinstalled in cloud sessions) and look at it before
 saying it works.
 
@@ -155,7 +158,7 @@ and keep the owner's order and captions exactly as written.
   Contact, Basket. Change it in all of them.
 - **Prices, clays, glazes, limits, order email**: `js/config.js` for the
   pendant, `js/babel-config.js` for Babel in Bloom, `js/candle-config.js` for the
-  candle holder, `js/mug-config.js` for mugs. The README explains every
+  candle holder, `js/wall-config.js` for wall pieces, `js/mug-config.js` for mugs. The README explains every
   price line; update the README when a price rule changes.
 - **Pendant profiles**: `data/profiles.js`, exported from Rhino with
   `tools/export_profiles.py` (see the README).
