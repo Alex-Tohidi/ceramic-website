@@ -11,6 +11,7 @@ import { mugPrice, roundPrice } from "./mug-pricing.js";
 import { setBackgroundTint } from "./site.js";
 import { basket } from "./basket.js";
 import { ORDER_EMAIL } from "./config.js";
+import { pending, attachLine } from "./attachments.js";
 import { addLayerLines } from "./layerLines.js";
 import { candleMaterial } from "./candle-material.js";
 import { dimensionLines } from "./dimensionLines.js";
@@ -396,6 +397,7 @@ $("add").addEventListener("click", () => {
       ...specs().map((x) => `- ${x}`),
       `- Price shown: ${aud(roundPrice(current.pb.total))} AUD`,
       ...(request ? ["", `My requests: ${request}`] : []),
+      ...(pending.list().length ? ["", `${attachLine(pending.list())} (attached to this email)`] : []),
     ];
     location.href = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent("Mug order")}&body=${encodeURIComponent(lines.join("\n"))}`;
     return;
