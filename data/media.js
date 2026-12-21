@@ -171,6 +171,15 @@ export const PRODUCT_MEDIA = {
         "alt": "Frequency Flower: Frequency 18, hung from the centre and folded by gravity in the browser",
         "check": true,
         "lead": true
+      },
+      {
+        "kind": "clip",
+        "clip": "media/products/frequency-flower/turntable.mp4",
+        "poster": "media/products/frequency-flower/turntable.jpg",
+        "title": "On the turntable",
+        "caption": "Six printed petals around a hollow centre, turning on a stand",
+        "alt": "On the turntable: Six printed petals around a hollow centre, turning on a stand",
+        "check": true
       }
     ],
     "cover": "media/products/frequency-flower/cover.jpg"
