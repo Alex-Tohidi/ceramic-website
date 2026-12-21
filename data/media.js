@@ -366,6 +366,36 @@ export const PRODUCT_MEDIA = {
         "caption": "The same weave on a tall vase, 80 cm",
         "alt": "Woven vase: The same weave on a tall vase, 80 cm",
         "check": true
+      },
+      {
+        "kind": "clip",
+        "clip": "media/products/woven-vessel/woven-candle-lit.mp4",
+        "poster": "media/products/woven-vessel/woven-candle-lit.jpg",
+        "title": "Candle lit",
+        "caption": "A red copper and brown glazed vessel with a candle inside, seen from above and side",
+        "alt": "Candle lit: A red copper and brown glazed vessel with a candle inside, seen from above and side"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/woven-vessel/woven-white.jpg",
+        "title": "White weave",
+        "caption": "A woven porcelain vessel, fighting the gravity by relying on plasticity of clay",
+        "alt": "White weave: A woven porcelain vessel, fighting the gravity by relying on plasticity of clay"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/woven-vessel/woven-from-above.jpg",
+        "title": "From above",
+        "caption": "Woven vessels from above: terracotta clay with washed white glaze",
+        "alt": "From above: Woven vessels from above: terracotta clay with washed white glaze"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/woven-vessel/woven-drip-glaze.jpg",
+        "title": "Drip glaze",
+        "caption": "A woven vase with green and blue glaze running over the clay",
+        "alt": "Drip glaze: A woven vase with green and blue glaze running over the clay",
+        "check": true
       }
     ],
     "cover": "media/products/woven-vessel/cover.jpg"
