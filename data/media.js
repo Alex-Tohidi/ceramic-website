@@ -393,6 +393,14 @@ export const PRODUCT_MEDIA = {
         "title": "From above",
         "caption": "Woven vessels from above: terracotta clay with washed white glaze",
         "alt": "From above: Woven vessels from above: terracotta clay with washed white glaze"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/woven-vessel/woven-drip-glaze.jpg",
+        "title": "Drip glaze",
+        "caption": "A woven vase with green and blue glaze running over the clay",
+        "alt": "Drip glaze: A woven vase with green and blue glaze running over the clay",
+        "check": true
       }
     ],
     "cover": "media/products/woven-vessel/cover.jpg"
