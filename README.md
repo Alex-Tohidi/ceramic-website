@@ -244,16 +244,17 @@ The controls (the page never says "Grasshopper"; visitors do not know it):
   means deeper ones. The grips stay at least `sineMinGap` apart across,
   which allows up to 12 waves.
 - **Depth**, a plain slider: the slope of the script's linear graph (A in
-  `A·x + B`, its "multiplier"). 0 is a straight wall; higher makes the wave
-  deeper. **Every design is printable**: the wall never leans more than 45°
+  `A·x + B`, its "multiplier"), from -3 to 3 with 0, a straight wall, in
+  the middle. Further from 0 makes the wave deeper; below 0 the wave turns
+  over, so the bulges become waists and the waists bulges. **Every design is printable**: the wall never leans more than 45°
   from upright (`maxOverhangDeg`, the owner's limit of 40 to 50°). When a
   choice would pass it, the depth is held back to the deepest wave that
   prints (`printableDepth` in `js/mug-geometry.js`), the slider rests there
   and a note says why.
 
 **Default** sets everything back to the studio's standard mug, the owner's
-choice: a straight mug 11 cm wide and 10 cm high (depth 0, the wave graph at
-the script's saved grips, ready for when depth is raised). The script's own
+choice: a near-straight mug 11 cm wide and 10 cm high (depth 0.03, the wave graph at
+the script's saved grips, so dragging it shapes the wall), without a handle. The script's own
 depth was 1.15. Under the depth: what the mug holds (filled to 1 cm
 under the rim), the rim and foot, and the steepest lean of the wall. The
 washing note is `MUG_COPY.care`.
@@ -267,19 +268,24 @@ bare.
 **Price** (`MUG_PRICING` in `js/mug-config.js`, `js/mug-pricing.js`): the
 pendant's build-up, with
 
-- the mug's own hours: finishing 0.1 h, glazing 0.2 h (dipped), packing
-  0.1 h, ordering and file prep 0.15 h, print setup 0.1 h;
+- the mug's own hours: finishing 0.1 h, glazing 0.1 h (dipped), packing
+  0.1 h, ordering and file prep 0.05 h, print setup 0.05 h;
+- glaze materials at a third of the pendant's rate per cm², since a mug is
+  dipped in a thin coat and the run-off goes back in the bucket;
+- a 10% failure allowance instead of 15%;
 - a kiln share that follows the size (`kilnShare`): a load holds 10 pieces
   the size of a pendant (30 cm across and high), and smaller pieces share it
-  by the room they take, up to 80 small mugs;
+  by the room they take, up to 100 small mugs;
 - a 20% margin, as the candle holder;
 - **the handle, a fixed $25** on the price (`handleExtra`): it is made
   separately and attached by hand (`MUG_COPY.handle`). Both choices show
   their price.
 
-That gives about $85 for the smallest cup (7 × 10 cm, no handle), $145 for
-the default straight mug with a handle, $180 at 15 × 15 cm, $255 at 18 × 20 cm and $485
-for the largest (25 × 30 cm, about 9 litres).
+The owner set the standard mug (11 × 10 cm) at $70 without a
+handle, $95 with one. That gives about $55 for the smallest cup (7 × 10 cm,
+no handle), $115 at 15 × 15 cm, $170 at 18 × 20 cm and $355 for the largest
+(25 × 30 cm, about 9 litres), all straight and without a handle. Postage is
+not in these prices.
 
 ## Pricing (Muqarnas pendant)
 
