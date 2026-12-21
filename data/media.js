@@ -153,9 +153,8 @@ export const PRODUCT_MEDIA = {
         "kind": "photo",
         "image": "media/products/mugs/001.jpg",
         "title": "Two cups",
-        "caption": "Two turquoise cups, one flared and one bellied, glazed inside and out",
-        "alt": "Two cups: Two turquoise cups, one flared and one bellied, glazed inside and out",
-        "check": true
+        "caption": "Copper glazed inside and out",
+        "alt": "Two cups: Copper glazed inside and out"
       },
       {
         "kind": "photo",
