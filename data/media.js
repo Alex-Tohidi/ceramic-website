@@ -180,6 +180,14 @@ export const PRODUCT_MEDIA = {
         "caption": "Printed forms with one and two bulges, in a purple glaze",
         "alt": "Sine wave forms: Printed forms with one and two bulges, in a purple glaze",
         "check": true
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/mugs/005.jpg",
+        "title": "Turquoise and brown drip",
+        "caption": "A wavy printed mug, turquoise glaze running in drips over a dark brown base",
+        "alt": "Turquoise and brown drip: A wavy printed mug, turquoise glaze running in drips over a dark brown base",
+        "check": true
       }
     ],
     "cover": "media/products/mugs/001.jpg"
