@@ -253,7 +253,7 @@ The controls (the page never says "Grasshopper"; visitors do not know it):
 
 **Default** sets everything back to the studio's standard mug, the owner's
 choice: a straight mug 11 cm wide and 10 cm high (depth 0, the wave graph at
-the script's saved grips, ready for when depth is raised). The script's own
+the script's saved grips, ready for when depth is raised), without a handle. The script's own
 depth was 1.15. Under the depth: what the mug holds (filled to 1 cm
 under the rim), the rim and foot, and the steepest lean of the wall. The
 washing note is `MUG_COPY.care`.
