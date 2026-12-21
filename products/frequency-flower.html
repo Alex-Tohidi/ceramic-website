@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Frequency Flower · A.T. 3D Earth</title>
+  <meta name="description" content="The pendant light's frequency pattern as a hinged sheet: choose the frequency, from 3 to 31 petals, and watch gravity fold it." />
+  <link rel="icon" type="image/png" sizes="32x32" href="../brand/logo/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../brand/logo/apple-touch-icon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="products-page">
+  <header class="site-header">
+    <a class="wordmark" href="../index.html"><img src="../brand/logo/vault-lockup-dark.svg" alt="A.T. 3D Earth" width="103" height="40" /></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#products" aria-current="page">Products</a>
+      <a href="../works.html">Works</a>
+      <a href="../architecture.html">Architecture</a>
+      <a href="../about.html">About</a>
+      <a href="../index.html#contact">Contact</a>
+      <a href="../basket.html">Basket <span data-basket-count></span></a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html#products">Products</a> <span aria-hidden="true">/</span> <span aria-current="page">Frequency Flower</span></nav>
+    <div class="layout">
+      <section class="viewer-col" aria-label="3D preview">
+        <div class="viewer ff-viewer" id="viewer">
+          <div class="ff-load" id="load">Loading the 3D view…</div>
+          <div class="view-buttons" role="group" aria-label="View">
+            <button type="button" class="view-btn" data-view="side" aria-pressed="true">Side</button>
+            <button type="button" class="view-btn" data-view="below" aria-pressed="false">From below</button>
+            <button type="button" class="view-btn" data-view="plan" aria-pressed="false">Plan</button>
+          </div>
+          <div class="dims" id="dims" aria-live="off"></div>
+          <div class="ff-legend" aria-label="Fold colours">
+            <span><i class="up"></i>Ridge, folds up</span>
+            <span><i class="down"></i>Valley, folds down</span>
+          </div>
+          <div class="viewer-hint">Drag to turn · scroll to zoom</div>
+        </div>
+        <div class="ff-play" role="group" aria-label="Simulation">
+          <button type="button" class="btn ghost" id="play">Pause</button>
+          <button type="button" class="btn ghost" id="redrop">Drop again</button>
+          <button type="button" class="btn ghost" id="spin" aria-pressed="false">Turn slowly</button>
+          <label class="ff-check"><input type="checkbox" id="show-folds" checked /> Fold colours <span class="ff-swatch up" aria-hidden="true"></span><span class="ff-swatch down" aria-hidden="true"></span></label>
+          <label class="ff-check"><input type="checkbox" id="show-plan" checked /> Flat pattern</label>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Options">
+        <h1>Frequency Flower</h1>
+        <p class="panel-lede">The pattern of the Muqarnas pendant, laid flat and cut from a sheet. Every line is a hinge. Hold it up and gravity folds the petals into a form of their own.</p>
+
+        <aside class="build-note" aria-labelledby="build-note-title">
+          <p class="label">Under construction</p>
+          <h2 id="build-note-title">Not ready to order online yet</h2>
+          <p>This part of the website is still being built and will be updated soon. If you like a design, get in touch with its design number and let's talk about what you need.</p>
+          <div class="build-code">
+            <span class="label">Design number</span>
+            <output id="design-no" class="build-no"></output>
+            <button type="button" class="link-btn" id="copy-no">Copy</button>
+          </div>
+          <a class="btn" id="ask" href="mailto:alex.tohidi@outlook.com">Get in touch about this design</a>
+          <p class="small muted">Email <a href="mailto:alex.tohidi@outlook.com">alex.tohidi@outlook.com</a>. Your email opens with the design number and settings filled in.</p>
+        </aside>
+
+        <fieldset class="group">
+          <legend>
+            <span class="step">01</span> Frequency
+            <output id="freq-out" class="value"></output>
+          </legend>
+          <input type="range" id="freq" aria-describedby="freq-note" />
+          <div class="range-ends"><span id="freq-min"></span><span>more petals, finer triangles →</span><span id="freq-max"></span></div>
+          <figure class="ff-plan">
+            <svg id="plan" viewBox="-104 -104 296 208" role="img" aria-labelledby="plan-cap"></svg>
+            <figcaption id="plan-cap">The flat pattern. <span class="ff-key"></span> The ring of equal triangles round the centre, one per petal.</figcaption>
+          </figure>
+          <p class="legend-note" id="freq-note">The frequency is the number of loops of the torus pattern, and the number of petals. Triangles grow from the centre ring outward and narrow again toward the rim, so no two rings are alike.</p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>
+            <span class="step">02</span> Diameter
+            <output id="dia-out" class="value"></output>
+          </legend>
+          <input type="range" id="dia" />
+          <div class="range-ends"><span id="dia-min"></span><span>across the flat sheet</span><span id="dia-max"></span></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span class="step">03</span> Hang it from</legend>
+          <div class="glaze-mode" id="supports" role="radiogroup" aria-label="Hang it from"></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span class="step">04</span> Fold rhythm</legend>
+          <div class="ff-chips" id="folds" role="radiogroup" aria-label="Fold rhythm"></div>
+          <p class="legend-note" id="fold-note"></p>
+        </fieldset>
+
+        <fieldset class="group ff-physics">
+          <legend><span class="step">05</span> Sheet and gravity</legend>
+          <label class="ff-row" for="grav"><span>Gravity</span><output id="grav-out"></output></label>
+          <input type="range" id="grav" min="0" max="100" step="1" value="60" />
+          <label class="ff-row" for="hinge"><span>Hinge stiffness</span><output id="hinge-out"></output></label>
+          <input type="range" id="hinge" min="0" max="100" step="1" value="20" />
+          <p class="legend-note">0 leaves the hinges free. Higher values resist folding, like thicker card.</p>
+          <label class="ff-row" for="edge"><span>Panel stiffness</span><output id="edge-out"></output></label>
+          <input type="range" id="edge" min="10" max="100" step="1" value="100" />
+          <p class="legend-note">100 keeps every triangle rigid. Lower values let the sheet stretch like fabric.</p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span class="step">06</span> Clay</legend>
+          <div class="swatches" id="clays" role="radiogroup" aria-label="Clay"></div>
+        </fieldset>
+
+        <div class="ff-card">
+          <div class="price">On request</div>
+          <div class="price-sub">Made to order once this product is ready. Your design so far:</div>
+          <ul class="summary" id="summary"></ul>
+          <button type="button" class="link-btn" id="copy">Copy the folded points for Rhino</button>
+          <p class="small muted">Copies every point as {x, y, z}, in mm. Paste into a Grasshopper panel to rebuild the shape.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div>
+      <div class="wordmark"><img src="../brand/logo/vault-lockup-dark.svg" alt="A.T. 3D Earth" width="129" height="50" /></div>
+      <p>Ceramics and lighting, 3D-printed in clay and glazed by hand.</p>
+    </div>
+    <div>
+      <div class="label">Contact</div>
+      <p><a href="mailto:alex.tohidi@outlook.com">alex.tohidi@outlook.com</a></p>
+    </div>
+    <div class="footer-au"><span class="au-mark"><span class="au-logo" data-slot="australian-made-logo" aria-hidden="true"></span><span>Designed and made in Australia</span></span></div>
+    <p class="fineprint">© <span data-year></span> A.T. 3D Earth. Prices in AUD.</p>
+  </footer>
+  <script type="module" src="../js/flower-app.js"></script>
+  <script type="module" src="../js/product-template.js"></script>
+</body>
+</html>
