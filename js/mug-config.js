@@ -58,18 +58,22 @@ export const MUG_GEOMETRY = {
 export const MUG_PRICING = {
   ...PRICING,
   glazeSides: 1, // glazeAreaCm2 already counts inside and outside
-  print: { ...PRICING.print, setupHours: 0.1 },
+  // A mug is dipped: a thin coat, and what runs off goes back in the bucket,
+  // so it uses about a third of the glaze per cm² of a brushed pendant.
+  glazeMaterialsReference: { ...PRICING.glazeMaterialsReference, areaCm2: PRICING.glazeMaterialsReference.areaCm2 * 3 },
+  print: { ...PRICING.print, setupHours: 0.05 },
   hardware: {},
   labour: [
     { label: "Finishing", detail: "Trimming the rim, sponging, cleaning before bisque", hours: 0.1 },
-    { label: "Glazing", detail: "Dipping and cleaning the foot", hours: 0.2 },
+    { label: "Glazing", detail: "Dipping and cleaning the foot", hours: 0.1 },
     { label: "Packing", hours: 0.1 },
-    { label: "Ordering and file prep", detail: "Customer contact, preparing the print file", hours: 0.15 },
+    { label: "Ordering and file prep", detail: "Customer contact, preparing the print file", hours: 0.05 },
   ],
   kiln: { ...PRICING.kiln, pieceName: "mugs" },
-  kilnShare: { pieces: 10, widthMm: 300, heightMm: 300, maxPieces: 80 },
+  kilnShare: { pieces: 10, widthMm: 300, heightMm: 300, maxPieces: 100 },
   handleExtra: 25, // added to the customer price as it is
   reverseGlazeExtra: 0,
+  failureRate: 0.1, // a small, plain-walled piece cracks less often than a pendant
   margin: 0.2, // as the candle holder
 };
 

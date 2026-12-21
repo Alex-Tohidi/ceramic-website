@@ -62,10 +62,11 @@ test("the kiln share follows the size: a pendant-sized piece is 10 to a load", (
   assert.ok(piecesPerLoad({ width: 250, height: 300 }, MUG_PRICING) < 20);
 });
 
-test("prices sit in the owner's range for mugs: about $90 small, under $250 at 15 cm", () => {
-  const small = roundPrice(price({ width: 70, height: 100, handle: false }));
-  assert.ok(small >= 75 && small <= 100, `small ${small}`);
-  assert.ok(roundPrice(price({ width: 150, height: 150 })) <= 250);
+test("the owner's price: the standard straight mug is $70 without a handle, $95 with", () => {
+  const std = { width: 110, height: 100, multiplier: L.multiplier.default };
+  assert.equal(roundPrice(price({ ...std, handle: false })), 70);
+  assert.equal(roundPrice(price({ ...std, handle: true })), 95);
+  assert.ok(roundPrice(price({ width: 150, height: 150 })) <= 150);
 });
 
 test("the depth is held back so the wall never leans past the limit", () => {
