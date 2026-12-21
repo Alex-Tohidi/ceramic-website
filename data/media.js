@@ -391,9 +391,8 @@ export const PRODUCT_MEDIA = {
         "kind": "photo",
         "image": "media/products/woven-vessel/woven-from-above.jpg",
         "title": "From above",
-        "caption": "Woven vessels from above: white glaze over brown clay",
-        "alt": "From above: Woven vessels from above: white glaze over brown clay",
-        "check": true
+        "caption": "Woven vessels from above: terracotta clay with washed white glaze",
+        "alt": "From above: Woven vessels from above: terracotta clay with washed white glaze"
       }
     ],
     "cover": "media/products/woven-vessel/cover.jpg"
