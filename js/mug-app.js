@@ -315,7 +315,7 @@ function update() {
     ["Foot", cm(s.footMm)],
     ["Steepest", `${Math.round(s.overhangDeg)}°`],
   ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
-  const held = d < state.multiplier - 0.005;
+  const held = Math.abs(d) < Math.abs(state.multiplier) - 0.005;
   $("printable").classList.toggle("warn", held);
   $("printable").textContent = held
     ? `Depth is held at ${d.toFixed(2)}: any deeper and the wall would lean more than ${MUG_GEOMETRY.maxOverhangDeg}° from upright, which clay cannot print. For a deeper wave, use fewer waves or a taller, narrower mug.`

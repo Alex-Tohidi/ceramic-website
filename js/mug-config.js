@@ -30,7 +30,7 @@ export const MUG_LIMITS = {
   // own depth is MUG_GRAPHS.linear.A (1.15).
   widthMm: { min: 70, max: 250, step: 1, default: 110 }, // widest, outside
   heightMm: { min: 100, max: 300, step: 1, default: 100 }, // foot to rim
-  multiplier: { min: 0, max: 3, step: 0.01, default: 0 },
+  multiplier: { min: -3, max: 3, step: 0.01, default: 0 }, // below 0 the wave turns over: bulges become waists
   // the sine graph's grips stay inside its 0..1 square, at least this far
   // apart across: 0.04 is 12 waves from foot to rim
   sineMinGap: 0.04,

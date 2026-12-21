@@ -244,8 +244,9 @@ The controls (the page never says "Grasshopper"; visitors do not know it):
   means deeper ones. The grips stay at least `sineMinGap` apart across,
   which allows up to 12 waves.
 - **Depth**, a plain slider: the slope of the script's linear graph (A in
-  `A·x + B`, its "multiplier"). 0 is a straight wall; higher makes the wave
-  deeper. **Every design is printable**: the wall never leans more than 45°
+  `A·x + B`, its "multiplier"), from -3 to 3 with 0, a straight wall, in
+  the middle. Further from 0 makes the wave deeper; below 0 the wave turns
+  over, so the bulges become waists and the waists bulges. **Every design is printable**: the wall never leans more than 45°
   from upright (`maxOverhangDeg`, the owner's limit of 40 to 50°). When a
   choice would pass it, the depth is held back to the deepest wave that
   prints (`printableDepth` in `js/mug-geometry.js`), the slider rests there

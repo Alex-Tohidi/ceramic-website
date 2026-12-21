@@ -80,6 +80,13 @@ test("the depth is held back so the wall never leans past the limit", () => {
     assert.ok(steepestDeg({ ...p, multiplier: d }, MUG_GRAPHS, MUG_GEOMETRY) <= lim + 0.01);
     assert.ok(build({ ...o, multiplier: d }).stats.overhangDeg <= lim + 0.5);
   }
+  // a negative depth turns the wave over and is held back the same way
+  for (const o of [{ multiplier: -3 }, { sine: many, multiplier: -3 }]) {
+    const p = { ...DEF, ...o };
+    const d = printableDepth(p, MUG_GRAPHS, MUG_GEOMETRY);
+    assert.ok(d < 0 && d >= p.multiplier);
+    assert.ok(steepestDeg({ ...p, multiplier: d }, MUG_GRAPHS, MUG_GEOMETRY) <= lim + 0.01);
+  }
   // a gentle design is left alone
   const gentle = { ...DEF, multiplier: 0.3 };
   assert.equal(printableDepth(gentle, MUG_GRAPHS, MUG_GEOMETRY), 0.3);
