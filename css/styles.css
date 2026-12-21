@@ -584,6 +584,69 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
 .arch-project .crumbs { padding: 0; margin: 0; }
 .arch-cover { margin: 0 0 24px; }
 .arch-cover img { display: block; width: 100%; aspect-ratio: 21 / 8; object-fit: cover; background: var(--viewer-flat); }
+/* ---------------------------------------------------- Frequency Flower */
+/* A hinged sheet folded by gravity (products/frequency-flower.html). The
+   fold colours echo two glazes: amber ridges, cobalt valleys. */
+
+.ff-viewer { --ff-up: #e3a15a; --ff-down: #6f9be8; }
+.ff-load { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; padding: 24px; text-align: center; }
+.ff-legend {
+  position: absolute; right: 16px; bottom: 14px;
+  display: flex; flex-direction: column; gap: 4px;
+  font: 500 11px var(--font-label); color: var(--muted); letter-spacing: 0.03em;
+  pointer-events: none;
+}
+.ff-legend i { display: inline-block; width: 16px; height: 2px; margin-right: 8px; vertical-align: middle; }
+.ff-legend i.up { background: var(--ff-up); }
+.ff-legend i.down { background: var(--ff-down); }
+
+.ff-play { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 12px; }
+.ff-play .btn { padding: 9px 14px; font-size: 13px; }
+.ff-play .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.ff-check { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); min-height: 40px; padding: 0 4px; cursor: pointer; }
+.ff-check input { width: 16px; height: 16px; accent-color: var(--ink); }
+
+/* the flat pattern under the frequency slider */
+.ff-plan { margin: 16px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.ff-plan svg { width: 100%; max-width: 460px; aspect-ratio: 296 / 208; margin: 0 auto; display: block; overflow: visible; }
+.ff-plan .inset .loops path { stroke-width: inherit; }
+.ff-plan .loops path { fill: none; stroke: var(--ink); stroke-width: 0.45; stroke-opacity: 0.75; }
+.ff-plan .rings polygon { fill: none; stroke: var(--muted); stroke-width: 0.3; stroke-opacity: 0.55; }
+.ff-plan .centre { fill: var(--ff-up, #e3a15a); fill-opacity: 0.85; stroke: var(--bg); stroke-width: 0.15; }
+.ff-plan .inset-bg { fill: var(--surface); stroke: none; }
+.ff-plan .inset-ring { fill: none; stroke: var(--line); stroke-width: 0.8; }
+.ff-plan .inset .rings polygon { stroke-opacity: 0.8; stroke-width: inherit; }
+.ff-plan .inset .centre { stroke-width: inherit; }
+.ff-plan .inset-label { fill: var(--muted); font: 500 6.5px var(--font-label); letter-spacing: 0.08em; text-anchor: middle; text-transform: uppercase; }
+.ff-plan figcaption { color: var(--muted); font-size: 12px; text-align: center; }
+.ff-key { display: inline-block; width: 9px; height: 9px; background: #e3a15a; vertical-align: -1px; margin: 0 2px 0 4px; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+
+.ff-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ff-chip {
+  border: 1px solid var(--line); background: transparent; color: var(--ink);
+  font: 500 13px var(--font-label); padding: 7px 12px; min-height: 36px; cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.ff-chip[aria-checked="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.ff-chip:hover, .mode-btn:hover { border-color: var(--muted); }
+
+.mode-btn svg circle[fill="currentColor"] { fill: var(--ink); }
+#supports .mode-btn svg { width: 34px; color: var(--muted); }
+#supports .mode-btn[aria-checked="true"] svg { color: var(--ink); }
+
+.ff-row { display: flex; justify-content: space-between; font-size: 14px; margin-top: 12px; }
+.ff-row output { color: var(--muted); font-family: var(--font-label); font-variant-numeric: tabular-nums; }
+
+.ff-card { margin-top: 26px; border-top: 1px solid var(--ink); padding-top: 18px; }
+.ff-card .price { font-size: calc(26px * var(--display-scale)); font-style: italic; }
+.ff-card .link-btn { margin-top: 14px; }
+.ff-card .small { margin: 8px 0 0; }
+@media (max-width: 600px) {
+  .ff-legend { display: none; }
+}
+.ff-swatch { display: inline-block; width: 12px; height: 2px; margin-left: -2px; }
+.ff-swatch.up { background: #e3a15a; }
+.ff-swatch.down { background: #6f9be8; }
 .arch-group { margin-top: 48px; }
 .arch-group:first-of-type { margin-top: 0; }
 
@@ -739,3 +802,20 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
   .gh-readout { grid-template-columns: 1fr 1fr; }
   .gh-readout div:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
+
+/* Under-construction note (Frequency Flower, Woven vessel) */
+.build-note { margin: 22px 0 28px; padding: 20px 22px 18px; border: 1px solid var(--ink); border-left-width: 4px; background: var(--surface); }
+.build-note .label { margin: 0 0 8px; color: var(--ink); letter-spacing: .18em; }
+.build-note .label::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; background: var(--ink); vertical-align: 1px; animation: build-pulse 2.4s ease-in-out infinite; }
+.build-note h2 { margin: 0 0 10px; font-size: calc(30px * var(--display-scale, 1)); line-height: 1.05; }
+.build-note p { margin: 0 0 14px; }
+.build-note .btn { margin-top: 4px; }
+.build-note .small { margin: 12px 0 0; }
+.build-code { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 16px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.build-code .label { margin: 0; color: var(--muted); }
+.build-code .label::before { display: none; }
+.build-no { font-family: var(--font-label); font-size: 17px; letter-spacing: .08em; font-weight: 600; }
+.build-code .link-btn { margin-left: auto; }
+@keyframes build-pulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .build-note .label::before { animation: none; } }
+.build-note-wide { max-width: 640px; }

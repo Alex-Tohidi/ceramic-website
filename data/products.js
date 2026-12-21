@@ -62,6 +62,14 @@ export const PRODUCTS = [
     status: "Not ready to order online yet",
     cta: "See it →",
   },
+  {
+    id: "frequency-flower",
+    name: "Frequency Flower",
+    href: "products/frequency-flower.html",
+    tagline: "The pendant's frequency pattern as a hinged sheet. Choose 3 to 31 petals and watch gravity fold it, live.",
+    cta: "Fold yours →",
+    status: "Not ready to order online yet",
+  },
 ];
 
 // attach each product's photos and clips from its media folder

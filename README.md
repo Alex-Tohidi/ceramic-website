@@ -8,7 +8,8 @@ The studio site has two halves:
   with its own configurator, live price and its own photographs and films,
   shown under the configurator. Now: the Pendant light Muqarnas
   (`products/pendant-light-muqarnas.html`), Babel in Bloom
-  (`products/babel-in-bloom.html`), the Candle holder
+  (`products/babel-in-bloom.html`), the Frequency Flower
+  (`products/frequency-flower.html`), the Candle holder
   (`products/candle-holder.html`) and Mugs (`products/mugs.html`). Add a product by adding an entry there.
 - **Works** (`works.html`, `data/works.js`): one-of-a-kind art pieces, made to
   commission and not sold as products. Slots are placeholders until photographs
@@ -48,6 +49,7 @@ and the site follows; no code to edit.
 | --- | --- |
 | `media/products/pendant-light-muqarnas/` | Under the Muqarnas pendant configurator, and its home page card |
 | `media/products/babel-in-bloom/` | Under the Babel in Bloom configurator, and its home page card |
+| `media/products/frequency-flower/` | The Frequency Flower's home page card |
 | `media/products/candle-holder/` | The Candle holder page, and its home page card |
 | `media/products/wall-pieces/` | The Wall pieces page, and its home page card |
 | `media/products/mugs/` | Under the Mugs designer, and its home page card |
@@ -316,3 +318,28 @@ the mesh are computed from the chosen design:
 - GST is off until `gstRegistered` is set to `true`
 
 Change any of these in `js/config.js`.
+
+## The Frequency Flower
+
+`products/frequency-flower.html` takes the idea of the Lab's triangle disk
+drape (a Flower of Life sheet, every edge a hinge, folded by gravity) and uses
+the pendant's frequency pattern instead. The visitor chooses the frequency
+(3 to 31, the Rhino flat-pattern sets), the diameter, where it hangs from, the
+fold rhythm and the clay, and the sheet folds live.
+
+- Pattern (`js/flower-drape.js`): ring k of the pattern sits at
+  R sin^2(pi k / 2n) with n points, odd rings turned half a step, as in
+  `js/geometry.js`. The centre joins ring 1 in a ring of n equal triangles,
+  one per petal; each band between rings holds 2n triangles, all different
+  in size. The sheet is cut at ring n - 1, as the pendant is.
+- Physics: position-based dynamics as in the Lab simulator (rigid or
+  stretchy panels, hinge stiffness, gravity), plus tethers that stop the
+  many small triangles from stretching. Fold rhythms are the divisors of n:
+  n-fold would lock the sheet flat.
+- Hanging: from the centre point, or from the ring of centre triangles.
+  Frequency and diameter redraw the sheet live as the slider moves.
+- Not for sale online yet: a large "Under construction" note at the top of
+  the options shows a design number (for example `FF-F12-D30-C-3X-POR`:
+  frequency, diameter in cm, C centre point or R centre ring, fold rhythm,
+  clay) and an email button with the design filled in. Remove the note (the
+  `build-note` block) once it can be ordered. "Copy the folded points for Rhino" copies the vertices.
