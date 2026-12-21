@@ -176,6 +176,13 @@ export const PRODUCT_MEDIA = {
         "title": "Sine wave forms",
         "caption": "Printed forms with one and two bulges, in a purple glaze, tallest in the set 40 cm",
         "alt": "Sine wave forms: Printed forms with one and two bulges, in a purple glaze, tallest in the set 40 cm"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/mugs/005.jpg",
+        "title": "Turquoise and brown drip",
+        "caption": "A wavy printed mug, turquoise glaze running in drips over a dark brown base",
+        "alt": "Turquoise and brown drip: A wavy printed mug, turquoise glaze running in drips over a dark brown base"
       }
     ],
     "cover": "media/products/mugs/001.jpg"
