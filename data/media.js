@@ -45,8 +45,7 @@ export const PRODUCT_MEDIA = {
         "image": "media/products/babel-in-bloom/babel-in-bloom-lit-from-above.jpg",
         "title": "Lit, from above",
         "caption": "The crown and the petals of each level, with the light on in the studio",
-        "alt": "Lit, from above: The crown and the petals of each level, with the light on in the studio",
-        "check": true
+        "alt": "Lit, from above: The crown and the petals of each level, with the light on in the studio"
       },
       {
         "kind": "photo",

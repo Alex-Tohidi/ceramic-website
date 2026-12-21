@@ -6,5 +6,5 @@ babel-in-bloom-unlit.jpg | Unlit | The geometry without the light
 babel-in-bloom-from-above.jpg | From above | The plan: circles of the torus, one per level
 babel-in-bloom-lit.jpg | Lit from inside | The light in the base glows through every arch
 openings.mp4 | The openings | Arches cut by hand through the printed walls
-babel-in-bloom-lit-from-above.jpg | Lit, from above | ?The crown and the petals of each level, with the light on in the studio
+babel-in-bloom-lit-from-above.jpg | Lit, from above | The crown and the petals of each level, with the light on in the studio
 babel-in-bloom-arches-close-up.jpg | The arches, close up | Printed layers and woven texture, lit from inside at night
