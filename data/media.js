@@ -749,6 +749,13 @@ export const WORKS_COLLECTIONS = [
       },
       {
         "kind": "photo",
+        "image": "media/works/handmade-ceramics/vase-roses-reflection.jpg",
+        "title": "Vase with roses",
+        "caption": "Hand thrown stoneware on the wheel, green glaze. Roses, reflection.",
+        "alt": "Vase with roses: Hand thrown stoneware on the wheel, green glaze. Roses, reflection."
+      },
+      {
+        "kind": "photo",
         "image": "media/works/handmade-ceramics/vase-blue-chun.jpg",
         "title": "Vase",
         "caption": "Wheel-thrown stoneware, Blue Chun and copper red glazes, gas kiln.",
