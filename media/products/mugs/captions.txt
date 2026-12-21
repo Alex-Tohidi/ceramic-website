@@ -3,6 +3,6 @@
 # A caption starting with "?" shows in red until you check it and delete the "?".
 # cover.jpg (optional) is the home page card and the first, larger picture.
 001.jpg | Two cups | Copper glazed inside and out
-002.jpg | Turquoise cup | ?A tall cup with a gentle wave, turquoise glaze over speckled clay
+002.jpg | Turquoise cup | A tall cup with a gentle wave, turquoise glaze over speckled clay
 003.jpg | Before glazing | ?A straight cup, fired bare, its printed layers showing
 004.jpg | Sine wave forms | ?Printed forms with one and two bulges, in a purple glaze

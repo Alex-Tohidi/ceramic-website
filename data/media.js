@@ -161,8 +161,7 @@ export const PRODUCT_MEDIA = {
         "image": "media/products/mugs/002.jpg",
         "title": "Turquoise cup",
         "caption": "A tall cup with a gentle wave, turquoise glaze over speckled clay",
-        "alt": "Turquoise cup: A tall cup with a gentle wave, turquoise glaze over speckled clay",
-        "check": true
+        "alt": "Turquoise cup: A tall cup with a gentle wave, turquoise glaze over speckled clay"
       },
       {
         "kind": "photo",
