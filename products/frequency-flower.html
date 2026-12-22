@@ -39,10 +39,8 @@
       <section class="viewer-col" aria-label="3D preview">
         <div class="viewer ff-viewer" id="viewer">
           <div class="ff-load" id="load">Loading the 3D view…</div>
-          <div class="view-buttons" role="group" aria-label="View">
-            <button type="button" class="view-btn" data-view="side" aria-pressed="true">Side</button>
-            <button type="button" class="view-btn" data-view="below" aria-pressed="false">From below</button>
-            <button type="button" class="view-btn" data-view="plan" aria-pressed="false">Plan</button>
+          <div class="view-buttons">
+            <button type="button" class="view-btn" id="show-plan" aria-pressed="true">Flat pattern</button>
           </div>
           <div class="dims" id="dims" aria-live="off"></div>
           <div class="ff-legend" aria-label="Fold colours">
@@ -51,12 +49,8 @@
           </div>
           <div class="viewer-hint">Drag to turn · scroll to zoom</div>
         </div>
-        <div class="ff-play" role="group" aria-label="Simulation">
-          <button type="button" class="btn ghost" id="play">Pause</button>
+        <div class="ff-play">
           <button type="button" class="btn ghost" id="redrop">Drop again</button>
-          <button type="button" class="btn ghost" id="spin" aria-pressed="false">Turn slowly</button>
-          <label class="ff-check"><input type="checkbox" id="show-folds" checked /> Fold colours <span class="ff-swatch up" aria-hidden="true"></span><span class="ff-swatch down" aria-hidden="true"></span></label>
-          <label class="ff-check"><input type="checkbox" id="show-plan" checked /> Flat pattern</label>
         </div>
       </section>
 
@@ -119,7 +113,7 @@
           <input type="range" id="hinge" min="0" max="100" step="1" value="20" />
           <p class="legend-note">0 leaves the hinges free. Higher values resist folding, like thicker card.</p>
           <label class="ff-row" for="edge"><span>Panel stiffness</span><output id="edge-out"></output></label>
-          <input type="range" id="edge" min="10" max="100" step="1" value="100" />
+          <input type="range" id="edge" min="10" max="100" step="1" value="41" />
           <p class="legend-note">100 keeps every triangle rigid. Lower values let the sheet stretch like fabric.</p>
         </fieldset>
 

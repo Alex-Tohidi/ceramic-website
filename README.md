@@ -420,8 +420,15 @@ fold rhythm and the clay, and the sheet folds live.
   n-fold would lock the sheet flat.
 - Hanging: from the centre point, or from the ring of centre triangles.
   Frequency and diameter redraw the sheet live as the slider moves.
+- Opens at Alex's chosen design: frequency 27, 30 cm, hung from the ring of
+  centre triangles, 3-fold, gravity 60, hinge 20, panel stiffness 41
+  (`FREQ.default` in `js/flower-drape.js`, `state` in `js/flower-app.js`, the
+  slider values in the page).
+- 3D view: one side view, with the fold colours always on (amber ridges fold
+  up, cobalt valleys fold down) and a "Flat pattern" switch on the view
+  itself. "Drop again" sits under the view.
 - Not for sale online yet: a large "Under construction" note at the top of
-  the options shows a design number (for example `FF-F12-D30-C-3X-POR`:
+  the options shows a design number (for example `FF-F27-D30-R-3X-POR`:
   frequency, diameter in cm, C centre point or R centre ring, fold rhythm,
   clay) and an email button with the design filled in. The Woven vessel page
   has the same note with design number `WV-01`. Remove the notes (the

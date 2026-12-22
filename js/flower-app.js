@@ -22,12 +22,9 @@ const C_FLAT = new THREE.Color("#5c574e");
 const state = {
   n: FREQ.default,
   dia: DIA.default,
-  support: "centre",
+  support: "petals",
   fold: defaultSymmetry(FREQ.default),
   clay: CLAYS[0],
-  run: true,
-  spin: false,
-  view: "side",
 };
 let sim;
 
@@ -124,14 +121,14 @@ for (const [id, key, fmt] of [["grav", "gravity", (v) => v], ["hinge", "hinge", 
   show();
 }
 
-$("play").addEventListener("click", () => { state.run = !state.run; $("play").textContent = state.run ? "Pause" : "Play"; });
-$("redrop").addEventListener("click", () => { sim.drop(); state.run = true; $("play").textContent = "Pause"; });
-$("spin").addEventListener("click", () => {
-  state.spin = !state.spin;
-  $("spin").setAttribute("aria-pressed", String(state.spin));
+$("redrop").addEventListener("click", () => sim.drop());
+// the flat pattern, faint, at the height the sheet hangs from: on or off
+let showPlan = true;
+$("show-plan").addEventListener("click", (e) => {
+  showPlan = !showPlan;
+  e.currentTarget.setAttribute("aria-pressed", String(showPlan));
+  if (planGroup) planGroup.visible = showPlan;
 });
-$("show-folds").addEventListener("change", () => { if (!$("show-folds").checked) paintLines(true); });
-$("show-plan").addEventListener("change", (e) => { if (planGroup) planGroup.visible = e.target.checked; });
 $("copy").addEventListener("click", async (e) => {
   const b = e.currentTarget, P = sim.P, lines = [];
   for (let i = 0; i < sim.M.count; i++) lines.push(`{${P[3 * i].toFixed(3)}, ${P[3 * i + 1].toFixed(3)}, ${P[3 * i + 2].toFixed(3)}}`);
@@ -247,24 +244,20 @@ try {
   $("load").textContent = `The 3D view could not start in this browser (${err.message}).`;
 }
 
-function setView(v) {
-  state.view = v;
-  for (const b of document.querySelectorAll(".view-btn")) b.setAttribute("aria-pressed", String(b.dataset.view === v));
+// frame the hanging sheet from the side, a little above
+function frame() {
   if (!camera) return;
   const R = state.dia / 2;
   const target = new THREE.Vector3(0, 0, -R * 0.45);
   // step back on narrow (portrait) screens so the whole sheet fits
   const f = Math.max(1, 1.1 / (camera.aspect || 1));
-  if (v === "plan") camera.position.set(0, -0.001 * R, R * 4.6 * f);
-  else if (v === "below") camera.position.set(R * 0.9 * f, -R * 1.1 * f, -R * 3.6 * f);
-  else camera.position.set(R * 2.4 * f, -R * 2.9 * f, R * 0.9 * f);
+  camera.position.set(R * 2.4 * f, -R * 2.9 * f, R * 0.9 * f);
   controls.target.copy(target);
   controls.minDistance = R * 1.6;
   controls.maxDistance = R * 12;
   camera.lookAt(target);
   controls.update();
 }
-for (const b of document.querySelectorAll(".view-btn")) b.addEventListener("click", () => setView(b.dataset.view));
 
 function rebuild() {
   sim = new Drape(state.n, state.dia / 2, state.support, state.fold);
@@ -287,9 +280,9 @@ function rebuild() {
   scene.add(mesh, lines);
   buildPlanGhost();
   drawPins();
-  paintLines(true);
+  paintLines();
   // keep the visitor's own view while the frequency changes; a new size reframes
-  if (framedDia !== state.dia) { framedDia = state.dia; setView(state.view); }
+  if (framedDia !== state.dia) { framedDia = state.dia; frame(); }
 }
 let framedDia = 0;
 
@@ -302,7 +295,7 @@ function buildPlanGhost() {
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
   planGroup.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xebe5da, transparent: true, opacity: 0.13 })));
-  planGroup.visible = $("show-plan").checked;
+  planGroup.visible = showPlan;
   scene.add(planGroup);
 }
 function drawPins() {
@@ -324,14 +317,14 @@ function drawPins() {
 
 const tmp = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]];
 const H4 = { a: 0, b: 1, c: 2, d: 3 };
-function paintLines(force) {
+// fold colours, always on: ridges that fold up in amber, valleys in cobalt
+function paintLines() {
   if (!lines) return;
-  const M = sim.M, P = sim.P, lc = lineGeo.attributes.color.array, on = $("show-folds").checked;
-  if (!on && !force) return;
+  const M = sim.M, P = sim.P, lc = lineGeo.attributes.color.array;
   M.E.forEach((_, k) => {
     let c = C_FLAT;
     const hi = M.eH[k];
-    if (on && hi >= 0) {
+    if (hi >= 0) {
       const h = M.H[hi];
       [h.a, h.b, h.c, h.d].forEach((i, j) => { tmp[j][0] = P[3 * i]; tmp[j][1] = P[3 * i + 1]; tmp[j][2] = P[3 * i + 2]; });
       const d = dihedral(tmp, H4);
@@ -377,19 +370,12 @@ renderSupports();
 renderClays();
 rebuild();
 resize();
-setView("side");
+frame();
 
-let frame = 0;
+let frameNo = 0;
 function tick() {
-  if (state.run) sim.step();
-  if (++frame % 6 === 0) { paintLines(false); hud(); }
-  if (state.spin && camera) {
-    const T = controls.target, an = (2 * Math.PI) / 900, dx = camera.position.x - T.x, dy = camera.position.y - T.y;
-    const c = Math.cos(an), s = Math.sin(an);
-    camera.position.x = T.x + dx * c - dy * s;
-    camera.position.y = T.y + dx * s + dy * c;
-    camera.lookAt(T);
-  }
+  sim.step();
+  if (++frameNo % 6 === 0) { paintLines(); hud(); }
   sync();
   if (renderer) { controls.update(); renderer.render(scene, camera); }
   requestAnimationFrame(tick);

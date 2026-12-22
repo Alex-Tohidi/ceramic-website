@@ -23,7 +23,7 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const len = (a) => Math.hypot(a[0], a[1], a[2]);
 
-export const FREQ = { min: 3, max: 31, default: 12 };
+export const FREQ = { min: 3, max: 31, default: 27 };
 
 /**
  * The flat pattern for frequency n on a disc of radius R (mm).
