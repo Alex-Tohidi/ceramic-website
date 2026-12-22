@@ -82,13 +82,6 @@ export const PRODUCT_MEDIA = {
       },
       {
         "kind": "photo",
-        "image": "media/products/candle-holder/20260327_030611.jpg",
-        "title": "Light on the wall",
-        "caption": "A candle holder in use, throwing its pattern of light across the wall",
-        "alt": "Light on the wall: A candle holder in use, throwing its pattern of light across the wall"
-      },
-      {
-        "kind": "photo",
         "image": "media/products/candle-holder/4.jpg",
         "title": "Frequency 4",
         "caption": "",
@@ -117,13 +110,6 @@ export const PRODUCT_MEDIA = {
       },
       {
         "kind": "photo",
-        "image": "media/products/candle-holder/8.jpg",
-        "title": "Frequency 8",
-        "caption": "",
-        "alt": "Frequency 8"
-      },
-      {
-        "kind": "photo",
         "image": "media/products/candle-holder/lit-flower.jpg",
         "title": "Lit from inside",
         "caption": "Candle glowing through the flower pattern",
@@ -131,18 +117,17 @@ export const PRODUCT_MEDIA = {
       },
       {
         "kind": "photo",
+        "image": "media/products/candle-holder/20260525_015933.jpg",
+        "title": "On its base",
+        "caption": "A candle holder on its slab base, before glazing, with its two rings of air holes",
+        "alt": "On its base: A candle holder on its slab base, before glazing, with its two rings of air holes"
+      },
+      {
+        "kind": "photo",
         "image": "media/products/candle-holder/20260521_141805.jpg",
         "title": "The whole set",
         "caption": "A whole set of candle holders, before firing",
         "alt": "The whole set: A whole set of candle holders, before firing"
-      },
-      {
-        "kind": "photo",
-        "image": "media/products/candle-holder/20260525_015933.jpg",
-        "title": "On its base",
-        "caption": "A candle holder on its slab base, before glazing, with its two rings of air holes",
-        "alt": "On its base: A candle holder on its slab base, before glazing, with its two rings of air holes",
-        "check": true
       },
       {
         "kind": "photo",
