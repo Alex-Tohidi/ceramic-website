@@ -26,11 +26,11 @@ export const MUG_GRAPHS = {
 
 export const MUG_LIMITS = {
   // The owner's ranges. The page opens on the owner's chosen design (Dec
-  // 2026): a near-straight mug 11 cm wide and 10 cm high, depth 0.03 (so the wave grips visibly move it). The script's
+  // 2026): a near-straight mug 11 cm wide and 10 cm high, depth 0.05 (a gentle curve, so the wave grips visibly move it). The script's
   // own depth is MUG_GRAPHS.linear.A (1.15).
   widthMm: { min: 70, max: 250, step: 1, default: 110 }, // widest, outside
   heightMm: { min: 100, max: 300, step: 1, default: 100 }, // foot to rim
-  multiplier: { min: -3, max: 3, step: 0.01, default: 0.03 }, // below 0 the wave turns over: bulges become waists
+  multiplier: { min: -3, max: 3, step: 0.01, default: 0.05 }, // below 0 the wave turns over: bulges become waists
   // the sine graph's grips stay inside its 0..1 square, at least this far
   // apart across: 0.04 is 12 waves from foot to rim
   sineMinGap: 0.04,
@@ -54,7 +54,8 @@ export const MUG_GEOMETRY = {
 // - the kiln share follows the size. A load holds 10 pieces the size of a
 //   pendant (about 30 cm across and high); smaller pieces share the load by
 //   the room they take, up to 80 small mugs
-// - the handle is a fixed extra on the price, as it is made and joined by hand
+// - the handle is an extra on the price, as it is made and joined by hand:
+//   $25 on the smallest mug up to $40 on the largest (see handleExtraFor)
 export const MUG_PRICING = {
   ...PRICING,
   glazeSides: 1, // glazeAreaCm2 already counts inside and outside
@@ -71,7 +72,16 @@ export const MUG_PRICING = {
   ],
   kiln: { ...PRICING.kiln, pieceName: "mugs" },
   kilnShare: { pieces: 10, widthMm: 300, heightMm: 300, maxPieces: 100 },
-  handleExtra: 25, // added to the customer price as it is
+  // added to the customer price as it is: from `min` on the smallest mug
+  // (7 × 10 cm) to `max` on the largest (25 × 30 cm), in step with the size
+  // (halfway between in width and height is halfway between in price), to
+  // the whole dollar
+  handleExtra: {
+    min: 25,
+    max: 40,
+    widthMm: [MUG_LIMITS.widthMm.min, MUG_LIMITS.widthMm.max],
+    heightMm: [MUG_LIMITS.heightMm.min, MUG_LIMITS.heightMm.max],
+  },
   reverseGlazeExtra: 0,
   failureRate: 0.1, // a small, plain-walled piece cracks less often than a pendant
   margin: 0.2, // as the candle holder

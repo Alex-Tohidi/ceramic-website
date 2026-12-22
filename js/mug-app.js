@@ -235,7 +235,7 @@ floor.scale.setScalar(1100);
 floor.receiveShadow = true;
 scene.add(floor);
 
-let view = "side";
+let view = "section"; // "Profile": straight at the side, where the wave reads best
 const TARGET = new THREE.Vector3();
 // The camera stands back far enough for the piece as it is now, so a small
 // mug and a tall vase both fill the view. `turn` also sets the direction.
@@ -333,7 +333,7 @@ function update() {
   const pb = state.handle ? withH : withoutH;
   $("handle-yes").textContent = `${aud(roundPrice(withH.total))} · made separately, attached by hand`;
   $("handle-no").textContent = `${aud(roundPrice(withoutH.total))} · a cup to hold in both hands`;
-  $("handle-out").textContent = `+${aud(MUG_PRICING.handleExtra)}`;
+  $("handle-out").textContent = `+${aud(withH.handle)}`;
   current = { model, pb };
   $("price").textContent = `${aud(roundPrice(pb.total))} AUD`;
   $("price-sub").textContent = MUG_PRICING.gstRegistered ? "incl. GST, plus delivery" : "plus delivery";
