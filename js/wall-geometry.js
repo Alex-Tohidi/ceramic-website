@@ -266,7 +266,7 @@ export function buildWall(o, G, opt = {}) {
 
   // The section of a rib: upright sides, a top with rounded edges. Each
   // point: lateral offset d (to the left of the loop), height y, glaze g.
-  const section = (width) => {
+  const section = (width, H) => {
     const rr = Math.min(G.edgeRoundMm, width * 0.3);
     const run = G.glazeRunMm;
     const h = width / 2;
@@ -285,8 +285,8 @@ export function buildWall(o, G, opt = {}) {
     return pts;
   };
 
-  const tube = (r, id) => {
-    const sec = section(r.width);
+  const tube = (r, id, topY = H) => {
+    const sec = section(r.width, topY);
     const m = r.pts.length;
     const offs = sec.map(([d]) => offsetLoop(r.pts, d));
     const pools = r.pts.map(([x, y]) => poolAt(x, y, id));
@@ -323,7 +323,10 @@ export function buildWall(o, G, opt = {}) {
     }
     orient(fromB, fromB, false);
   };
-  ribs.forEach((r, id) => tube(r, id));
+  // The ribs' tops sit a hair (G.ribDropMm) below the hub's and the rim's,
+  // where they run into them. Level with them, the screen cannot tell which
+  // face is in front, and the centre flickers as the piece turns.
+  ribs.forEach((r, id) => tube(r, id, H - G.ribDropMm));
   tube(rim, ribs.length);
 
   // the hub where every loop meets: a solid disc, its edge rounded like a rib
@@ -331,11 +334,14 @@ export function buildWall(o, G, opt = {}) {
   const hs = 64;
   for (let j = 0; j < hs; j++) hubLoop.push([(hubR - w / 2) * Math.cos((TWO_PI * j) / hs), (hubR - w / 2) * Math.sin((TWO_PI * j) / hs)]);
   tube({ pts: hubLoop, width: w }, -1);
+  // the flat top inside the rounded edge, meeting the edge's flat part
+  // without overlapping it
+  const capR = hubR - w + Math.min(G.edgeRoundMm, w * 0.3);
   const c0 = vert(0, H, 0, 1, 1);
   const ring = glaze.length;
   for (let j = 0; j < hs; j++) {
     const t = (TWO_PI * j) / hs;
-    vert((hubR - w / 2) * Math.cos(t), H, (hubR - w / 2) * Math.sin(t), 1, 1);
+    vert(capR * Math.cos(t), H, capR * Math.sin(t), 1, 1);
   }
   const fromH = indices.length;
   for (let j = 0; j < hs; j++) indices.push(c0, ring + j, ring + ((j + 1) % hs));

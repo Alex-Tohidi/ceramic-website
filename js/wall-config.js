@@ -39,6 +39,7 @@ export const WALL_GEOMETRY = {
   ribWidthMm: 5, // width of each loop of the pattern, one printed bead
   rimMm: 6, // width of the rim around the pattern
   hubRatio: 1.6, // radius of the solid hub, in rib widths
+  ribDropMm: 0.3, // the ribs' tops below the hub and rim (drawing only: stops the centre flickering)
   edgeRoundMm: 1.5, // the printed bead rounds the top edges this much
   glazeRunMm: 2, // glaze runs this far down the sides from the front
   // At least this share of the face inside the rim stays open. Calibrated on

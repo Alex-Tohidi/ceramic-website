@@ -218,26 +218,22 @@ floor.scale.setScalar(700);
 floor.receiveShadow = true;
 scene.add(floor);
 
-let view = "side";
+// One camera view, from the side. The candle is lit or put out without
+// moving the camera, so the piece stays as the visitor turned it.
+let lit = false;
 const TARGET = new THREE.Vector3();
 function frame() {
   const H = L.heightMm.max;
   const D = L.diameterMm.max;
-  const dist = view === "above" ? D * 2.1 : D * 2.5;
-  TARGET.set(0, view === "above" ? state.height * 0.8 : H * 0.36, 0);
+  TARGET.set(0, H * 0.36, 0);
   controls.target.copy(TARGET);
-  const dir = view === "above" ? new THREE.Vector3(0.001, 1, 0.001)
-    : view === "lit" ? new THREE.Vector3(0.45, 0.62, 0.8)
-    : new THREE.Vector3(0.5, 0.3, 0.84);
-  camera.position.copy(TARGET).addScaledVector(dir.normalize(), dist);
+  camera.position.copy(TARGET).addScaledVector(new THREE.Vector3(0.5, 0.3, 0.84).normalize(), D * 2.5);
   controls.minDistance = D * 0.9;
   controls.maxDistance = D * 7;
   controls.update();
-  lighting();
 }
 
 function lighting() {
-  const lit = view === "lit";
   hemi.intensity = lit ? 0.04 : 0.5;
   key.intensity = lit ? 0.04 : 2.4;
   rim.intensity = lit ? 0.1 : 0.9;
@@ -256,13 +252,16 @@ function resize() {
 }
 new ResizeObserver(resize).observe(viewer);
 
-for (const b of document.querySelectorAll(".view-btn")) {
-  b.addEventListener("click", () => {
-    view = b.dataset.view;
-    for (const o of document.querySelectorAll(".view-btn")) o.setAttribute("aria-pressed", String(o === b));
-    frame();
-  });
-}
+// "Side" turns the camera back to the side; "Candle lit" lights the candle
+// or puts it out, and leaves the camera where it is.
+const sideBtn = document.querySelector('.view-btn[data-view="side"]');
+const litBtn = document.querySelector('.view-btn[data-view="lit"]');
+sideBtn.addEventListener("click", frame);
+litBtn.addEventListener("click", () => {
+  lit = !lit;
+  litBtn.setAttribute("aria-pressed", String(lit));
+  lighting();
+});
 const dims = dimensionLines({ scene, camera, viewer });
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
@@ -405,5 +404,6 @@ renderSwatches("clays", CLAYS, "clay");
 renderSwatches("glazes", GLAZES, "glaze");
 resize();
 frame();
+lighting();
 update();
 setUpEdit();
