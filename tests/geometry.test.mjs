@@ -135,6 +135,9 @@ test("stretchZ scales height only and measures the areas again", async () => {
   assert.equal(t.stats.diameterMm, 300);
   const maxR = (a) => { let r = 0; for (let i = 0; i < a.length; i += 3) r = Math.max(r, Math.hypot(a[i], a[i + 1])); return r; };
   assert.ok(Math.abs(maxR(t.body) - maxR(m.body)) < 1e-9);
-  assert.equal(LIMITS.heightScale.min, 1);
+  assert.equal(LIMITS.heightScale.min, 0.8);
+  const lo = stretchZ(m, 0.8);
+  assert.ok(Math.abs(lo.stats.heightMm - m.stats.heightMm * 0.8) < 1e-9);
+  assert.ok(lo.stats.areaCm2 < m.stats.areaCm2);
   assert.equal(LIMITS.heightScale.max, 1.5);
 });

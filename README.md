@@ -384,7 +384,7 @@ the mesh are computed from the chosen design:
 - Light fitting (a tick box, `electrics` in `js/config.js`): $150 on top, for
   an Edison (E27) crown silver globe, cord, socket and chain, wired and
   tested. Without it the price is for the shade alone.
-- Height (1 to 1.5): stretches the shade upward only. Clay, glaze and print
+- Height (0.8 to 1.5): scales the shade in height only. Clay, glaze and print
   time are measured on the stretched shape, and the largest diameter shrinks
   so the piece still fits the 37 cm print height.
 - GST is off until `gstRegistered` is set to `true`

@@ -6,9 +6,9 @@ export const LIMITS = {
   frequency: { min: 4, max: 31, default: 16 },
   diameterMm: { min: 200, max: 400, step: 5, default: 300 }, // 400 = printer bed
   printerZMm: 370, // tallest piece the printer can make; caps diameter per profile
-  // Stretches the chosen profile upward: 1 = as drawn, 1.5 = half as tall
-  // again. Only the height changes; the pattern and diameter stay.
-  heightScale: { min: 1, max: 1.5, step: 0.05, default: 1 },
+  // Scales the chosen profile in height only: 1 = as drawn, 0.8 = a fifth
+  // lower, 1.5 = half as tall again. The pattern and diameter stay.
+  heightScale: { min: 0.8, max: 1.5, step: 0.05, default: 1 },
 };
 
 export const GEOMETRY = {
