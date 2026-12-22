@@ -62,6 +62,9 @@ export const MUG_PRICING = {
   // so it uses about a third of the glaze per cm² of a brushed pendant.
   glazeMaterialsReference: { ...PRICING.glazeMaterialsReference, areaCm2: PRICING.glazeMaterialsReference.areaCm2 * 3 },
   print: { ...PRICING.print, setupHours: 0.05 },
+  // The owner's $70 standard mug was set before the 20% price cut and stays,
+  // so the mug keeps the allowance the pendant had then.
+  overheadRate: 0.10,
   hardware: {},
   labour: [
     { label: "Finishing", detail: "Trimming the rim, sponging, cleaning before bisque", hours: 0.1 },

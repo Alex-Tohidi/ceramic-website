@@ -60,12 +60,13 @@ export const BABEL_PRICING = {
   // Studio price (owner, December 2026): the quote build-up above came out
   // too high, so every tower is marked down along a straight line through
   // these two set prices. They are for the tower alone; the page adds the
-  // LED light ($120) on top, so with the default green glaze it shows $1,500
-  // for the smallest standard tower and $3,800 for the largest. The blue
+  // LED light ($120) on top, so with the default green glaze it shows $1,225
+  // for the smallest standard tower and $3,065 for the largest (both 20% off
+  // the tower since 22 December 2026; were $1,500 and $3,800). The blue
   // glaze surcharge and the light are not marked down.
   setPrices: [
-    { frequency: 5, diameterMm: 370, heightMm: 600, tower: 1380 },
-    { frequency: 11, diameterMm: 370, heightMm: 1200, tower: 3680 },
+    { frequency: 5, diameterMm: 370, heightMm: 600, tower: 1105 }, // was 1380, less 20%
+    { frequency: 11, diameterMm: 370, heightMm: 1200, tower: 2945 }, // was 3680, less 20%
   ],
   gstRegistered: false,
   gstRate: 0.1,

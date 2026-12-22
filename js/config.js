@@ -62,9 +62,12 @@ export const PRICING = {
   // Firing: the larger kiln, same cost per firing, 10 pendants per load
   kiln: { bisque: 300, glaze: 500, pendantsPerLoad: 10 },
 
-  failureRate: 0.15, // share of lossable costs lost to cracks
-  overheadRate: 0.10, // printer wear, electricity, studio, website, insurance
-  margin: 0.35, // price = cost / (1 - margin)
+  // Owner, December 2026: every price lowered by about 20%, taken from the
+  // allowances and the margin, not from materials, hours or firing
+  // (were 15% failure, 10% overhead, 35% margin).
+  failureRate: 0.10, // share of lossable costs lost to cracks
+  overheadRate: 0.05, // printer wear, electricity, studio, website, insurance
+  margin: 0.25, // price = cost / (1 - margin)
   paymentFeeRate: 0.025,
   gstRegistered: false, // set true to add 10% GST to the shown price
   gstRate: 0.10,
