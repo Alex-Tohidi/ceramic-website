@@ -371,7 +371,9 @@ export function buildCandle(o, W, G) {
     ribVol += len * w * G.faceDepthMm;
     ribArea += len * (2 * G.faceDepthMm + 2 * w);
   }
-  // the hub where every loop meets: a solid disc, as printed
+  // the hub where every loop meets: a solid disc, as printed. Its top sits
+  // 0.3 mm above the tops of the ribs that cross under it: level with them,
+  // the screen cannot tell which face is in front and the centre flickers.
   const disc = (cx, cz, rad, ya, yb, g, segsN = 40) => {
     const c0 = vert(cx, ya, cz, g); vert(cx, yb, cz, g);
     const ring0 = Gz.length;
@@ -387,7 +389,7 @@ export function buildCandle(o, W, G) {
       I.push(s0 + 1, s0, s1 + 1, s0, s1, s1 + 1); // side, facing out
     }
   };
-  disc(0, 0, w * 1.6, yTop, yBot, 1);
+  disc(0, 0, w * 1.6, yTop + 0.3, yBot, 1);
 
   // ------------------------------------------------------------- base
   // A clay slab with two low printed walls that follow the foot of the
