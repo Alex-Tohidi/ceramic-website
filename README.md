@@ -380,6 +380,10 @@ the mesh are computed from the chosen design:
   they were. Later that month the pendant went up 20% again: 37.5% makes the
   price exactly 1.2 times what the 25% margin gave. The candle holder uses an 8.5% margin (was 20%; wall pieces were then raised again, see Wall pieces),
   Babel in Bloom's two set prices are 20% lower, and the mug is unchanged.
+- Pendant uplift (`PENDANT_COST_UPLIFT`, owner, 22 December 2026): clay,
+  glaze materials, printing and glazing (inside and outside) are each 16%
+  higher than the rules above, which puts the pendant up about 10% (9% at
+  20 cm, 11% at 37 cm). The candle holder and mugs don't use it.
 - Reversed glazing: $30 on top
 - Light fitting (a tick box, `electrics` in `js/config.js`): $150 on top, for
   an Edison (E27) crown silver globe, cord, socket and chain, wired and

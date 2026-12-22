@@ -8,30 +8,32 @@
  * @param {object} glaze   entry of GLAZES
  * @param {object} P       PRICING
  * @param {object} [profile]  optional profile entry (failureRate override)
- * @param {object} [opts]     { electrics: true } adds P.electrics.price
+ * @param {object} [opts]     { electrics: true } adds P.electrics.price;
+ *   { uplift: { clay, glaze, printing, glazing } } multiplies those lines
  */
 export function priceBreakdown(stats, clay, glaze, P, profile = {}, opts = {}) {
   const lines = [];
+  const up = { clay: 1, glaze: 1, printing: 1, glazing: 1, ...(opts.uplift ?? {}) };
   const add = (group, label, amount, detail, lossable) =>
     lines.push({ group, label, amount, detail, lossable });
 
   // 1. Materials
   const massKg = (stats.areaCm2 * (P.wallThicknessMm / 10) * P.clayDensityGPerCm3) / 1000;
-  add("Materials", "Clay", massKg * clay.pricePerKg * (1 + P.clayWaste),
+  add("Materials", "Clay", massKg * clay.pricePerKg * (1 + P.clayWaste) * up.clay,
     `${massKg.toFixed(1)} kg of ${clay.name.toLowerCase()} plus ${Math.round(P.clayWaste * 100)}% waste`, true);
   const g = P.glazeMaterialsReference;
   const sides = P.glazeSides ?? 1;
-  add("Materials", "Glaze materials", ((stats.glazeAreaCm2 * sides) / g.areaCm2) * g.cost,
+  add("Materials", "Glaze materials", ((stats.glazeAreaCm2 * sides) / g.areaCm2) * g.cost * up.glaze,
     `${Math.round(stats.glazeAreaCm2).toLocaleString("en-AU")} cm² of ${stats.glazeLabel ?? `${stats.glazeOn === "walls" ? "wall" : "roof"} faces`}${sides === 2 ? ", inside and outside" : ""}`, true);
   for (const [label, amount] of Object.entries(P.hardware)) add("Materials", label, amount, "", false);
 
   // 2. Labour
   const pathM = (stats.areaCm2 * 100) / P.print.layerHeightMm / 1000;
   const printH = (pathM * 1000) / P.print.speedMmPerMin / 60;
-  add("Labour", "Printing", (printH + P.print.setupHours) * P.labourPerHour,
+  add("Labour", "Printing", (printH + P.print.setupHours) * P.labourPerHour * up.printing,
     `${printH.toFixed(1)} h print (${Math.round(pathM)} m of toolpath) plus ${P.print.setupHours} h setup`, true);
   for (const l of P.labour) {
-    const amount = l.amount ?? l.hours * P.labourPerHour;
+    const amount = (l.amount ?? l.hours * P.labourPerHour) * (/^glazing/i.test(l.label) ? up.glazing : 1);
     const lossable = !/wiring|packing/i.test(l.label);
     add("Labour", l.label, amount, l.detail ?? (l.hours ? `${l.hours} h` : ""), lossable);
   }

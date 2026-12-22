@@ -90,6 +90,12 @@ export const PRICING = {
   },
 };
 
+// Owner, 22 December 2026: the pendant +10%, put on clay, glaze materials,
+// printing and glazing (inside and outside). These lines rise by 16%, which
+// makes a 30 cm pendant about 10% dearer (about 9% at 20 cm, 11% at 37 cm).
+// Pendant only: the candle holder and mugs do not use it.
+export const PENDANT_COST_UPLIFT = { clay: 1.16, glaze: 1.16, printing: 1.16, glazing: 1.16 };
+
 export const COPY = {
   variability:
     "Every piece is printed, glazed and fired by hand. Glaze flow, colour and form vary from kiln to kiln, so your pendant will differ slightly from this preview. No two are the same.",

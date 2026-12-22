@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { PROFILES } from "../data/profiles.js";
-import { LIMITS, GEOMETRY, CLAYS, GLAZES, PRICING, COPY } from "./config.js";
+import { LIMITS, GEOMETRY, CLAYS, GLAZES, PRICING, COPY, PENDANT_COST_UPLIFT } from "./config.js";
 import { buildPendant, aspectRatio, stretchZ, kilnDistort } from "./geometry.js";
 import { priceBreakdown, roundPrice } from "./pricing.js";
 import { setBackgroundTint } from "./site.js";
@@ -389,7 +389,7 @@ function update() {
   $("height-out").textContent = `× ${state.heightScale.toFixed(2)} · ${(h / 10).toFixed(1)} cm`;
   dims.set(pendant, { widthMm: d, heightMm: h });
 
-  const pb = priceBreakdown(model.stats, state.clay, state.glaze, PRICING, state.profile, { electrics: state.electrics });
+  const pb = priceBreakdown(model.stats, state.clay, state.glaze, PRICING, state.profile, { electrics: state.electrics, uplift: PENDANT_COST_UPLIFT });
   current = { model, pb };
   const shown = roundPrice(pb.total);
   $("price").textContent = `${aud(shown)} AUD`;

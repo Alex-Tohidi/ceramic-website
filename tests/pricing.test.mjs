@@ -65,3 +65,16 @@ test("pendant margin is 1.2 times the 25% price", () => {
   const now = priceBreakdown(stats, porcelain, green, PRICING);
   assert.ok(Math.abs(now.priceExGst / old.priceExGst - 1.2) < 1e-9);
 });
+
+test("pendant uplift raises only clay, glaze, printing and glazing", async () => {
+  const { PENDANT_COST_UPLIFT } = await import("../js/config.js");
+  const a = priceBreakdown(stats, porcelain, green, PRICING);
+  const b = priceBreakdown(stats, porcelain, green, PRICING, {}, { uplift: PENDANT_COST_UPLIFT });
+  for (const l of b.lines) {
+    const o = a.lines.find((x) => x.label === l.label);
+    if (/^(Clay|Glaze materials|Printing|Glazing)/.test(l.label)) assert.ok(Math.abs(l.amount / o.amount - PENDANT_COST_UPLIFT.clay) < 1e-9, l.label);
+    else if (!/allowance|Overhead/.test(l.label)) assert.equal(l.amount, o.amount, l.label);
+  }
+  const r = b.total / a.total;
+  assert.ok(r > 1.07 && r < 1.12, `rise ${r}`);
+});
