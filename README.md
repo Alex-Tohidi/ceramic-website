@@ -370,15 +370,33 @@ the mesh are computed from the chosen design:
 
 - Clay (mesh): wall area × 4 mm × 1.9 g/cm³, at $6.30/kg porcelain or three quarters of that for terracotta, plus 15% waste
 - Glaze materials (mesh): glazed area, inside and outside, scaled from $400 for 12,800 cm²
-- Hardware $100 (chain and cord $80, bulb $20)
+- No hardware: the bulb, cord, socket and chain are an option, below
 - Printing (mesh): toolpath (area ÷ 1.35 mm layers) at F1600, plus 0.5 h setup, at $37.50/h
-- Finishing, glazing, wiring, packing and order prep by the hour
+- Finishing, glazing, packing and order prep by the hour
 - Firing: $300 bisque + $500 glaze per load, shared by 10 pendants; cobalt blue adds $200 per load
-- 10% failure allowance, 5% overhead, 25% margin, 2.5% payment fees. The
+- 10% failure allowance, 5% overhead, 37.5% margin, 2.5% payment fees. The
   owner lowered every price by about 20% in December 2026 by taking it from
   these (they were 15%, 10% and 35%); materials, hours and firing stay as
-  they were. The candle holder uses an 8.5% margin (was 20%; wall pieces were then raised again, see Wall pieces),
+  they were. Later that month the pendant went up 20% again: 37.5% makes the
+  price exactly 1.2 times what the 25% margin gave. The candle holder uses an 8.5% margin (was 20%; wall pieces were then raised again, see Wall pieces),
   Babel in Bloom's two set prices are 20% lower, and the mug is unchanged.
+- Pendant uplift (`PENDANT_COST_UPLIFT`, owner, 22 December 2026): clay,
+  glaze materials, printing and glazing (inside and outside) are each 16%
+  higher than the rules above, which puts the pendant up about 10% (9% at
+  20 cm, 11% at 37 cm). The candle holder and mugs don't use it.
+- Reversed glazing: $30 on top
+- Light fitting (a tick box, `electrics` in `js/config.js`): $150 on top, for
+  an Edison (E27) crown silver globe, cord, socket and chain, wired and
+  tested. Without it the price is for the shade alone.
+- Height (0.8 to 1.5): scales the shade in height only. Clay, glaze and print
+  time are measured on the stretched shape, and the largest diameter shrinks
+  so the piece still fits the 37 cm print height.
+- Default proportion (button by Height) puts the height back to × 1.
+- Kiln-shaped (a tick box, no extra cost): the order asks for the wavy,
+  uneven rim the kiln gives when the rim grips the shelf in firing. The 3D
+  view's "Shaped by the kiln" shows a random example (`kilnDistort` in
+  `js/geometry.js`); "Another one" shows a new one. It does not change the
+  price.
 - GST is off until `gstRegistered` is set to `true`
 
 Change any of these in `js/config.js`.

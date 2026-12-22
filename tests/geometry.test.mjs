@@ -122,3 +122,41 @@ test("reversed glaze swaps roofs and walls but keeps the same shell", () => {
   assert.ok(a.stats.glazeAreaCm2 + b.stats.glazeAreaCm2 < a.stats.areaCm2);
   assert.equal(openEdges(b), openEdges(a));
 });
+
+test("stretchZ scales height only and measures the areas again", async () => {
+  const { buildPendant, stretchZ } = await import("../js/geometry.js");
+  const { PROFILES } = await import("../data/profiles.js");
+  const m = buildPendant({ curve: PROFILES[0].curve, frequency: 16, diameter: 300, raiseFactor: GEOMETRY.raiseFactor,
+    openingDiameter: 20, minCellWidth: GEOMETRY.minCellWidthMm, glazeMinNormalZ: GEOMETRY.glazeMinNormalZ });
+  assert.equal(stretchZ(m, 1), m);
+  const t = stretchZ(m, 1.5);
+  assert.ok(Math.abs(t.stats.heightMm - m.stats.heightMm * 1.5) < 1e-9);
+  assert.ok(t.stats.areaCm2 > m.stats.areaCm2 && t.stats.areaCm2 < m.stats.areaCm2 * 1.5);
+  assert.equal(t.stats.diameterMm, 300);
+  const maxR = (a) => { let r = 0; for (let i = 0; i < a.length; i += 3) r = Math.max(r, Math.hypot(a[i], a[i + 1])); return r; };
+  assert.ok(Math.abs(maxR(t.body) - maxR(m.body)) < 1e-9);
+  assert.equal(LIMITS.heightScale.min, 0.8);
+  const lo = stretchZ(m, 0.8);
+  assert.ok(Math.abs(lo.stats.heightMm - m.stats.heightMm * 0.8) < 1e-9);
+  assert.ok(lo.stats.areaCm2 < m.stats.areaCm2);
+  assert.equal(LIMITS.heightScale.max, 1.5);
+});
+
+test("kilnDistort moves the rim, leaves the top, and repeats for a seed", async () => {
+  const { buildPendant, kilnDistort } = await import("../js/geometry.js");
+  const { PROFILES } = await import("../data/profiles.js");
+  const m = buildPendant({ curve: PROFILES[0].curve, frequency: 16, diameter: 300, raiseFactor: GEOMETRY.raiseFactor,
+    openingDiameter: 20, minCellWidth: GEOMETRY.minCellWidthMm, glazeMinNormalZ: GEOMETRY.glazeMinNormalZ });
+  const a = kilnDistort(m, 42), b = kilnDistort(m, 42), c = kilnDistort(m, 43);
+  assert.deepEqual(a.body, b.body);
+  assert.notDeepEqual(a.body, c.body);
+  let rimMove = 0, topMove = 0;
+  for (let i = 0; i < m.body.length; i += 3) {
+    const d = Math.hypot(a.body[i] - m.body[i], a.body[i + 1] - m.body[i + 1]);
+    if (m.body[i + 2] < 1) rimMove = Math.max(rimMove, d);
+    if (m.body[i + 2] > m.stats.heightMm - 1) topMove = Math.max(topMove, d);
+  }
+  assert.ok(rimMove > 3 && rimMove <= 150 * 0.12 + 1e-6, `rim moves ${rimMove}`);
+  assert.ok(topMove < 0.01);
+  assert.equal(a.stats.areaCm2, m.stats.areaCm2); // price does not change
+});

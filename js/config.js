@@ -6,6 +6,9 @@ export const LIMITS = {
   frequency: { min: 4, max: 31, default: 16 },
   diameterMm: { min: 200, max: 400, step: 5, default: 300 }, // 400 = printer bed
   printerZMm: 370, // tallest piece the printer can make; caps diameter per profile
+  // Scales the chosen profile in height only: 1 = as drawn, 0.8 = a fifth
+  // lower, 1.5 = half as tall again. The pattern and diameter stay.
+  heightScale: { min: 0.8, max: 1.5, step: 0.05, default: 1 },
 };
 
 export const GEOMETRY = {
@@ -44,7 +47,9 @@ export const PRICING = {
   clayWaste: 0.15,
   glazeMaterialsReference: { cost: 400, areaCm2: 12800 }, // Babel in Bloom quote
   glazeSides: 2, // roof faces are glazed inside and outside
-  hardware: { "Chain and electrical cord": 80, "Bulb": 20 },
+  // The bulb, cord, socket and chain are not in the pendant's price: they
+  // are the optional `electrics` below.
+  hardware: {},
 
   // Labour, at $300 per 8-hour day
   labourPerHour: 37.5,
@@ -54,7 +59,6 @@ export const PRICING = {
     { label: "Finishing", detail: "Trimming the rim, sponging, cleaning before bisque", hours: 0.5 },
     { label: "Glazing outside", detail: "Glazing the outside faces", hours: 1.5 },
     { label: "Glazing inside", detail: "Glazing the inside faces", hours: 1 },
-    { label: "Wiring and assembly", detail: "Fitting cord, chain and socket, testing", hours: 0.5 },
     { label: "Packing", hours: 0.5 },
     { label: "Ordering and file prep", detail: "Customer contact, rebuilding the order in Grasshopper, slicing", hours: 0.75 },
   ],
@@ -67,18 +71,39 @@ export const PRICING = {
   // (were 15% failure, 10% overhead, 35% margin).
   failureRate: 0.10, // share of lossable costs lost to cracks
   overheadRate: 0.05, // printer wear, electricity, studio, website, insurance
-  margin: 0.25, // price = cost / (1 - margin)
+  // Owner, 22 December 2026: pendant prices up 20%. 37.5% makes the price
+  // exactly 1.2 times what 25% gave (0.75 / 1.2 = 0.625). The candle holder
+  // and mugs set their own margins, so this only moves the pendant.
+  margin: 0.375, // price = cost / (1 - margin)
   paymentFeeRate: 0.025,
   gstRegistered: false, // set true to add 10% GST to the shown price
   gstRate: 0.10,
   // Reversed glazing (walls glazed, roofs bare) takes much more hand work.
   // Added to the customer price as it is, after margin and fees.
   reverseGlazeExtra: 30,
+  // Optional light fitting, ticked by the customer: a fixed amount added to
+  // the price as it is, after margin and fees (not raised by the 20%).
+  electrics: {
+    price: 150,
+    label: "Light bulb, electrical components and chain",
+    detail: "Edison lighting system: crown silver globe, cord, socket and chain, wired and tested",
+  },
 };
+
+// Owner, 22 December 2026: the pendant +10%, put on clay, glaze materials,
+// printing and glazing (inside and outside). These lines rise by 16%, which
+// makes a 30 cm pendant about 10% dearer (about 9% at 20 cm, 11% at 37 cm).
+// Pendant only: the candle holder and mugs do not use it.
+export const PENDANT_COST_UPLIFT = { clay: 1.16, glaze: 1.16, printing: 1.16, glazing: 1.16 };
 
 export const COPY = {
   variability:
     "Every piece is printed, glazed and fired by hand. Glaze flow, colour and form vary from kiln to kiln, so your pendant will differ slightly from this preview. No two are the same.",
+  electrics:
+    "We use an Edison lighting system (E27 screw fitting). The bulb is a crown silver globe: its lower half is mirrored, so you never see the filament, only the glow thrown back into the shade. It needs to be installed by a licensed electrician.",
+  kiln:
+    "The shade is fired standing on its rim. As the clay softens and shrinks in the heat, the rim grips the kiln shelf and is pulled out of round, so it comes out wavy and uneven, an organic form that is different every time. Your piece will be unique. The 3D view shows one possible shape; press Another one to see more.",
+  kilnSee: "See the Hung and lit clip below.",
   shipping:
     "Delivery within Australia is quoted at checkout. Outside Australia, shipping is calculated and added to your order.",
 };

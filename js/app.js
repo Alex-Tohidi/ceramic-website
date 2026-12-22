@@ -2,8 +2,8 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { PROFILES } from "../data/profiles.js";
-import { LIMITS, GEOMETRY, CLAYS, GLAZES, PRICING, COPY } from "./config.js";
-import { buildPendant, aspectRatio } from "./geometry.js";
+import { LIMITS, GEOMETRY, CLAYS, GLAZES, PRICING, COPY, PENDANT_COST_UPLIFT } from "./config.js";
+import { buildPendant, aspectRatio, stretchZ, kilnDistort } from "./geometry.js";
 import { priceBreakdown, roundPrice } from "./pricing.js";
 import { setBackgroundTint } from "./site.js";
 import { startSettings, within, byId, saveToBasket, setUpEdit } from "./basket-edit.js";
@@ -22,7 +22,13 @@ const state = {
   clay: CLAYS[0],
   glaze: GLAZES[0],
   glazeOn: "roofs", // "walls" = reversed: walls glazed, roofs bare
+  heightScale: LIMITS.heightScale.default, // 1 to 1.5, stretches the shade upward
+  electrics: false, // bulb, cord, socket and chain included
+  kilnShaped: false, // ordered with the wavy rim the kiln gives it
 };
+// which kiln-shaped example the 3D view shows; "Another one" picks a new one
+let kilnSeed = Math.floor(Math.random() * 1e9);
+let showKiln = false;
 
 // Opened from the basket to change an item: start from its saved settings
 // (js/basket-edit.js). Older items without them are read from the design code.
@@ -30,7 +36,8 @@ const state = {
   const s = startSettings("pendant", (code) => {
     const p = code.split("/");
     if (p.length < 5 || p[1][0] !== "f" || p[2][0] !== "d") return null;
-    return { profile: p[0], frequency: p[1].slice(1), diameter: p[2].slice(1), clay: p[3], glaze: p[4], glazeOn: p[5] === "rev" ? "walls" : "roofs" };
+    return { profile: p[0], frequency: p[1].slice(1), diameter: p[2].slice(1), clay: p[3], glaze: p[4], glazeOn: p.includes("rev") ? "walls" : "roofs",
+      heightScale: (p.find((x) => /^h[\d.]+$/.test(x)) ?? "h1").slice(1), electrics: p.includes("elec"), kilnShaped: p.includes("kiln") };
   });
   if (s) {
     state.profile = byId(profiles, s.profile, state.profile);
@@ -39,11 +46,16 @@ const state = {
     state.clay = byId(CLAYS, s.clay, state.clay);
     state.glaze = byId(GLAZES, s.glaze, state.glaze);
     state.glazeOn = s.glazeOn === "walls" ? "walls" : "roofs";
+    state.heightScale = within(s.heightScale ?? 1, LIMITS.heightScale, state.heightScale);
+    state.electrics = s.electrics === true;
+    state.kilnShaped = s.kilnShaped === true;
+    showKiln = state.kilnShaped;
   }
 }
 const settings = () => ({
   product: "pendant", profile: state.profile.id, frequency: state.frequency, diameter: state.diameter,
   clay: state.clay.id, glaze: state.glaze.id, glazeOn: state.glazeOn,
+  heightScale: state.heightScale, electrics: state.electrics, kilnShaped: state.kilnShaped,
 });
 
 // ------------------------------------------------------------ static copy
@@ -127,6 +139,21 @@ dia.min = LIMITS.diameterMm.min;
 dia.step = LIMITS.diameterMm.step;
 dia.addEventListener("input", () => { state.diameter = +dia.value; update(); });
 
+const hs = $("height");
+hs.min = LIMITS.heightScale.min;
+hs.max = LIMITS.heightScale.max;
+hs.step = LIMITS.heightScale.step;
+hs.value = state.heightScale;
+$("height-min").textContent = `× ${LIMITS.heightScale.min}`;
+$("height-max").textContent = `× ${LIMITS.heightScale.max}`;
+hs.addEventListener("input", () => { state.heightScale = +hs.value; syncDiameterLimits(); update(); });
+$("height-reset").addEventListener("click", () => {
+  state.heightScale = LIMITS.heightScale.default;
+  hs.value = state.heightScale;
+  syncDiameterLimits();
+  update();
+});
+
 function syncDiameterLimits() {
   const step = LIMITS.diameterMm.step;
   // Height follows the built shade (after the flat bottom cut), so the
@@ -137,7 +164,7 @@ function syncDiameterLimits() {
     curve: state.profile.curve, frequency: state.frequency, diameter: ref,
     raiseFactor: GEOMETRY.raiseFactor, openingDiameter: openingFor(ref),
     minCellWidth: GEOMETRY.minCellWidthMm, glazeMinNormalZ: GEOMETRY.glazeMinNormalZ,
-  }).stats.heightMm;
+  }).stats.heightMm * state.heightScale;
   const max = Math.min(LIMITS.diameterMm.max, Math.floor((LIMITS.printerZMm * ref) / h / step) * step);
   dia.max = max;
   if (state.diameter > max) state.diameter = max;
@@ -263,13 +290,10 @@ for (let i = 0; i < RING.lights; i++) {
 }
 scene.add(ceilingRing);
 
-let view = "side";
 function frame() {
   const dist = SCENE * 3.0;
   controls.target.copy(TARGET);
-  const dir = view === "above" ? new THREE.Vector3(0.001, 1, 0.001)
-    : view === "below" ? new THREE.Vector3(0.22, -0.9, 0.3)
-    : new THREE.Vector3(0.5, -0.42, 0.72);
+  const dir = new THREE.Vector3(0.5, -0.42, 0.72);
   camera.position.copy(TARGET).addScaledVector(dir.normalize(), dist);
   controls.minDistance = SCENE * 0.9;
   controls.maxDistance = SCENE * 6;
@@ -287,12 +311,34 @@ function resize() {
 }
 new ResizeObserver(resize).observe(viewer);
 
-for (const b of document.querySelectorAll(".view-btn")) {
+// "As designed" / "Shaped by the kiln": the same side view, with or without
+// a randomly kiln-shaped rim. Showing it ticks the order option and back.
+function setKiln(on, newShape = false) {
+  if (newShape) kilnSeed = (kilnSeed * 7919 + 104729) % 1e9;
+  showKiln = on;
+  state.kilnShaped = on;
+  syncKiln();
+  update();
+}
+function syncKiln() {
+  for (const o of document.querySelectorAll(".view-btn[data-kiln]")) o.setAttribute("aria-pressed", String((o.dataset.kiln === "true") === showKiln));
+  $("kiln-again").hidden = !showKiln;
+  $("kiln").setAttribute("aria-checked", String(state.kilnShaped));
+}
+for (const b of document.querySelectorAll(".view-btn[data-kiln]")) {
   b.addEventListener("click", () => {
-    view = b.dataset.view;
-    for (const o of document.querySelectorAll(".view-btn")) o.setAttribute("aria-pressed", String(o === b));
-    frame();
+    const on = b.dataset.kiln === "true";
+    setKiln(on, on && showKiln); // pressing it again shows another one
   });
+}
+$("kiln-again").addEventListener("click", () => setKiln(true, true));
+$("kiln").addEventListener("click", () => setKiln(!state.kilnShaped));
+$("kiln-note").textContent = COPY.kiln + " ";
+{
+  const see = document.createElement("a");
+  see.href = "#media-title";
+  see.textContent = COPY.kilnSee;
+  $("kiln-note").append(see);
 }
 const dims = dimensionLines({ scene, camera, viewer, widthAt: "bottom" }); // the pendant hangs
 renderer.setAnimationLoop(() => {
@@ -309,7 +355,7 @@ function openingFor(d) {
 let current = null;
 function update() {
   const d = state.diameter;
-  const model = buildPendant({
+  const model = stretchZ(buildPendant({
     curve: state.profile.curve,
     frequency: state.frequency,
     diameter: d,
@@ -318,9 +364,10 @@ function update() {
     minCellWidth: GEOMETRY.minCellWidthMm,
     glazeMinNormalZ: GEOMETRY.glazeMinNormalZ,
     reverseGlaze: state.glazeOn === "walls",
-  });
-  setGeometry(bodyMesh, model.body);
-  setGeometry(glazeMesh, model.glaze);
+  }), state.heightScale);
+  const shown3d = showKiln ? kilnDistort(model, kilnSeed) : model;
+  setGeometry(bodyMesh, shown3d.body);
+  setGeometry(glazeMesh, shown3d.glaze);
   glazeInside.geometry = glazeMesh.geometry;
   bodyMat.color.set(state.clay.color);
   insideMat.color.set(state.clay.color);
@@ -338,9 +385,11 @@ function update() {
 
   $("freq-out").textContent = state.frequency;
   $("dia-out").textContent = `${(d / 10).toFixed(1).replace(/\.0$/, "")} cm`;
+  $("height-reset").disabled = state.heightScale === LIMITS.heightScale.default;
+  $("height-out").textContent = `× ${state.heightScale.toFixed(2)} · ${(h / 10).toFixed(1)} cm`;
   dims.set(pendant, { widthMm: d, heightMm: h });
 
-  const pb = priceBreakdown(model.stats, state.clay, state.glaze, PRICING, state.profile);
+  const pb = priceBreakdown(model.stats, state.clay, state.glaze, PRICING, state.profile, { electrics: state.electrics, uplift: PENDANT_COST_UPLIFT });
   current = { model, pb };
   const shown = roundPrice(pb.total);
   $("price").textContent = `${aud(shown)} AUD`;
@@ -351,6 +400,8 @@ function update() {
     `Ø ${d / 10} cm × ${(h / 10).toFixed(1)} cm`,
     state.clay.name,
     `${state.glaze.name} glaze${state.glazeOn === "walls" ? ", reversed" : ""}`,
+    state.electrics ? "With bulb, electrics and chain" : "Shade only, no electrics",
+    ...(state.kilnShaped ? ["Kiln-shaped rim, one of a kind"] : []),
   ].map((s) => `<li>${s}</li>`).join("");
   renderBreakdown(pb);
 }
@@ -369,6 +420,7 @@ function renderBreakdown(pb) {
   rows.push(`<tr><td>Studio margin</td><td class="amt">${aud(pb.margin)}</td></tr>`);
   rows.push(`<tr><td>Payment fees</td><td class="amt">${aud(pb.fees)}</td></tr>`);
   if (pb.extras) rows.push(`<tr><td>Reversed glazing<div class="detail">Extra hand work glazing the walls</div></td><td class="amt">${aud(pb.extras)}</td></tr>`);
+  if (pb.electrics) rows.push(`<tr><td>${PRICING.electrics.label}<div class="detail">${PRICING.electrics.detail}</div></td><td class="amt">${aud(pb.electrics)}</td></tr>`);
   if (pb.gst) rows.push(`<tr><td>GST</td><td class="amt">${aud(pb.gst)}</td></tr>`);
   rows.push(`<tr class="total"><td>Price${PRICING.gstRegistered ? "" : " (GST not charged)"}</td><td class="amt">${aud(pb.total)}</td></tr>`);
   $("breakdown").innerHTML = rows.join("");
@@ -376,17 +428,27 @@ function renderBreakdown(pb) {
 
 // ------------------------------------------------------------ glaze mode
 $("rev-extra").textContent = PRICING.reverseGlazeExtra ? `+${aud(PRICING.reverseGlazeExtra)}` : "";
-for (const b of document.querySelectorAll(".mode-btn")) {
+for (const b of document.querySelectorAll(".mode-btn[data-glaze-on]")) {
   b.addEventListener("click", () => {
     state.glazeOn = b.dataset.glazeOn;
-    for (const o of document.querySelectorAll(".mode-btn")) o.setAttribute("aria-checked", String(o === b));
+    for (const o of document.querySelectorAll(".mode-btn[data-glaze-on]")) o.setAttribute("aria-checked", String(o === b));
     update();
   });
 }
 
+// ------------------------------------------------------------- electrics
+const elec = $("electrics");
+$("electrics-label").textContent = `Include ${PRICING.electrics.label.toLowerCase()}`;
+$("electrics-extra").textContent = `+${aud(PRICING.electrics.price)}`;
+$("electrics-detail").textContent = "Bulb, cord, socket and chain, wired and tested";
+$("electrics-note").textContent = COPY.electrics;
+const syncElectrics = () => elec.setAttribute("aria-checked", String(state.electrics));
+elec.addEventListener("click", () => { state.electrics = !state.electrics; syncElectrics(); update(); });
+syncElectrics();
+
 // ----------------------------------------------------------------- basket
 function designCode() {
-  return `${state.profile.id}/f${state.frequency}/d${state.diameter}/${state.clay.id}/${state.glaze.id}${state.glazeOn === "walls" ? "/rev" : ""}`;
+  return `${state.profile.id}/f${state.frequency}/d${state.diameter}/${state.clay.id}/${state.glaze.id}${state.glazeOn === "walls" ? "/rev" : ""}${state.heightScale !== 1 ? `/h${state.heightScale}` : ""}${state.electrics ? "/elec" : ""}${state.kilnShaped ? "/kiln" : ""}`;
 }
 
 /** Small JPEG of the current 3D view, for the basket. */
@@ -419,6 +481,9 @@ $("add").addEventListener("click", () => {
       `Ø ${state.diameter / 10} cm × ${(s.heightMm / 10).toFixed(1)} cm high`,
       state.clay.name,
       `${state.glaze.name} glaze${state.glazeOn === "walls" ? ", reversed (on the walls)" : ""}`,
+      ...(state.heightScale !== 1 ? [`Height × ${state.heightScale.toFixed(2)}`] : []),
+      ...(state.kilnShaped ? ["Kiln-shaped: wavy, uneven rim, one of a kind"] : []),
+      state.electrics ? `With ${PRICING.electrics.label.toLowerCase()} (Edison system, crown silver globe)` : "Shade only: no bulb, electrics or chain",
     ],
   });
   const el = $("added");
@@ -431,7 +496,8 @@ $("add").addEventListener("click", () => {
 renderProfiles();
 renderSwatches("clays", CLAYS, "clay");
 renderSwatches("glazes", GLAZES, "glaze", (g) => (g.surchargePerLoad ? ` <span class="extra">+${aud(g.surchargePerLoad / PRICING.kiln.pendantsPerLoad)}</span>` : ""));
-for (const o of document.querySelectorAll(".mode-btn")) o.setAttribute("aria-checked", String(o.dataset.glazeOn === state.glazeOn));
+for (const o of document.querySelectorAll(".mode-btn[data-glaze-on]")) o.setAttribute("aria-checked", String(o.dataset.glazeOn === state.glazeOn));
+syncKiln();
 syncDiameterLimits();
 resize();
 frame();

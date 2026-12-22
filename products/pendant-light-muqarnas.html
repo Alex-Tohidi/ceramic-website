@@ -40,9 +40,9 @@
         <div class="viewer" id="viewer">
           <div class="viewer-hint">Drag to turn · scroll to zoom</div>
           <div class="view-buttons" role="group" aria-label="View">
-            <button type="button" class="view-btn" data-view="side" aria-pressed="true">Side</button>
-            <button type="button" class="view-btn" data-view="below" aria-pressed="false">From below, lit</button>
-            <button type="button" class="view-btn" data-view="above" aria-pressed="false">From above</button>
+            <button type="button" class="view-btn" data-kiln="false" aria-pressed="true">As designed</button>
+            <button type="button" class="view-btn" data-kiln="true" aria-pressed="false">Shaped by the kiln</button>
+            <button type="button" class="view-btn" id="kiln-again" hidden>Another one ↻</button>
           </div>
           <div class="dims" id="dims"></div>
         </div>
@@ -76,12 +76,22 @@
         </fieldset>
 
         <fieldset class="group">
-          <legend><span class="step">04</span> Clay</legend>
+          <legend>
+            <span class="step">04</span> Height
+            <button type="button" class="reset-btn" id="height-reset">Default proportion</button>
+            <output id="height-out" class="value"></output>
+          </legend>
+          <input type="range" id="height" aria-describedby="height-note" />
+          <div class="range-ends"><span id="height-min"></span><span id="height-note">← lower · taller →</span><span id="height-max"></span></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span class="step">05</span> Clay</legend>
           <div class="swatches" id="clays" role="radiogroup"></div>
         </fieldset>
 
         <fieldset class="group">
-          <legend><span class="step">05</span> Glaze</legend>
+          <legend><span class="step">06</span> Glaze</legend>
           <div class="swatches" id="glazes" role="radiogroup"></div>
           <div class="glaze-mode" role="radiogroup" aria-label="Where the glaze goes">
             <button type="button" class="mode-btn" data-glaze-on="roofs" role="radio" aria-checked="true">
@@ -94,6 +104,24 @@
             </button>
           </div>
           <p class="legend-note">Inside and out. The plain collar at the top stays bare clay.</p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span class="step">07</span> Light fitting</legend>
+          <button type="button" class="mode-btn check-btn" id="electrics" role="checkbox" aria-checked="false">
+            <span class="tick" aria-hidden="true"></span>
+            <span><span id="electrics-label"></span> <span class="extra" id="electrics-extra"></span><small id="electrics-detail"></small></span>
+          </button>
+          <p class="legend-note" id="electrics-note"></p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span class="step">08</span> Kiln-shaped</legend>
+          <button type="button" class="mode-btn check-btn" id="kiln" role="checkbox" aria-checked="false">
+            <span class="tick" aria-hidden="true"></span>
+            <span>Let the kiln shape it <span class="extra">no extra cost</span><small>A wavy, uneven rim: no two the same</small></span>
+          </button>
+          <p class="legend-note" id="kiln-note"></p>
         </fieldset>
 
         <div class="price-card">
