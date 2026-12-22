@@ -193,8 +193,9 @@ glaze and kiln share with diameter × height and the hand work with its
 square root. That build-up came out too high, so the tower is then marked
 down along a straight line through two set prices (`setPrices` in
 `js/babel-config.js`): with the default green glaze and the LED light, the
-smallest standard tower (frequency 5, 37 cm, 60 cm tall) shows $1,500 and the
-largest (frequency 11, 37 cm, 1.2 m) shows $3,800. Each breakdown line is
+smallest standard tower (frequency 5, 37 cm, 60 cm tall) shows $1,225 and the
+largest (frequency 11, 37 cm, 1.2 m) shows $3,065 (the owner took 20% off the
+tower on 22 December 2026; they were $1,500 and $3,800). Each breakdown line is
 lowered in proportion. Blue (cobalt) adds $200 at full size and the round LED
 light under the tower ($120, a placeholder price) are not marked down.
 
@@ -237,7 +238,8 @@ down: 9 layers of pattern, then the wall grows up from it.
 The price is the pendant's price build-up (`js/pricing.js`) with the candle
 holder's own hours (finishing 0.25 h, glazing 0.5 h, packing 0.25 h,
 ordering 0.5 h, print setup 0.25 h), no cord or bulb, 24 pieces sharing a
-kiln load and a 20% margin (the pendant's is 35%). Clay and print time come from the volume of the shape. Change the
+kiln load and an 8.5% margin (the pendant's is 25%; both were lowered for the
+owner's 20% price cut in December 2026, from 20% and 35%). Clay and print time come from the volume of the shape. Change the
 hours in `CANDLE_PRICING` in `js/candle-config.js`.
 
 ## Wall pieces
@@ -270,7 +272,7 @@ every layer is the same plan, so nothing overhangs and every design prints.
   front (not drawn), so the ribs are shaded from above and throw their
   shadows down the wall.
 
-The price is the candle holder's (clay, print time, hours, 20% margin) with
+The price is the candle holder's (clay, print time, hours, 8.5% margin) with
 glazing of the front only, and a kiln load shared by as many pieces as fit on
 the shelves: 24 at 18 cm across, by shelf area, between 6 (at 35 cm) and 30.
 Change it in `WALL_PRICING` in `js/wall-config.js`.
@@ -324,7 +326,8 @@ pendant's build-up, with
   0.1 h, ordering and file prep 0.05 h, print setup 0.05 h;
 - glaze materials at a third of the pendant's rate per cm², since a mug is
   dipped in a thin coat and the run-off goes back in the bucket;
-- a 10% failure allowance instead of 15%;
+- a 10% failure allowance and 10% overhead: the pendant's overhead before
+  the owner's 20% price cut of December 2026, which left the mug as it was;
 - a kiln share that follows the size (`kilnShare`): a load holds 10 pieces
   the size of a pendant (30 cm across and high), and smaller pieces share it
   by the room they take, up to 100 small mugs;
@@ -350,7 +353,11 @@ the mesh are computed from the chosen design:
 - Printing (mesh): toolpath (area ÷ 1.35 mm layers) at F1600, plus 0.5 h setup, at $37.50/h
 - Finishing, glazing, wiring, packing and order prep by the hour
 - Firing: $300 bisque + $500 glaze per load, shared by 10 pendants; cobalt blue adds $200 per load
-- 15% failure allowance, 10% overhead, 35% margin, 2.5% payment fees
+- 10% failure allowance, 5% overhead, 25% margin, 2.5% payment fees. The
+  owner lowered every price by about 20% in December 2026 by taking it from
+  these (they were 15%, 10% and 35%); materials, hours and firing stay as
+  they were. The candle holder and wall pieces use an 8.5% margin (was 20%),
+  Babel in Bloom's two set prices are 20% lower, and the mug is unchanged.
 - GST is off until `gstRegistered` is set to `true`
 
 Change any of these in `js/config.js`.

@@ -20,10 +20,10 @@ test("the build-up matches the commission quote at 37 cm across, 110 cm tall", (
   assert.equal(quote(13), 5265);
 });
 
-test("studio prices: $1,500 smallest standard tower, $3,800 largest, with the light", () => {
-  assert.equal(shown(5, 600), 1500);
-  assert.equal(shown(11, 1200), 3800);
-  assert.ok(shown(8, 900) > 1500 && shown(8, 900) < 3800);
+test("studio prices (20% off the tower, Dec 22): $1,225 smallest standard tower, $3,065 largest, with the light", () => {
+  assert.equal(shown(5, 600), 1225);
+  assert.equal(shown(11, 1200), 3065);
+  assert.ok(shown(8, 900) > 1225 && shown(8, 900) < 3065);
 });
 
 test("frequency runs from 5 to 11", () => {
@@ -37,7 +37,7 @@ test("breakdown lines add up to the total", () => {
 });
 
 test("blue cobalt adds $200 at full size", () => {
-  assert.equal(price(8, 370, "blue") - price(8), 200);
+  assert.ok(Math.abs(price(8, 370, "blue") - price(8) - 200) < 1e-6);
 });
 
 test("price rises with frequency over the whole range", () => {
