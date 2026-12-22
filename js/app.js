@@ -6,7 +6,7 @@ import { LIMITS, GEOMETRY, CLAYS, GLAZES, PRICING, COPY } from "./config.js";
 import { buildPendant, aspectRatio } from "./geometry.js";
 import { priceBreakdown, roundPrice } from "./pricing.js";
 import { setBackgroundTint } from "./site.js";
-import { basket } from "./basket.js";
+import { startSettings, within, byId, saveToBasket, setUpEdit } from "./basket-edit.js";
 import { addLayerLines } from "./layerLines.js";
 import { dimensionLines } from "./dimensionLines.js";
 
@@ -23,6 +23,28 @@ const state = {
   glaze: GLAZES[0],
   glazeOn: "roofs", // "walls" = reversed: walls glazed, roofs bare
 };
+
+// Opened from the basket to change an item: start from its saved settings
+// (js/basket-edit.js). Older items without them are read from the design code.
+{
+  const s = startSettings("pendant", (code) => {
+    const p = code.split("/");
+    if (p.length < 5 || p[1][0] !== "f" || p[2][0] !== "d") return null;
+    return { profile: p[0], frequency: p[1].slice(1), diameter: p[2].slice(1), clay: p[3], glaze: p[4], glazeOn: p[5] === "rev" ? "walls" : "roofs" };
+  });
+  if (s) {
+    state.profile = byId(profiles, s.profile, state.profile);
+    state.frequency = Math.round(within(s.frequency, LIMITS.frequency, state.frequency));
+    state.diameter = within(s.diameter, LIMITS.diameterMm, state.diameter);
+    state.clay = byId(CLAYS, s.clay, state.clay);
+    state.glaze = byId(GLAZES, s.glaze, state.glaze);
+    state.glazeOn = s.glazeOn === "walls" ? "walls" : "roofs";
+  }
+}
+const settings = () => ({
+  product: "pendant", profile: state.profile.id, frequency: state.frequency, diameter: state.diameter,
+  clay: state.clay.id, glaze: state.glaze.id, glazeOn: state.glazeOn,
+});
 
 // ------------------------------------------------------------ static copy
 for (const id of ["variability-checkout"]) $(id).textContent = COPY.variability;
@@ -384,8 +406,9 @@ function thumbnail(size = 240) {
 let addedTimer = 0;
 $("add").addEventListener("click", () => {
   const s = current.model.stats;
-  basket.add({
+  saveToBasket({
     code: designCode(),
+    settings: settings(),
     title: "Pendant light Muqarnas",
     price: roundPrice(current.pb.total),
     thumb: thumbnail(),
@@ -408,7 +431,9 @@ $("add").addEventListener("click", () => {
 renderProfiles();
 renderSwatches("clays", CLAYS, "clay");
 renderSwatches("glazes", GLAZES, "glaze", (g) => (g.surchargePerLoad ? ` <span class="extra">+${aud(g.surchargePerLoad / PRICING.kiln.pendantsPerLoad)}</span>` : ""));
+for (const o of document.querySelectorAll(".mode-btn")) o.setAttribute("aria-checked", String(o.dataset.glazeOn === state.glazeOn));
 syncDiameterLimits();
 resize();
 frame();
 update();
+setUpEdit();

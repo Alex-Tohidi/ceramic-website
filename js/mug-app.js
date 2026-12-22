@@ -9,7 +9,7 @@ import {
 import { buildMug, sineGraph, bulges, printableDepth } from "./mug-geometry.js";
 import { mugPrice, roundPrice } from "./mug-pricing.js";
 import { setBackgroundTint } from "./site.js";
-import { basket } from "./basket.js";
+import { startSettings, within, byId, saveToBasket, setUpEdit } from "./basket-edit.js";
 import { ORDER_EMAIL } from "./config.js";
 import { pending, attachLine } from "./attachments.js";
 import { addLayerLines } from "./layerLines.js";
@@ -36,6 +36,31 @@ const state = {
   clay: CLAYS[0],
   glaze: GLAZES.find((g) => g.id === "brown") ?? GLAZES[0],
 };
+
+// Opened from the basket to change an item: start from its saved settings
+// (js/basket-edit.js). Older items without them are read from the design code.
+{
+  const s = startSettings("mug", (code) => {
+    const p = code.split("/");
+    const sine = p[3]?.slice(1).split("-").map(Number);
+    if (p[0] !== "mug" || p.length < 8 || sine?.length !== 4) return null;
+    const [crestX, crestY, crossX, crossY] = sine;
+    return { width: p[1].slice(1), height: p[2].slice(1), sine: { crestX, crestY, crossX, crossY }, multiplier: p[4].slice(1), handle: p[5] === "handle", clay: p[6], glaze: p[7] };
+  });
+  if (s) {
+    state.width = within(s.width, L.widthMm, state.width);
+    state.height = within(s.height, L.heightMm, state.height);
+    state.multiplier = within(s.multiplier, L.multiplier, state.multiplier);
+    for (const k of ["crestX", "crestY", "crossX", "crossY"]) state.sine[k] = within(s.sine?.[k], { min: 0, max: 1 }, state.sine[k]);
+    state.handle = Boolean(s.handle);
+    state.clay = byId(CLAYS, s.clay, state.clay);
+    state.glaze = byId(GLAZES, s.glaze, state.glaze);
+  }
+}
+const settings = () => ({
+  product: "mug", width: state.width, height: state.height, multiplier: state.multiplier,
+  sine: { ...state.sine }, handle: state.handle, clay: state.clay.id, glaze: state.glaze.id,
+});
 
 $("care").textContent = MUG_COPY.care;
 $("handle-note").textContent = MUG_COPY.handle;
@@ -120,8 +145,7 @@ function drawGraph() {
     g.style.setProperty("--x", `${(S[`${which}X`] * 100).toFixed(2)}%`);
     g.style.setProperty("--y", `${((1 - S[`${which}Y`]) * 100).toFixed(2)}%`);
   }
-  const n = bulges(S);
-  $("sine-out").textContent = `${n.toFixed(n < 10 ? 1 : 0).replace(/\.0$/, "")} ${Math.abs(n - 1) < 0.05 ? "wave" : "waves"}`;
+  $("sine-out").textContent = waveWords();
 }
 
 // The depth in use: the one asked for, held back so the wall stays printable.
@@ -359,12 +383,17 @@ function renderBreakdown(pb) {
 }
 
 // the two grips of the wave: x, y of each, enough to rebuild it
+// "2.5 waves": how many times the wall swells from foot to rim
+function waveWords() {
+  const n = bulges(state.sine);
+  return `${n.toFixed(n < 10 ? 1 : 0).replace(/\.0$/, "")} ${Math.abs(n - 1) < 0.05 ? "wave" : "waves"}`;
+}
 const sineCode = () => { const S = state.sine; return [S.crestX, S.crestY, S.crossX, S.crossY].map((v) => v.toFixed(3)).join(", "); };
 
 function specs() {
   return [
     `${cm(state.width)} wide × ${cm(state.height)} high`,
-    `Wave (${sineCode()}), depth ${depth().toFixed(2)}`,
+    `${waveWords()}, depth ${depth().toFixed(2)} (wave ${sineCode()})`,
     state.handle ? "With a handle, made separately and attached by hand" : "Without a handle",
     state.clay.name,
     `${state.glaze.name} glaze`,
@@ -402,7 +431,8 @@ $("add").addEventListener("click", () => {
     location.href = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent("Mug order")}&body=${encodeURIComponent(lines.join("\n"))}`;
     return;
   }
-  basket.add({
+  saveToBasket({
+    settings: settings(),
     code: `mug/w${state.width}/h${state.height}/s${sineCode().replace(/, /g, "-")}/m${depth().toFixed(2)}/${state.handle ? "handle" : "cup"}/${state.clay.id}/${state.glaze.id}`,
     title: "Mug",
     price: roundPrice(current.pb.total),
@@ -421,3 +451,4 @@ renderSwatches("clays", CLAYS, "clay");
 renderSwatches("glazes", GLAZES, "glaze");
 resize();
 update();
+setUpEdit();

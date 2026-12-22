@@ -11,14 +11,21 @@ $("variability-basket").textContent = COPY.variability;
 $("shipping").textContent = COPY.shipping;
 $("gst-note").textContent = PRICING.gstRegistered ? "Prices include GST." : "GST is not charged.";
 
+// Each piece opens back in its designer with the settings it was added with
+// (js/basket-edit.js); changes there update this same line.
+const editUrl = (i) => (i.href ? `${i.href}?edit=${encodeURIComponent(i.id)}` : "");
+
 function render(items) {
   $("basket-empty").hidden = items.length > 0;
   $("basket-full").hidden = items.length === 0;
-  $("basket-items").innerHTML = items.map((i) => `
+  $("basket-items").innerHTML = items.map((i) => {
+    const edit = editUrl(i);
+    const pic = `<img src="${esc(i.thumb || "")}" alt="" width="120" height="120" />`;
+    return `
     <li class="basket-item" data-id="${esc(i.id)}">
-      <img src="${esc(i.thumb || "")}" alt="" width="120" height="120" />
+      ${edit ? `<a class="bi-pic" href="${esc(edit)}" tabindex="-1" aria-hidden="true">${pic}</a>` : pic}
       <div class="bi-main">
-        <div class="bi-title">${esc(i.title)}</div>
+        <div class="bi-title">${edit ? `<a href="${esc(edit)}" title="Open in the designer to check or change it">${esc(i.title)}</a>` : esc(i.title)}</div>
         <ul class="bi-specs">${i.specs.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
         ${i.attachments?.length ? `<ul class="sketch-list bi-sketches">${i.attachments.map((a) => `
           <li class="sketch-item" data-file="${esc(a.id)}">${a.type.startsWith("image/") ? `<img alt="Your sketch ${esc(a.name)}" />` : `<span class="sketch-tag">PDF</span>`}
@@ -32,9 +39,11 @@ function render(items) {
           <span>${i.qty}</span>
           <button type="button" data-act="inc" aria-label="One more">+</button>
         </div>
+        ${edit ? `<a class="link-btn" href="${esc(edit)}">Change</a>` : ""}
         <button type="button" class="link-btn" data-act="remove">Remove</button>
       </div>
-    </li>`).join("");
+    </li>`;
+  }).join("");
   $("subtotal").textContent = `${aud(basket.subtotal())} AUD`;
   showThumbs();
 }

@@ -10,7 +10,7 @@ import {
 import { buildWall } from "./wall-geometry.js";
 import { wallPrice, roundPrice } from "./wall-pricing.js";
 import { setBackgroundTint } from "./site.js";
-import { basket } from "./basket.js";
+import { startSettings, within, byId, saveToBasket, setUpEdit } from "./basket-edit.js";
 import { ORDER_EMAIL } from "./config.js";
 import { wallMaterial } from "./wall-material.js";
 import { dimensionLines } from "./dimensionLines.js";
@@ -28,6 +28,27 @@ const state = {
   clay: CLAYS[0],
   glaze: GLAZES.find((g) => g.id === "green") ?? GLAZES[0],
 };
+
+// Opened from the basket to change an item: start from its saved settings
+// (js/basket-edit.js). Older items without them are read from the design code.
+{
+  const s = startSettings("wall", (code) => {
+    const p = code.split("/");
+    if (p[0] !== "wall" || p.length < 6) return null;
+    return { frequency: p[1].slice(1), diameter: p[2].slice(1), thickness: p[3].slice(1), clay: p[4], glaze: p[5] };
+  });
+  if (s) {
+    state.frequency = Math.round(within(s.frequency, L.frequency, state.frequency));
+    state.diameter = within(s.diameter, L.diameterMm, state.diameter);
+    state.thickness = within(s.thickness, L.thicknessMm, state.thickness);
+    state.clay = byId(CLAYS, s.clay, state.clay);
+    state.glaze = byId(GLAZES, s.glaze, state.glaze);
+  }
+}
+const settings = () => ({
+  product: "wall", frequency: state.frequency, diameter: state.diameter, thickness: state.thickness,
+  clay: state.clay.id, glaze: state.glaze.id,
+});
 
 $("variability-checkout").textContent = WALL_COPY.variability;
 $("shipping").textContent = WALL_COPY.shipping;
@@ -289,7 +310,8 @@ $("add").addEventListener("click", () => {
     location.href = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent("Wall piece order")}&body=${encodeURIComponent(lines.join("\n"))}`;
     return;
   }
-  basket.add({
+  saveToBasket({
+    settings: settings(),
     code: `wall/f${state.frequency}/d${state.diameter}/t${state.thickness}/${state.clay.id}/${state.glaze.id}`,
     title: "Wall piece",
     price: roundPrice(current.pb.total),
@@ -309,3 +331,4 @@ renderSwatches("clays", CLAYS, "clay");
 resize();
 frame();
 update();
+setUpEdit();
