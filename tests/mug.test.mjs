@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildMug, graphValue, profile, bulges, printableDepth, steepestDeg } from "../js/mug-geometry.js";
-import { mugPrice, piecesPerLoad, roundPrice } from "../js/mug-pricing.js";
+import { mugPrice, piecesPerLoad, roundPrice, handleExtraFor } from "../js/mug-pricing.js";
 import { MUG_LIMITS as L, MUG_GRAPHS, MUG_GEOMETRY, MUG_PRICING, CLAYS, GLAZES } from "../js/mug-config.js";
 
 // the script's own shape, which most tests use: the owner's default is a plain cylinder
@@ -11,7 +11,7 @@ const build = (o = {}) => buildMug({ ...DEF, ...o }, MUG_GRAPHS, MUG_GEOMETRY);
 test("limits and defaults are the owner's: a near-straight mug 11 × 10 cm", () => {
   assert.deepEqual([L.widthMm.min, L.widthMm.max], [70, 250]);
   assert.deepEqual([L.heightMm.min, L.heightMm.max], [100, 300]);
-  assert.equal(L.multiplier.default, 0.03);
+  assert.equal(L.multiplier.default, 0.05);
   assert.equal(L.heightMm.default, 100);
   assert.ok(Math.abs(bulges(MUG_GRAPHS.sine) - 1) < 0.01); // one bulge, crest at mid-height
   // the script's radii: 155 × Linear(Sine(t)), widest about 55 mm
@@ -50,9 +50,16 @@ test("a bigger mug holds more and costs more", () => {
   assert.ok(price({ width: 200, height: 200 }) > price({ width: 80, height: 100 }));
 });
 
-test("a handle adds exactly its extra, whatever the size", () => {
-  for (const o of [{}, { width: 70 }, { width: 250, height: 300 }]) {
-    assert.ok(Math.abs(price(o) - price({ ...o, handle: false }) - MUG_PRICING.handleExtra) < 1e-9);
+test("a handle adds $25 on the smallest mug, rising with size to $40 on the largest", () => {
+  const extra = (o) => price(o) - price({ ...o, handle: false });
+  assert.ok(Math.abs(extra({ width: 70, height: 100 }) - 25) < 1e-9);
+  assert.ok(Math.abs(extra({ width: 250, height: 300 }) - 40) < 1e-9);
+  assert.equal(handleExtraFor({ width: 160, height: 200 }, MUG_PRICING), 33); // halfway: 32.50, to the dollar
+  let last = 0;
+  for (const s of [[70, 100], [110, 100], [150, 150], [200, 250], [250, 300]]) {
+    const e = handleExtraFor({ width: s[0], height: s[1] }, MUG_PRICING);
+    assert.ok(e >= last && e >= 25 && e <= 40 && Number.isInteger(e));
+    last = e;
   }
 });
 

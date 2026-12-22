@@ -307,13 +307,15 @@ The controls (the page never says "Grasshopper"; visitors do not know it):
   and a note says why.
 
 **Default** sets everything back to the studio's standard mug, the owner's
-choice: a near-straight mug 11 cm wide and 10 cm high (depth 0.03, the wave graph at
+choice: a gently curved mug 11 cm wide and 10 cm high (depth 0.05, the wave graph at
 the script's saved grips, so dragging it shapes the wall), without a handle. The script's own
 depth was 1.15. Under the depth: what the mug holds (filled to 1 cm
 under the rim), the rim and foot, and the steepest lean of the wall. The
 washing note is `MUG_COPY.care`.
-The 3D view stands back to fit the piece as it is, and its dimension lines
-measure the mug without the handle.
+The 3D view opens on **Profile**, looking straight at the side so the outline
+is the drawn wave (the owner asked for one side view, not two); **From
+above** is the other view. It stands back to fit the piece as it is, and its
+dimension lines measure the mug without the handle.
 
 The mug has a 4 mm wall, a 6 mm floor and an optional handle; it is glazed
 inside and out with the candle holder's glaze shader, the bottom 4 mm left
@@ -332,9 +334,13 @@ pendant's build-up, with
   the size of a pendant (30 cm across and high), and smaller pieces share it
   by the room they take, up to 100 small mugs;
 - a 20% margin, as the candle holder;
-- **the handle, a fixed $25** on the price (`handleExtra`): it is made
-  separately and attached by hand (`MUG_COPY.handle`). Both choices show
-  their price.
+- **the handle, $25 to $40** on the price (`handleExtra`,
+  `handleExtraFor` in `js/mug-pricing.js`): $25 on the smallest mug
+  (7 × 10 cm), rising in step with width and height to $40 on the largest
+  (25 × 30 cm), to the whole dollar: $27 on the standard mug, $30 at
+  15 × 15 cm, $33 at 18 × 20 cm. It is made separately and attached by hand
+  (`MUG_COPY.handle`). Both choices show their price, and the breakdown
+  shows the handle's amount.
 
 The owner set the standard mug (11 × 10 cm) at $70 without a
 handle, $95 with one. That gives about $55 for the smallest cup (7 × 10 cm,
