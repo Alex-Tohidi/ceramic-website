@@ -333,7 +333,13 @@ for (const b of document.querySelectorAll(".view-btn[data-kiln]")) {
 }
 $("kiln-again").addEventListener("click", () => setKiln(true, true));
 $("kiln").addEventListener("click", () => setKiln(!state.kilnShaped));
-$("kiln-note").textContent = COPY.kiln;
+$("kiln-note").textContent = COPY.kiln + " ";
+{
+  const see = document.createElement("a");
+  see.href = "#media-title";
+  see.textContent = COPY.kilnSee;
+  $("kiln-note").append(see);
+}
 const dims = dimensionLines({ scene, camera, viewer, widthAt: "bottom" }); // the pendant hangs
 renderer.setAnimationLoop(() => {
   controls.update();
@@ -422,10 +428,10 @@ function renderBreakdown(pb) {
 
 // ------------------------------------------------------------ glaze mode
 $("rev-extra").textContent = PRICING.reverseGlazeExtra ? `+${aud(PRICING.reverseGlazeExtra)}` : "";
-for (const b of document.querySelectorAll(".mode-btn")) {
+for (const b of document.querySelectorAll(".mode-btn[data-glaze-on]")) {
   b.addEventListener("click", () => {
     state.glazeOn = b.dataset.glazeOn;
-    for (const o of document.querySelectorAll(".mode-btn")) o.setAttribute("aria-checked", String(o === b));
+    for (const o of document.querySelectorAll(".mode-btn[data-glaze-on]")) o.setAttribute("aria-checked", String(o === b));
     update();
   });
 }
@@ -490,7 +496,7 @@ $("add").addEventListener("click", () => {
 renderProfiles();
 renderSwatches("clays", CLAYS, "clay");
 renderSwatches("glazes", GLAZES, "glaze", (g) => (g.surchargePerLoad ? ` <span class="extra">+${aud(g.surchargePerLoad / PRICING.kiln.pendantsPerLoad)}</span>` : ""));
-for (const o of document.querySelectorAll(".mode-btn")) o.setAttribute("aria-checked", String(o.dataset.glazeOn === state.glazeOn));
+for (const o of document.querySelectorAll(".mode-btn[data-glaze-on]")) o.setAttribute("aria-checked", String(o.dataset.glazeOn === state.glazeOn));
 syncKiln();
 syncDiameterLimits();
 resize();
