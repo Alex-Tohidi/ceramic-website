@@ -10,7 +10,7 @@ import {
 import { buildCandle, wallProfile } from "./candle-geometry.js";
 import { candlePrice, roundPrice } from "./candle-pricing.js";
 import { setBackgroundTint } from "./site.js";
-import { basket } from "./basket.js";
+import { startSettings, within, byId, saveToBasket, setUpEdit } from "./basket-edit.js";
 import { ORDER_EMAIL } from "./config.js";
 import { pending, attachLine } from "./attachments.js";
 import { addLayerLines } from "./layerLines.js";
@@ -33,6 +33,30 @@ const state = {
   clay: CLAYS[0],
   glaze: GLAZES.find((g) => g.id === "brown") ?? GLAZES[0],
 };
+
+// Opened from the basket to change an item: start from its saved settings
+// (js/basket-edit.js). Older items without them are read from the design code.
+{
+  const s = startSettings("candle", (code) => {
+    const p = code.split("/");
+    const curve = /^c(-?\d+)-(-?\d+)$/.exec(p[4] ?? "");
+    if (p[0] !== "candle" || p.length < 7 || !curve) return null;
+    return { frequency: p[1].slice(1), diameter: p[2].slice(1), height: p[3].slice(1), bulge: curve[1] / 100, lean: curve[2] / 100, clay: p[5], glaze: p[6] };
+  });
+  if (s) {
+    state.frequency = Math.round(within(s.frequency, L.frequency, state.frequency));
+    state.diameter = within(s.diameter, L.diameterMm, state.diameter);
+    state.height = within(s.height, L.heightMm, state.height);
+    state.bulge = within(s.bulge, { min: 0, max: 1 }, state.bulge);
+    state.lean = within(s.lean, { min: -1, max: 1 }, state.lean);
+    state.clay = byId(CLAYS, s.clay, state.clay);
+    state.glaze = byId(GLAZES, s.glaze, state.glaze);
+  }
+}
+const settings = () => ({
+  product: "candle", frequency: state.frequency, diameter: state.diameter, height: state.height,
+  bulge: state.bulge, lean: state.lean, clay: state.clay.id, glaze: state.glaze.id,
+});
 
 $("variability-checkout").textContent = CANDLE_COPY.variability;
 $("shipping").textContent = CANDLE_COPY.shipping;
@@ -360,7 +384,8 @@ $("add").addEventListener("click", () => {
     return;
   }
   const r2 = (x) => Math.round(x * 100);
-  basket.add({
+  saveToBasket({
+    settings: settings(),
     code: `candle/f${state.frequency}/d${state.diameter}/h${state.height}/c${r2(state.bulge)}-${r2(state.lean)}/${state.clay.id}/${state.glaze.id}`,
     title: "Candle holder",
     price: roundPrice(current.pb.total),
@@ -381,3 +406,4 @@ renderSwatches("glazes", GLAZES, "glaze");
 resize();
 frame();
 update();
+setUpEdit();

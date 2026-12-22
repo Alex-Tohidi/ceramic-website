@@ -1,6 +1,7 @@
 // The basket, kept in this browser (localStorage). Each item is one
-// configured pendant: its design code, a small picture, the spec lines and
-// the price quoted when it was added. Payment is not connected yet, so the
+// configured piece: its design code, a small picture, the spec lines, the
+// price quoted when it was added, and its settings, so its designer can open
+// it again (js/basket-edit.js). Payment is not connected yet, so the
 // basket ends in an order request sent by email.
 
 import { pending, storeFile, prune } from "./attachments.js";
@@ -18,6 +19,18 @@ function read() {
 }
 let items = read();
 
+// Lines with the same design, request and sketches are one line.
+const key = (i) => `${i.code}|${i.request ?? ""}|${(i.attachments ?? []).map((a) => a.id).join(",")}`;
+
+// The product page's request box (js/product-template.js), if filled in.
+// The item's own settings keep the design; the request rides along.
+function withRequest(item) {
+  const box = document.getElementById("special-request");
+  const request = box ? box.value.trim().slice(0, 1000) : "";
+  const { request: _, ...rest } = item;
+  return request ? { ...rest, request, specs: [...item.specs, `Your request: ${request}`] } : rest;
+}
+
 function write() {
   try {
     localStorage.setItem(KEY, JSON.stringify(items));
@@ -32,9 +45,7 @@ export const basket = {
   count: () => items.reduce((s, i) => s + i.qty, 0),
   subtotal: () => items.reduce((s, i) => s + i.qty * i.price, 0),
   add(item) {
-    // the product page's request box (js/product-template.js), if filled in
-    const request = document.getElementById("special-request")?.value.trim().slice(0, 1000);
-    if (request) item = { ...item, request, specs: [...item.specs, `Your request: ${request}`] };
+    item = withRequest(item);
     // sketches attached there (js/attachments.js): the files go to IndexedDB,
     // the basket keeps their names
     const files = pending.list();
@@ -42,10 +53,33 @@ export const basket = {
       files.forEach(storeFile);
       item = { ...item, attachments: pending.meta() };
     }
-    const key = (i) => `${i.code}|${i.request ?? ""}|${(i.attachments ?? []).map((a) => a.id).join(",")}`;
     const same = items.find((i) => key(i) === key(item));
     if (same) same.qty += 1;
     else items.push({ ...item, id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, qty: 1 });
+    write();
+  },
+  // Replaces one line with a changed design, from a designer opened on that
+  // line (js/basket-edit.js). Its quantity stays, and so do the sketches it
+  // already had, with any new ones added. If the line has gone (removed in
+  // another tab), the design goes in as a new line instead.
+  update(id, item) {
+    const n = items.findIndex((i) => i.id === id);
+    if (n < 0) { this.add(item); return; }
+    const old = items[n];
+    item = withRequest(item);
+    const files = pending.list();
+    files.forEach(storeFile);
+    const attachments = [...(old.attachments ?? [])];
+    for (const f of pending.meta()) if (!attachments.some((a) => a.id === f.id)) attachments.push(f);
+    const next = { ...item, id: old.id, qty: old.qty };
+    if (attachments.length) next.attachments = attachments;
+    items[n] = next;
+    // now the same as another line: one line, quantities added
+    const twin = items.find((i) => i !== next && key(i) === key(next));
+    if (twin) {
+      next.qty = Math.min(next.qty + twin.qty, 20);
+      items = items.filter((i) => i !== twin);
+    }
     write();
   },
   setQty(id, qty) {

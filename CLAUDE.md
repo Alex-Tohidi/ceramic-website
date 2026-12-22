@@ -40,7 +40,8 @@ The site has four parts:
   earthen and printed building projects (Many Little Hands, Concrete 3D
   Printing, Ceramic Domes, Super Adobe).
 - **Basket** (`basket.html`, `js/basket.js`, `js/basket-page.js`): kept in
-  the visitor's browser. There is no payment: it ends in an order request
+  the visitor's browser. Each item links back to its designer, which opens
+  with that item's settings and updates it (`js/basket-edit.js`). There is no payment: it ends in an order request
   emailed to `ORDER_EMAIL` in `js/config.js`.
 
 Shared by every page: `js/site.js` (basket count, lattice background, footer

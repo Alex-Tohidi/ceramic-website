@@ -8,7 +8,7 @@ import { buildTower } from "./babel-geometry.js";
 import { babelMaterial } from "./babel-material.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { setBackgroundTint } from "./site.js";
-import { basket } from "./basket.js";
+import { startSettings, within, byId, saveToBasket, setUpEdit } from "./basket-edit.js";
 import { addLayerLines } from "./layerLines.js";
 import { dimensionLines } from "./dimensionLines.js";
 
@@ -26,6 +26,28 @@ const state = {
 const PHI = L.height.minPerDiameter;
 const minHeight = (d) => Math.ceil((d * PHI) / L.height.step) * L.height.step;
 const heightOf = () => state.height ?? minHeight(state.diameter);
+
+// Opened from the basket to change an item: start from its saved settings
+// (js/basket-edit.js). Older items without them are read from the design code.
+{
+  const s = startSettings("babel", (code) => {
+    const p = code.split("/");
+    if (p[0] !== "babel" || p.length < 6) return null;
+    const d = +p[2].slice(1), h = +p[3].slice(1);
+    return { frequency: p[1].slice(1), diameter: d, height: h > minHeight(d) ? h : null, glaze: p[4], light: p[5] };
+  });
+  if (s) {
+    state.frequency = Math.round(within(s.frequency, L.frequency, state.frequency));
+    state.diameter = within(s.diameter, L.diameterMm, state.diameter);
+    state.height = s.height == null ? null : within(s.height, { min: minHeight(state.diameter), max: L.height.maxMm }, null);
+    state.glaze = byId(BABEL_GLAZES, s.glaze, state.glaze);
+    state.light = byId(BABEL_LIGHTS, s.light, state.light);
+  }
+}
+const settings = () => ({
+  product: "babel", frequency: state.frequency, diameter: state.diameter, height: state.height,
+  glaze: state.glaze.id, light: state.light.id,
+});
 
 for (const id of ["variability-checkout"]) $(id).textContent = BABEL_COPY.variability;
 $("shipping").textContent = BABEL_COPY.shipping;
@@ -292,7 +314,8 @@ function thumbnail(size = 240) {
 
 let addedTimer = 0;
 $("add").addEventListener("click", () => {
-  basket.add({
+  saveToBasket({
+    settings: settings(),
     code: `babel/f${state.frequency}/d${state.diameter}/h${heightOf()}/${state.glaze.id}/${state.light.id}`,
     title: "Babel in Bloom",
     price: roundPrice(current.pb.total),
@@ -313,3 +336,4 @@ syncHeight();
 resize();
 frame();
 update();
+setUpEdit();

@@ -819,3 +819,11 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
 @keyframes build-pulse { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .build-note .label::before { animation: none; } }
 .build-note-wide { max-width: 640px; }
+
+/* Basket items open back in their designer (js/basket-edit.js) */
+.bi-pic { display: block; line-height: 0; }
+.bi-title a { color: inherit; text-decoration: none; }
+.bi-title a:hover, .bi-title a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.edit-note { margin-top: 12px; font-size: 14px; padding: 10px 12px; border: 1px solid var(--ink); }
+.edit-note p { margin: 0; }
+.edit-note p + p { margin-top: 6px; }

@@ -122,6 +122,7 @@ It can be hosted as-is on GitHub Pages, Netlify, Cloudflare Pages or any web hos
 | `js/pricing.js` | The price build-up. |
 | `js/app.js` | The configurator page: 3D preview, controls, price panel, add to basket. |
 | `js/basket.js`, `js/basket-page.js` | The basket and the order request. |
+| `js/basket-edit.js` | Opens a basket item back in its designer (`?edit=<id>`) to check or change it; the button then updates that line instead of adding another. |
 | `js/attachments.js` | Sketches attached to a request: checks, shrinking, keeping them with the basket. |
 | `js/site.js` | Shared by every page: basket count, background, design direction picker. |
 | `tools/export_profiles.py` | Exports a profile curve from a Rhino `.3dm` file. |
