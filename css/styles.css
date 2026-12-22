@@ -583,7 +583,7 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
 .arch-media .work-media { aspect-ratio: 3 / 4; }
 .arch-project .crumbs { padding: 0; margin: 0; }
 .arch-cover { margin: 0 0 24px; }
-.arch-cover img { display: block; width: 100%; aspect-ratio: 21 / 8; object-fit: cover; background: var(--viewer-flat); }
+.arch-cover img { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 78vh; object-fit: cover; object-position: 50% 3%; background: var(--viewer-flat); }
 /* ---------------------------------------------------- Frequency Flower */
 /* A hinged sheet folded by gravity (products/frequency-flower.html). The
    fold colours echo two glazes: amber ridges, cobalt valleys. */
