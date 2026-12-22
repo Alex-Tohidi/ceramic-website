@@ -96,7 +96,20 @@ test("price: follows size, loops and thickness; kiln share by size", () => {
   assert.ok(price({ thickness: 50 }) > price({ thickness: 20 }));
   assert.ok(price({ frequency: 12 }) > price({ frequency: 6 }));
   assert.equal(wallPiecesPerLoad(180), 24);
+  assert.equal(wallPiecesPerLoad(180, 15), 24);
   assert.ok(wallPiecesPerLoad(350) < wallPiecesPerLoad(150));
+  assert.ok(wallPiecesPerLoad(250, 50) < wallPiecesPerLoad(250, 20));
   const p = price();
   assert.ok(p > 100 && p < 1000, `price ${p}`);
+});
+
+test("price: height weighs in, clay and print time double with it", () => {
+  const pb = (o) => wallPrice(stats(o), CLAYS[0], GLAZES[1], WALL_PRICING);
+  const lo = pb({ thickness: 20 }), hi = pb({ thickness: 40 });
+  assert.ok(Math.abs(hi.massKg / lo.massKg - 2) < 0.01);
+  assert.ok(Math.abs(hi.printHours / lo.printHours - 2) < 0.01);
+  // ordering, packing and print setup do not grow, so the whole price
+  // grows by less than double, but by well over a third
+  const r = hi.total / lo.total;
+  assert.ok(r > 1.4 && r < 2, `doubling the height: x${r.toFixed(2)}`);
 });

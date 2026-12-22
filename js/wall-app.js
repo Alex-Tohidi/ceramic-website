@@ -71,7 +71,7 @@ function renderSwatches(boxId, items, key) {
     b.setAttribute("role", "radio");
     b.setAttribute("aria-checked", String(item === state[key]));
     b.title = item.note ?? "";
-    const extra = item.surchargePerLoad ? ` <span class="extra">+${aud(item.surchargePerLoad / wallPiecesPerLoad(state.diameter))}</span>` : "";
+    const extra = item.surchargePerLoad ? ` <span class="extra">+${aud(item.surchargePerLoad / wallPiecesPerLoad(state.diameter, state.thickness))}</span>` : "";
     b.innerHTML = `<span class="dot" style="background:${item.color}"></span>${item.name}${extra}`;
     b.addEventListener("click", () => { state[key] = item; renderSwatches(boxId, items, key); update(); });
     box.appendChild(b);

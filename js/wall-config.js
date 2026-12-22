@@ -49,27 +49,42 @@ export const WALL_GEOMETRY = {
 };
 
 // The candle holder's price rules: same clay, print and firing costs, hand
-// work for a piece glazed on its front only.
+// work for a piece glazed on its front only. Clay and print time follow the
+// volume of the shape, so they double when the height doubles; the hand work
+// and the kiln share below follow the size too.
 export const WALL_PRICING = {
   ...CANDLE_PRICING,
   glazeSides: 1,
+  // Hours marked bySize are for a piece holding up to refClayCm3 of clay
+  // (about 25 cm across and 2 cm high) and grow with the clay above that: a
+  // piece twice as high has twice the rib sides to sponge and wipe clean.
   labour: [
-    { label: "Finishing", detail: "Trimming, sponging, cleaning before bisque", hours: 0.25 },
-    { label: "Glazing", detail: "Glazing the front by hand, wiping the sides and back clean", hours: 0.5 },
+    { label: "Finishing", detail: "Trimming, sponging, cleaning before bisque", hours: 0.25, bySize: true },
+    { label: "Glazing", detail: "Glazing the front by hand, wiping the sides and back clean", hours: 0.5, bySize: true },
     { label: "Packing", hours: 0.25 },
     { label: "Ordering and file prep", detail: "Customer contact, rebuilding the order in Grasshopper, slicing", hours: 0.5 },
   ],
+  labourBySize: { refClayCm3: 400, minShare: 1 },
   // Pieces lie flat on the kiln shelves, so how many share a load follows
-  // their size: as many as candle holders (24) at 18 cm across, fewer as
-  // they grow, by shelf area.
+  // their size: as many as candle holders (24) at 18 cm across and 1.5 cm
+  // high (the lowest), fewer as they grow by shelf area, and fewer as they grow higher,
+  // since each shelf then needs taller posts and fewer shelves fit in the
+  // kiln (shelfMm: the shelf itself and the gap above the piece).
   kiln: { ...CANDLE_PRICING.kiln, pieceName: "wall pieces" },
-  kilnShare: { refDiameterMm: 180, refPieces: 24, min: 6, max: 30 },
+  kilnShare: { refDiameterMm: 180, refHeightMm: 15, shelfMm: 15, refPieces: 24, min: 4, max: 30 },
+  // Owner, 22 December 2026: wall pieces 20% dearer than after the price cut
+  // that day. 8.5% margin (the candle holder's) raised so that
+  // cost / (1 - margin) is 1.2 times what it was: 1 - 0.915 / 1.2.
+  margin: 0.2375,
 };
 
-/** Pieces sharing one kiln load at this diameter. */
-export function wallPiecesPerLoad(diameterMm, P = WALL_PRICING) {
+/** Pieces sharing one kiln load at this diameter and height (mm). */
+export function wallPiecesPerLoad(diameterMm, heightMm, P = WALL_PRICING) {
   const k = P.kilnShare;
-  const n = Math.floor(k.refPieces * (k.refDiameterMm / diameterMm) ** 2);
+  const h = heightMm ?? k.refHeightMm;
+  const n = Math.floor(
+    k.refPieces * (k.refDiameterMm / diameterMm) ** 2 * ((k.refHeightMm + k.shelfMm) / (h + k.shelfMm)),
+  );
   return Math.min(k.max, Math.max(k.min, n));
 }
 

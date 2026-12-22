@@ -272,9 +272,23 @@ every layer is the same plan, so nothing overhangs and every design prints.
   front (not drawn), so the ribs are shaded from above and throw their
   shadows down the wall.
 
-The price is the candle holder's (clay, print time, hours, 8.5% margin) with
-glazing of the front only, and a kiln load shared by as many pieces as fit on
-the shelves: 24 at 18 cm across, by shelf area, between 6 (at 35 cm) and 30.
+The price is the candle holder's (clay, print time, hours) with glazing of
+the front only. Height counts as much as width:
+
+- Clay and print time come from the volume of the shape, so they double when
+  the height doubles.
+- Finishing (0.25 h) and glazing (0.5 h) are for a piece of up to 400 cm³ of
+  clay (about 25 cm across and 2 cm high) and grow in step with the clay
+  above that (`labourBySize`). Packing, order prep and print setup stay fixed.
+- The kiln load is shared by as many pieces as fit on the shelves: 24 at
+  18 cm across and 1.5 cm high, fewer by shelf area as the width grows and
+  fewer as the height grows (each shelf needs the piece's height plus 15 mm),
+  between 4 and 30 (`kilnShare`).
+- Margin 23.75%: the owner raised wall pieces by 20% on 22 December 2026,
+  after that day's price cut (cost ÷ (1 − 0.2375) is 1.2 × cost ÷ (1 − 0.085)).
+
+Doubling the height adds about 60% to the price, since order prep, packing,
+print setup and the glaze materials of the front do not grow with it.
 Change it in `WALL_PRICING` in `js/wall-config.js`.
 
 ## Mugs
@@ -356,7 +370,7 @@ the mesh are computed from the chosen design:
 - 10% failure allowance, 5% overhead, 25% margin, 2.5% payment fees. The
   owner lowered every price by about 20% in December 2026 by taking it from
   these (they were 15%, 10% and 35%); materials, hours and firing stay as
-  they were. The candle holder and wall pieces use an 8.5% margin (was 20%),
+  they were. The candle holder uses an 8.5% margin (was 20%; wall pieces were then raised again, see Wall pieces),
   Babel in Bloom's two set prices are 20% lower, and the mug is unchanged.
 - GST is off until `gstRegistered` is set to `true`
 
