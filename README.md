@@ -425,8 +425,8 @@ fold rhythm and the clay, and the sheet folds live.
   (`FREQ.default` in `js/flower-drape.js`, `state` in `js/flower-app.js`, the
   slider values in the page).
 - 3D view: one side view, with the fold colours always on (amber ridges fold
-  up, cobalt valleys fold down) and a "Flat pattern" switch on the view
-  itself. "Drop again" sits under the view.
+  up, cobalt valleys fold down), "Drop again" and a "Flat pattern" switch on
+  the view itself, and a small live view from below in the top right corner.
 - Not for sale online yet: a large "Under construction" note at the top of
   the options shows a design number (for example `FF-F27-D30-R-3X-POR`:
   frequency, diameter in cm, C centre point or R centre ring, fold rhythm,

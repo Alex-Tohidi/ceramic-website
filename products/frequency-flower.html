@@ -40,17 +40,16 @@
         <div class="viewer ff-viewer" id="viewer">
           <div class="ff-load" id="load">Loading the 3D view…</div>
           <div class="view-buttons">
+            <button type="button" class="view-btn" id="redrop">Drop again</button>
             <button type="button" class="view-btn" id="show-plan" aria-pressed="true">Flat pattern</button>
           </div>
+          <div class="ff-below" id="below" aria-hidden="true"><span>From below</span></div>
           <div class="dims" id="dims" aria-live="off"></div>
           <div class="ff-legend" aria-label="Fold colours">
             <span><i class="up"></i>Ridge, folds up</span>
             <span><i class="down"></i>Valley, folds down</span>
           </div>
           <div class="viewer-hint">Drag to turn · scroll to zoom</div>
-        </div>
-        <div class="ff-play">
-          <button type="button" class="btn ghost" id="redrop">Drop again</button>
         </div>
       </section>
 

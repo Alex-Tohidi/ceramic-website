@@ -216,7 +216,7 @@ function drawPlan() {
 
 // ---------------------------------------------------------------- 3D view
 const viewer = $("viewer");
-let renderer, scene, camera, controls, mesh, lines, pins, planGroup, meshGeo, lineGeo;
+let renderer, scene, camera, below, controls, mesh, lines, pins, planGroup, meshGeo, lineGeo;
 try {
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -227,6 +227,9 @@ try {
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(32, 1, 1, 20000);
   camera.up.set(0, 0, 1);
+  // the small view from below, drawn into the corner box (#below)
+  below = new THREE.PerspectiveCamera(32, 1, 1, 20000);
+  below.up.set(0, 1, 0);
   // as on the other product pages: turn and zoom only, no panning, so the
   // piece always stays in the middle of the view
   controls = new OrbitControls(camera, renderer.domElement);
@@ -252,6 +255,7 @@ function frame() {
   // step back on narrow (portrait) screens so the whole sheet fits
   const f = Math.max(1, 1.1 / (camera.aspect || 1));
   camera.position.set(R * 2.4 * f, -R * 2.9 * f, R * 0.9 * f);
+
   controls.target.copy(target);
   controls.minDistance = R * 1.6;
   controls.maxDistance = R * 12;
@@ -356,6 +360,40 @@ function hud() {
   $("dims").innerHTML = `${M.T.length.toLocaleString("en-AU")} triangles · ${M.H.length.toLocaleString("en-AU")} hinges<br>Drop ${cm(s.drop)} · spread ${cm(s.spread)}`;
 }
 
+// the main view, then the view from below in its corner box, without the
+// faint flat pattern and the cord, which would cover the sheet
+const boxEl = $("below");
+function render() {
+  const w = viewer.clientWidth, h = viewer.clientHeight;
+  renderer.setScissorTest(false);
+  renderer.setViewport(0, 0, w, h);
+  renderer.render(scene, camera);
+  const v = viewer.getBoundingClientRect(), b = boxEl.getBoundingClientRect();
+  if (!b.width) return;
+  const x = b.left - v.left, y = h - (b.top - v.top) - b.height;
+  const plan = planGroup?.visible, pinsOn = pins?.visible;
+  if (planGroup) planGroup.visible = false;
+  if (pins) pins.visible = false;
+  renderer.setScissorTest(true);
+  renderer.setScissor(x, y, b.width, b.height);
+  renderer.setViewport(x, y, b.width, b.height);
+  // fill the box with the sheet as it hangs now, looking straight up
+  const P = sim.P;
+  let r = 1, zMin = 0;
+  for (let i = 0; i < P.length; i += 3) {
+    r = Math.max(r, Math.hypot(P[i], P[i + 1]));
+    zMin = Math.min(zMin, P[i + 2]);
+  }
+  below.position.set(0, 0, zMin - (r * 1.12) / Math.tan(THREE.MathUtils.degToRad(16)));
+  below.lookAt(0, 0, zMin);
+  below.aspect = b.width / b.height;
+  below.updateProjectionMatrix();
+  renderer.render(scene, below);
+  renderer.setScissorTest(false);
+  if (planGroup) planGroup.visible = plan;
+  if (pins) pins.visible = pinsOn;
+}
+
 function resize() {
   if (!renderer) return;
   const w = viewer.clientWidth, h = viewer.clientHeight;
@@ -377,7 +415,7 @@ function tick() {
   sim.step();
   if (++frameNo % 6 === 0) { paintLines(); hud(); }
   sync();
-  if (renderer) { controls.update(); renderer.render(scene, camera); }
+  if (renderer) { controls.update(); render(); }
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);

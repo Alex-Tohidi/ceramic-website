@@ -606,8 +606,6 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
 .ff-legend i.up { background: var(--ff-up); }
 .ff-legend i.down { background: var(--ff-down); }
 
-.ff-play { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 12px; }
-.ff-play .btn { padding: 9px 14px; font-size: 13px; }
 
 /* the flat pattern under the frequency slider */
 .ff-plan { margin: 16px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -644,12 +642,30 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
 .ff-card .price { font-size: calc(26px * var(--display-scale)); font-style: italic; }
 .ff-card .link-btn { margin-top: 14px; }
 .ff-card .small { margin: 8px 0 0; }
-/* phones: the hint is hidden and the counts move to the bottom right, so the
-   fold colours take the bottom left; the Drop again button sits closer */
+/* the piece seen from below, live, in the top right corner; the counts move
+   to the bottom left, above the hint */
+.ff-below {
+  position: absolute; right: 16px; top: 14px;
+  width: clamp(96px, 22%, 180px); aspect-ratio: 1;
+  border: 1px solid var(--line); pointer-events: none;
+}
+.ff-below span {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); text-align: center;
+  font: 500 10px var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.ff-viewer .dims { top: auto; right: auto; left: 16px; bottom: 34px; text-align: left; }
+/* Drop again is an action, Flat pattern a switch: kept apart */
+.ff-viewer .view-buttons { gap: 8px; border: 0; }
+.ff-viewer .view-btn { border: 1px solid var(--line); }
+.ff-viewer .view-btn + .view-btn { border-left: 1px solid var(--line); }
+.ff-viewer #redrop { color: var(--ink); }
+.ff-viewer #redrop:active { background: var(--ink); color: var(--bg); }
+/* phones: the hint is hidden, so the counts drop to the bottom right and the
+   fold colours take the bottom left */
 @media (max-width: 900px) {
   .ff-legend { left: 12px; right: auto; bottom: 10px; }
-  .ff-play { margin-top: 8px; }
-  .ff-play .btn { padding: 7px 12px; }
+  .ff-viewer .dims { left: auto; right: 12px; bottom: 10px; text-align: right; }
+  .ff-below { right: 12px; top: 12px; }
 }
 .arch-group { margin-top: 48px; }
 .arch-group:first-of-type { margin-top: 0; }

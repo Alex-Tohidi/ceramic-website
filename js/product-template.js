@@ -16,15 +16,12 @@ const RENDER_NOTE =
   "The render is indicative only. Each piece is made by hand, so the finished ceramic will vary in colour, glaze and form.";
 
 const viewer = document.getElementById("viewer");
-// the note goes under the view, or under the controls kept right below it
-// (the Frequency Flower's "Drop again")
-const under = () => viewer.parentElement.querySelector(":scope > .ff-play") || viewer;
 if (viewer && !document.getElementById("render-note")) {
   const p = document.createElement("p");
   p.className = "render-note";
   p.id = "render-note";
   p.textContent = RENDER_NOTE;
-  under().after(p);
+  viewer.after(p);
 }
 
 // On a phone the 3D view is pinned at the top of the screen, so the note moves
@@ -36,7 +33,7 @@ function placeNote() {
   const priceCard = document.querySelector(".price-card, .ff-card");
   if (!note || !viewer) return;
   if (pinned.matches && priceCard) priceCard.after(note);
-  else under().after(note);
+  else viewer.after(note);
 }
 placeNote();
 pinned.addEventListener("change", placeNote);
