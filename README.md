@@ -387,6 +387,12 @@ the mesh are computed from the chosen design:
 - Height (0.8 to 1.5): scales the shade in height only. Clay, glaze and print
   time are measured on the stretched shape, and the largest diameter shrinks
   so the piece still fits the 37 cm print height.
+- Default proportion (button by Height) puts the height back to × 1.
+- Kiln-shaped (a tick box, no extra cost): the order asks for the wavy,
+  uneven rim the kiln gives when the rim grips the shelf in firing. The 3D
+  view's "Shaped by the kiln" shows a random example (`kilnDistort` in
+  `js/geometry.js`); "Another one" shows a new one. It does not change the
+  price.
 - GST is off until `gstRegistered` is set to `true`
 
 Change any of these in `js/config.js`.

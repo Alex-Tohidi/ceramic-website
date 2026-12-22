@@ -141,3 +141,22 @@ test("stretchZ scales height only and measures the areas again", async () => {
   assert.ok(lo.stats.areaCm2 < m.stats.areaCm2);
   assert.equal(LIMITS.heightScale.max, 1.5);
 });
+
+test("kilnDistort moves the rim, leaves the top, and repeats for a seed", async () => {
+  const { buildPendant, kilnDistort } = await import("../js/geometry.js");
+  const { PROFILES } = await import("../data/profiles.js");
+  const m = buildPendant({ curve: PROFILES[0].curve, frequency: 16, diameter: 300, raiseFactor: GEOMETRY.raiseFactor,
+    openingDiameter: 20, minCellWidth: GEOMETRY.minCellWidthMm, glazeMinNormalZ: GEOMETRY.glazeMinNormalZ });
+  const a = kilnDistort(m, 42), b = kilnDistort(m, 42), c = kilnDistort(m, 43);
+  assert.deepEqual(a.body, b.body);
+  assert.notDeepEqual(a.body, c.body);
+  let rimMove = 0, topMove = 0;
+  for (let i = 0; i < m.body.length; i += 3) {
+    const d = Math.hypot(a.body[i] - m.body[i], a.body[i + 1] - m.body[i + 1]);
+    if (m.body[i + 2] < 1) rimMove = Math.max(rimMove, d);
+    if (m.body[i + 2] > m.stats.heightMm - 1) topMove = Math.max(topMove, d);
+  }
+  assert.ok(rimMove > 3 && rimMove <= 150 * 0.12 + 1e-6, `rim moves ${rimMove}`);
+  assert.ok(topMove < 0.01);
+  assert.equal(a.stats.areaCm2, m.stats.areaCm2); // price does not change
+});

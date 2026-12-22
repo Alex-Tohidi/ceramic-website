@@ -356,3 +356,54 @@ export function stretchZ(model, scale = 1) {
     },
   };
 }
+
+/** Small seeded random number generator (mulberry32), 0 <= x < 1. */
+function seeded(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * Kiln-shaped: the shade is fired standing on its rim, the rim grips the
+ * shelf while the clay shrinks and softens, so it comes out wavy and a
+ * little out of round. Each point moves outward or inward by a smooth
+ * random wave around the circle, strongest at the rim and fading to nothing
+ * at the top. The same seed always gives the same shape.
+ * @param {object} model    buildPendant / stretchZ result (z up, rim at z = 0)
+ * @param {number} seed     any whole number
+ * @param {number} [amount] largest share of the radius the rim moves (0.12 = 12%)
+ */
+export function kilnDistort(model, seed, amount = 0.12) {
+  const rnd = seeded(seed);
+  const H = model.stats.heightMm || 1;
+  // a few low waves around the circle: 2 lobes (oval) up to 5
+  const waves = [2, 3, 4, 5].map((k) => ({ k, a: amount * (0.35 + 0.65 * rnd()) / Math.pow(k - 1, 0.8), p: rnd() * 2 * Math.PI }));
+  const norm = waves.reduce((s, w) => s + w.a, 0);
+  for (const w of waves) w.a *= amount / norm; // the waves together never pass `amount`
+  const tilt = (rnd() - 0.5) * 0.03; // the rim sits slightly higher on one side
+  const tiltDir = rnd() * 2 * Math.PI;
+  const move = (arr) => {
+    const out = arr.slice();
+    for (let i = 0; i < out.length; i += 3) {
+      const x = out[i], y = out[i + 1], z = out[i + 2];
+      const fade = Math.pow(Math.max(0, 1 - z / H), 1.8); // 1 at the rim, 0 at the top
+      if (fade < 1e-6) continue;
+      const th = Math.atan2(y, x);
+      let f = 0;
+      for (const w of waves) f += w.a * Math.cos(w.k * th + w.p);
+      const s = 1 + f * fade;
+      const r = Math.hypot(x, y);
+      out[i] = x * s;
+      out[i + 1] = y * s;
+      out[i + 2] = z + fade * tilt * r * Math.cos(th - tiltDir);
+    }
+    return out;
+  };
+  return { ...model, body: move(model.body), glaze: move(model.glaze), stats: { ...model.stats, kilnShaped: true } };
+}

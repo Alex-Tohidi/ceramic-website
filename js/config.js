@@ -95,6 +95,8 @@ export const COPY = {
     "Every piece is printed, glazed and fired by hand. Glaze flow, colour and form vary from kiln to kiln, so your pendant will differ slightly from this preview. No two are the same.",
   electrics:
     "We use an Edison lighting system (E27 screw fitting). The bulb is a crown silver globe: its lower half is mirrored, so you never see the filament, only the glow thrown back into the shade. It needs to be installed by a licensed electrician.",
+  kiln:
+    "The shade is fired standing on its rim. As the clay softens and shrinks in the heat, the rim grips the kiln shelf and is pulled out of round, so it comes out wavy and uneven, an organic form that is different every time. Your piece will be unique. The 3D view shows one possible shape; press Another one to see more.",
   shipping:
     "Delivery within Australia is quoted at checkout. Outside Australia, shipping is calculated and added to your order.",
 };
