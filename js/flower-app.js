@@ -257,7 +257,8 @@ function frame() {
   const target = new THREE.Vector3(0, 0, -R * 0.45);
   // step back on narrow (portrait) screens so the whole sheet fits
   const f = Math.max(1, 1.1 / (camera.aspect || 1));
-  if (fromBelow) camera.position.set(R * 0.9 * f, -R * 1.1 * f, -R * 3.6 * f);
+  // straight up the cord, from directly under the light
+  if (fromBelow) camera.position.set(0, -0.001 * R, target.z - R * 4.2 * f);
   else camera.position.set(R * 2.4 * f, -R * 2.9 * f, R * 0.9 * f);
 
   controls.target.copy(target);
