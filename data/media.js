@@ -163,8 +163,7 @@ export const PRODUCT_MEDIA = {
         "poster": "media/products/frequency-flower/turntable.jpg",
         "title": "On the turntable",
         "caption": "Six printed petals around a hollow centre, turning on a stand",
-        "alt": "On the turntable: Six printed petals around a hollow centre, turning on a stand",
-        "check": true
+        "alt": "On the turntable: Six printed petals around a hollow centre, turning on a stand"
       }
     ],
     "cover": "media/products/frequency-flower/cover.jpg"
