@@ -370,15 +370,23 @@ the mesh are computed from the chosen design:
 
 - Clay (mesh): wall area × 4 mm × 1.9 g/cm³, at $6.30/kg porcelain or three quarters of that for terracotta, plus 15% waste
 - Glaze materials (mesh): glazed area, inside and outside, scaled from $400 for 12,800 cm²
-- Hardware $100 (chain and cord $80, bulb $20)
+- No hardware: the bulb, cord, socket and chain are an option, below
 - Printing (mesh): toolpath (area ÷ 1.35 mm layers) at F1600, plus 0.5 h setup, at $37.50/h
-- Finishing, glazing, wiring, packing and order prep by the hour
+- Finishing, glazing, packing and order prep by the hour
 - Firing: $300 bisque + $500 glaze per load, shared by 10 pendants; cobalt blue adds $200 per load
-- 10% failure allowance, 5% overhead, 25% margin, 2.5% payment fees. The
+- 10% failure allowance, 5% overhead, 37.5% margin, 2.5% payment fees. The
   owner lowered every price by about 20% in December 2026 by taking it from
   these (they were 15%, 10% and 35%); materials, hours and firing stay as
-  they were. The candle holder uses an 8.5% margin (was 20%; wall pieces were then raised again, see Wall pieces),
+  they were. Later that month the pendant went up 20% again: 37.5% makes the
+  price exactly 1.2 times what the 25% margin gave. The candle holder uses an 8.5% margin (was 20%; wall pieces were then raised again, see Wall pieces),
   Babel in Bloom's two set prices are 20% lower, and the mug is unchanged.
+- Reversed glazing: $30 on top
+- Light fitting (a tick box, `electrics` in `js/config.js`): $150 on top, for
+  an Edison (E27) crown silver globe, cord, socket and chain, wired and
+  tested. Without it the price is for the shade alone.
+- Height (1 to 1.5): stretches the shade upward only. Clay, glaze and print
+  time are measured on the stretched shape, and the largest diameter shrinks
+  so the piece still fits the 37 cm print height.
 - GST is off until `gstRegistered` is set to `true`
 
 Change any of these in `js/config.js`.

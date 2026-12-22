@@ -122,3 +122,19 @@ test("reversed glaze swaps roofs and walls but keeps the same shell", () => {
   assert.ok(a.stats.glazeAreaCm2 + b.stats.glazeAreaCm2 < a.stats.areaCm2);
   assert.equal(openEdges(b), openEdges(a));
 });
+
+test("stretchZ scales height only and measures the areas again", async () => {
+  const { buildPendant, stretchZ } = await import("../js/geometry.js");
+  const { PROFILES } = await import("../data/profiles.js");
+  const m = buildPendant({ curve: PROFILES[0].curve, frequency: 16, diameter: 300, raiseFactor: GEOMETRY.raiseFactor,
+    openingDiameter: 20, minCellWidth: GEOMETRY.minCellWidthMm, glazeMinNormalZ: GEOMETRY.glazeMinNormalZ });
+  assert.equal(stretchZ(m, 1), m);
+  const t = stretchZ(m, 1.5);
+  assert.ok(Math.abs(t.stats.heightMm - m.stats.heightMm * 1.5) < 1e-9);
+  assert.ok(t.stats.areaCm2 > m.stats.areaCm2 && t.stats.areaCm2 < m.stats.areaCm2 * 1.5);
+  assert.equal(t.stats.diameterMm, 300);
+  const maxR = (a) => { let r = 0; for (let i = 0; i < a.length; i += 3) r = Math.max(r, Math.hypot(a[i], a[i + 1])); return r; };
+  assert.ok(Math.abs(maxR(t.body) - maxR(m.body)) < 1e-9);
+  assert.equal(LIMITS.heightScale.min, 1);
+  assert.equal(LIMITS.heightScale.max, 1.5);
+});

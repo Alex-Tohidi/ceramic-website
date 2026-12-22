@@ -76,12 +76,21 @@
         </fieldset>
 
         <fieldset class="group">
-          <legend><span class="step">04</span> Clay</legend>
+          <legend>
+            <span class="step">04</span> Height
+            <output id="height-out" class="value"></output>
+          </legend>
+          <input type="range" id="height" aria-describedby="height-note" />
+          <div class="range-ends"><span id="height-min"></span><span id="height-note">taller, stretched upward →</span><span id="height-max"></span></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span class="step">05</span> Clay</legend>
           <div class="swatches" id="clays" role="radiogroup"></div>
         </fieldset>
 
         <fieldset class="group">
-          <legend><span class="step">05</span> Glaze</legend>
+          <legend><span class="step">06</span> Glaze</legend>
           <div class="swatches" id="glazes" role="radiogroup"></div>
           <div class="glaze-mode" role="radiogroup" aria-label="Where the glaze goes">
             <button type="button" class="mode-btn" data-glaze-on="roofs" role="radio" aria-checked="true">
@@ -94,6 +103,15 @@
             </button>
           </div>
           <p class="legend-note">Inside and out. The plain collar at the top stays bare clay.</p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span class="step">07</span> Light fitting</legend>
+          <button type="button" class="mode-btn check-btn" id="electrics" role="checkbox" aria-checked="false">
+            <span class="tick" aria-hidden="true"></span>
+            <span><span id="electrics-label"></span> <span class="extra" id="electrics-extra"></span><small id="electrics-detail"></small></span>
+          </button>
+          <p class="legend-note" id="electrics-note"></p>
         </fieldset>
 
         <div class="price-card">

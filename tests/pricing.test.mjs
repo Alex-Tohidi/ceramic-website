@@ -50,3 +50,18 @@ test("reversed glazing adds the fixed extra to the price", async () => {
   assert.equal(std.extras, 0);
   assert.ok(Math.abs(rev.total - std.total - PRICING.reverseGlazeExtra) < 1e-9);
 });
+
+test("electrics add a flat amount on top, only when ticked", () => {
+  const a = priceBreakdown(stats, porcelain, green, PRICING);
+  const b = priceBreakdown(stats, porcelain, green, PRICING, {}, { electrics: true });
+  assert.equal(a.electrics, 0);
+  assert.equal(b.electrics, PRICING.electrics.price);
+  assert.ok(Math.abs(b.total - a.total - 150) < 1e-9);
+  assert.ok(!a.lines.some((l) => /bulb|cord|wiring/i.test(l.label)), "shade price holds no electrics");
+});
+
+test("pendant margin is 1.2 times the 25% price", () => {
+  const old = priceBreakdown(stats, porcelain, green, { ...PRICING, margin: 0.25 });
+  const now = priceBreakdown(stats, porcelain, green, PRICING);
+  assert.ok(Math.abs(now.priceExGst / old.priceExGst - 1.2) < 1e-9);
+});

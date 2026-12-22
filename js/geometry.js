@@ -327,3 +327,32 @@ export function buildPlainProfile(curve, diameter, openingDiameter) {
   const prof = makeProfile(curve, diameter / 2);
   return plainShade(prof, openingDiameter / 2, 0).body;
 }
+
+/**
+ * Stretch a built pendant upward by `scale` (1 = as drawn, 1.5 = half as
+ * tall again). Only z changes, so the pattern, diameter and opening stay as
+ * they are; clay and glaze areas are measured again on the stretched mesh.
+ */
+export function stretchZ(model, scale = 1) {
+  if (!(scale > 0) || scale === 1) return model;
+  const stretch = (arr) => {
+    const out = arr.slice();
+    for (let i = 2; i < out.length; i += 3) out[i] *= scale;
+    return out;
+  };
+  const body = stretch(model.body);
+  const glaze = stretch(model.glaze);
+  const glazeArea = meshArea(glaze) / 100;
+  return {
+    body,
+    glaze,
+    stats: {
+      ...model.stats,
+      areaCm2: meshArea(body) / 100 + glazeArea,
+      glazeAreaCm2: glazeArea,
+      heightMm: model.stats.heightMm * scale,
+      cutMm: model.stats.cutMm != null ? model.stats.cutMm * scale : undefined,
+      heightScale: scale,
+    },
+  };
+}

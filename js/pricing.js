@@ -8,8 +8,9 @@
  * @param {object} glaze   entry of GLAZES
  * @param {object} P       PRICING
  * @param {object} [profile]  optional profile entry (failureRate override)
+ * @param {object} [opts]     { electrics: true } adds P.electrics.price
  */
-export function priceBreakdown(stats, clay, glaze, P, profile = {}) {
+export function priceBreakdown(stats, clay, glaze, P, profile = {}, opts = {}) {
   const lines = [];
   const add = (group, label, amount, detail, lossable) =>
     lines.push({ group, label, amount, detail, lossable });
@@ -60,7 +61,9 @@ export function priceBreakdown(stats, clay, glaze, P, profile = {}) {
   const fees = beforeFees * P.paymentFeeRate;
   // fixed extra for reversed glazing, on top of the price
   const extras = stats.glazeOn === "walls" ? (P.reverseGlazeExtra ?? 0) : 0;
-  const exGst = beforeFees + fees + extras;
+  // optional light fitting, a fixed amount on top
+  const electrics = opts.electrics && P.electrics ? P.electrics.price : 0;
+  const exGst = beforeFees + fees + extras + electrics;
   const gst = P.gstRegistered ? exGst * P.gstRate : 0;
 
   return {
@@ -71,6 +74,7 @@ export function priceBreakdown(stats, clay, glaze, P, profile = {}) {
     margin: marginAmt,
     fees,
     extras,
+    electrics,
     priceExGst: exGst,
     gst,
     total: exGst + gst,

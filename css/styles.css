@@ -246,6 +246,11 @@ input[type="range"] { width: 100%; accent-color: var(--ink); }
 .mode-btn svg .g { fill: var(--glaze, #2b8a84); }
 .mode-btn svg .c { fill: var(--clay, #ecebe6); stroke: var(--muted); stroke-width: 0.6; }
 .mode-btn[aria-checked="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.check-btn { width: 100%; padding: 12px 12px; }
+.check-btn .tick { width: 18px; height: 18px; flex: none; border: 1px solid var(--muted); position: relative; transition: background .15s, border-color .15s; }
+.check-btn[aria-checked="true"] .tick { background: var(--ink); border-color: var(--ink); }
+.check-btn[aria-checked="true"] .tick::after { content: ""; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid var(--bg); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.check-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* candle holder: wall shape presets, drawn from the real wall, and fine sliders */
 .shapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
