@@ -141,8 +141,7 @@ export const PRODUCT_MEDIA = {
         "image": "media/products/candle-holder/20260525_015933.jpg",
         "title": "On its base",
         "caption": "A candle holder on its slab base, before glazing, with its two rings of air holes",
-        "alt": "On its base: A candle holder on its slab base, before glazing, with its two rings of air holes",
-        "check": true
+        "alt": "On its base: A candle holder on its slab base, before glazing, with its two rings of air holes"
       },
       {
         "kind": "photo",
