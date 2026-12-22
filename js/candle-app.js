@@ -252,14 +252,15 @@ function resize() {
 }
 new ResizeObserver(resize).observe(viewer);
 
-// "Side" turns the camera back to the side; "Candle lit" lights the candle
-// or puts it out, and leaves the camera where it is.
+// "Side" turns the camera back to the side. The candle button lights the
+// candle or puts it out, and leaves the camera where it is.
 const sideBtn = document.querySelector('.view-btn[data-view="side"]');
 const litBtn = document.querySelector('.view-btn[data-view="lit"]');
 sideBtn.addEventListener("click", frame);
 litBtn.addEventListener("click", () => {
   lit = !lit;
   litBtn.setAttribute("aria-pressed", String(lit));
+  litBtn.textContent = lit ? "Put out the candle" : "Light the candle";
   lighting();
 });
 const dims = dimensionLines({ scene, camera, viewer });

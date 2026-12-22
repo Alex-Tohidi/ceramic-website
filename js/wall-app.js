@@ -175,8 +175,7 @@ function frame() {
     ? new THREE.Vector3(state.diameter * 0.18, state.diameter * 0.12, state.thickness / 2)
     : CENTRE.clone().setZ(state.thickness / 2);
   controls.target.copy(target);
-  const dir = view === "angle" ? new THREE.Vector3(-0.72, 0.28, 0.64)
-    : view === "close" ? new THREE.Vector3(-0.42, 0.22, 0.88)
+  const dir = view === "close" ? new THREE.Vector3(-0.42, 0.22, 0.88)
     : new THREE.Vector3(0.05, 0.08, 1);
   camera.position.copy(target).addScaledVector(dir.normalize(), dist);
   controls.minDistance = L.diameterMm.max * 0.6;
@@ -200,9 +199,62 @@ for (const b of document.querySelectorAll(".view-btn")) {
   });
 }
 const dims = dimensionLines({ scene, camera, viewer, widthAt: "bottom" });
+
+// The height (wall to front), over the top of the piece: a short line out
+// from the wall with ticks, labelled to the millimetre, as "2.4 cm high".
+// Seen straight on, the line is end-on, but its label still reads.
+const heightDim = (() => {
+  const color = getComputedStyle(viewer).getPropertyValue("--muted").trim() || "#8a8580";
+  const line = new THREE.LineSegments(
+    new THREE.BufferGeometry(),
+    new THREE.LineBasicMaterial({ color, depthTest: false, transparent: true, opacity: 0.9, toneMapped: false }),
+  );
+  line.renderOrder = 10;
+  scene.add(line);
+  const label = document.createElement("div");
+  label.className = "dim-label";
+  label.setAttribute("aria-hidden", "true");
+  viewer.appendChild(label);
+  const mid = new THREE.Vector3(), p = new THREE.Vector3(), box = new THREE.Box3();
+  let ready = false;
+  return {
+    set(object, depthMm) {
+      object.updateMatrixWorld(true);
+      box.setFromObject(object);
+      if (box.isEmpty()) return;
+      const size = box.max.y - box.min.y;
+      const y = box.max.y + 0.08 * size, t = 0.03 * size;
+      const z0 = box.min.z, z1 = box.max.z;
+      line.geometry.dispose();
+      line.geometry = new THREE.BufferGeometry();
+      line.geometry.setAttribute("position", new THREE.Float32BufferAttribute([
+        0, y, z0, 0, y, z1,
+        0, y - t, z0, 0, y + t, z0,
+        0, y - t, z1, 0, y + t, z1,
+      ], 3));
+      mid.set(0, y + 0.5 * t, (z0 + z1) / 2);
+      label.textContent = `${cm(depthMm)} high`;
+      ready = true;
+    },
+    update() {
+      if (!ready) return;
+      p.copy(mid).project(camera);
+      const off = p.z > 1 || Math.abs(p.x) > 1.2 || Math.abs(p.y) > 1.2;
+      label.style.visibility = off ? "hidden" : "visible";
+      label.style.transform = `translate(${((p.x + 1) / 2) * viewer.clientWidth}px, ${((1 - p.y) / 2) * viewer.clientHeight}px) translate(-50%, -100%)`;
+    },
+    without(draw) {
+      const was = line.visible;
+      line.visible = false;
+      try { draw(); } finally { line.visible = was; }
+    },
+  };
+})();
+
 renderer.setAnimationLoop(() => {
   controls.update();
   dims.update();
+  heightDim.update();
   renderer.render(scene, camera);
 });
 
@@ -245,6 +297,7 @@ function update() {
   $("t-out").textContent = cm(state.thickness);
   $("open").textContent = `${pct(s.openShare)} of the face is open.`;
   dims.set(body, { widthMm: state.diameter, heightMm: state.diameter });
+  heightDim.set(body, state.thickness);
 
   const pb = wallPrice(s, state.clay, state.glaze, WALL_PRICING);
   current = { model, pb };
@@ -282,7 +335,7 @@ function specs() {
 
 // ---------------------------------------------------------------- basket
 function thumbnail(size = 240) {
-  dims.without(() => renderer.render(scene, camera));
+  dims.without(() => heightDim.without(() => renderer.render(scene, camera)));
   const src = renderer.domElement;
   const c = document.createElement("canvas");
   c.width = c.height = size;
