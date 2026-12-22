@@ -23,7 +23,7 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const len = (a) => Math.hypot(a[0], a[1], a[2]);
 
-export const FREQ = { min: 3, max: 31, default: 12 };
+export const FREQ = { min: 3, max: 31, default: 27 };
 
 /**
  * The flat pattern for frequency n on a disc of radius R (mm).
@@ -280,6 +280,30 @@ export class Drape {
       }
       this.symmetrise(P);
       this.symmetrise(Q);
+      this.stopSpin();
+    }
+  }
+
+  /**
+   * Take out any turning of the whole sheet about the hanging axis: small
+   * errors in the solver otherwise set the settled piece slowly spinning.
+   * Velocity is P - Q, so Q is moved by the spin part of it.
+   */
+  stopSpin() {
+    const n = this.M.count, W = this.W, P = this.P, Q = this.Q;
+    let L = 0, I = 0;
+    for (let i = 0; i < n; i++) {
+      if (!W[i]) continue;
+      const x = P[3 * i], y = P[3 * i + 1], vx = x - Q[3 * i], vy = y - Q[3 * i + 1];
+      L += x * vy - y * vx;
+      I += x * x + y * y;
+    }
+    if (I < 1e-9) return;
+    const w = L / I;
+    for (let i = 0; i < n; i++) {
+      if (!W[i]) continue;
+      Q[3 * i] -= w * P[3 * i + 1];
+      Q[3 * i + 1] += w * P[3 * i];
     }
   }
 

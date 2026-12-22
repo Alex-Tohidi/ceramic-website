@@ -30,7 +30,7 @@ if (viewer && !document.getElementById("render-note")) {
 const note = document.getElementById("render-note");
 const pinned = window.matchMedia("(max-width: 900px), (orientation: landscape) and (max-height: 560px)");
 function placeNote() {
-  const priceCard = document.querySelector(".price-card");
+  const priceCard = document.querySelector(".price-card, .ff-card");
   if (!note || !viewer) return;
   if (pinned.matches && priceCard) priceCard.after(note);
   else viewer.after(note);

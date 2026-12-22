@@ -152,9 +152,8 @@ export const PRODUCT_MEDIA = {
         "kind": "photo",
         "image": "media/products/frequency-flower/cover.jpg",
         "title": "Frequency Flower",
-        "caption": "Frequency 18, hung from the centre and folded by gravity in the browser",
-        "alt": "Frequency Flower: Frequency 18, hung from the centre and folded by gravity in the browser",
-        "check": true,
+        "caption": "Frequency 27, hung from the ring of centre triangles and folded by gravity (Default value)",
+        "alt": "Frequency Flower: Frequency 27, hung from the ring of centre triangles and folded by gravity (Default value)",
         "lead": true
       },
       {
