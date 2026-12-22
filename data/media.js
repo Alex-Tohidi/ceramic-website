@@ -224,8 +224,8 @@ export const PRODUCT_MEDIA = {
         "clip": "media/products/pendant-light-muqarnas/hung-and-lit.mp4",
         "poster": "media/products/pendant-light-muqarnas/hung-and-lit.jpg",
         "title": "Hung and lit",
-        "caption": "Green glaze, seen from inside, then hung on its chain",
-        "alt": "Hung and lit: Green glaze, seen from inside, then hung on its chain"
+        "caption": "Green glaze, seen from inside, then hung on its chain. Notice how the bottom of the lamp is not a perfect circle, to create an organic form, each one will have a different shape",
+        "alt": "Hung and lit: Green glaze, seen from inside, then hung on its chain. Notice how the bottom of the lamp is not a perfect circle, to create an organic form, each one will have a different shape"
       },
       {
         "kind": "clip",

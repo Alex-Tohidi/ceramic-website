@@ -2,7 +2,7 @@
 # A caption starting with "?" was written by Claude, not taken from your own text: it shows in red until checked.
 # Files not listed here are shown after these, titled from their file name.
 cover.jpg | Pendant light Muqarnas |
-hung-and-lit.mp4 | Hung and lit | Green glaze, seen from inside, then hung on its chain
+hung-and-lit.mp4 | Hung and lit | Green glaze, seen from inside, then hung on its chain. Notice how the bottom of the lamp is not a perfect circle, to create an organic form, each one will have a different shape
 lit-from-below.mp4 | Lit from below | Lit with a candle inside, the cells catch the light
 printing.mp4 | Printing the shade | Built layer by layer
 lit-glow.jpg | Lit, from below | The glow through the shell
