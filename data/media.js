@@ -881,6 +881,14 @@ export const WORKS_COLLECTIONS = [
         "caption": "",
         "alt": "Lidded jar",
         "id": "20240720-141754"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20240524_230036.jpg",
+        "title": "Cactus pots",
+        "caption": "",
+        "alt": "Cactus pots",
+        "id": "20240524-230036"
       }
     ],
     "cover": "media/works/handmade-ceramics/icosahedron.jpg"
