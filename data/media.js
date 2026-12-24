@@ -895,6 +895,18 @@ export const WORKS_COLLECTIONS = [
         "more": [
           "media/works/archive/green-ribbed-vase-2.jpg"
         ]
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/archive/porcelain-vase.jpg",
+        "title": "Porcelain vase",
+        "caption": "A 3D printed porcelain vase, glazed with manganese oxide. It lives happily in its new home.",
+        "alt": "Porcelain vase: A 3D printed porcelain vase, glazed with manganese oxide. It lives happily in its new home.",
+        "id": "porcelain-vase",
+        "price": "sold",
+        "more": [
+          "media/works/archive/porcelain-vase-2.jpg"
+        ]
       }
     ],
     "cover": "media/works/archive/green-ribbed-vase.jpg"
