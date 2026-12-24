@@ -1,4 +1,4 @@
 # One line per file, in the order to show them: file name | title | caption | price
 # Price: $480 (ready to buy), from $1200 (made to commission), sold, not for sale, or leave it out.
 # More photos of one piece: the same file name with -2, -3 on the end (vase.jpg, vase-2.jpg).
-green-ribbed-vase.jpg | Handmade green ribbed vase | ? Coil upon coil, this stoneware vase was built slowly by hand until it stood 125 cm tall and weighed about 35 kilos. Copper oxide, copper carbonate and manganese melted over its ribs in the kiln, and left them in many colours. It has since been sold, and lives happily in its new home. | Sold for $4000
+green-ribbed-vase.jpg | Handmade green ribbed vase | ? Coil upon coil, this stoneware vase was built slowly by hand until it stood 125 cm tall and weighed about 35 kilos. Copper oxide, copper carbonate and manganese melted over its ribs in the kiln, and left them in many colours. It has since been sold, and lives happily in its new home. | sold

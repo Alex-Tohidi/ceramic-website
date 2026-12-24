@@ -82,8 +82,7 @@ In a Works collection, two more things:
   | `$480` | "$480", ready to buy, with an Add to basket button (it can go in the basket once) |
   | `from $1200` | "From $1,200", made to commission, with an Ask about a commission button |
   | `commission` | "Made to commission" |
-  | `sold` | "Sold" |
-  | `sold for $4000` | "Sold for $4,000" |
+  | `sold` | "Sold" (the price is never shown) |
   | `not for sale` | "Not for sale" |
   | nothing | no price line, and an Ask about this piece button |
 

@@ -114,7 +114,8 @@ function scan(rel, { pieces = false } = {}) {
     const item = { title, caption, alt: caption ? `${title}: ${caption}` : title, ...(check ? { check: true } : {}) };
     if (pieces) {
       item.id = basename(f, extname(f)).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      if (c.price) item.price = c.price;
+      // a sold piece's amount stays out of the public list
+      if (c.price) item.price = /^sold\b/i.test(c.price) ? "sold" : c.price;
       const rest = (more.get(f) ?? []).sort((a, b) => a.n - b.n).map((x) => `${rel}/${x.f}`);
       if (rest.length) item.more = rest;
     }
