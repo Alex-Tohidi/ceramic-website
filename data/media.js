@@ -870,8 +870,9 @@ export const WORKS_COLLECTIONS = [
         "kind": "photo",
         "image": "media/works/archive/green-ribbed-vase.jpg",
         "title": "Handmade green ribbed vase",
-        "caption": "Stoneware, copper glaze, 125 cm tall. This object was coiled and built manually. Heavy object, weighs about 35 kilos. Lots of coiling, lots of various glaze colours.",
-        "alt": "Handmade green ribbed vase: Stoneware, copper glaze, 125 cm tall. This object was coiled and built manually. Heavy object, weighs about 35 kilos. Lots of coiling, lots of various glaze colours.",
+        "caption": "Coil upon coil, this stoneware vase was built slowly by hand until it stood 125 cm tall and weighed about 35 kilos. Copper oxide, copper carbonate and manganese melted over its ribs in the kiln, and left them in many colours. It has since been sold, and lives happily in its new home.",
+        "alt": "Handmade green ribbed vase: Coil upon coil, this stoneware vase was built slowly by hand until it stood 125 cm tall and weighed about 35 kilos. Copper oxide, copper carbonate and manganese melted over its ribs in the kiln, and left them in many colours. It has since been sold, and lives happily in its new home.",
+        "check": true,
         "id": "green-ribbed-vase",
         "price": "Sold for $4000",
         "more": [

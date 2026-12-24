@@ -130,7 +130,7 @@ const code = (w) => `work/${c.id}/${w.id}`;
 function text(w) {
   const p = parsePrice(w.price);
   const ask = (subject, words) => `<a class="btn ghost" href="mailto:${esc(ORDER_EMAIL)}?subject=${encodeURIComponent(`${subject}: ${w.title}`)}">${words}</a>`;
-  const note = { available: "Ready to send. One of a kind.", commission: "Made for you, in your size and glaze.", sold: "This piece has sold. A new one can be made to commission.", archive: "Kept by the studio." };
+  const note = { available: "Ready to send. One of a kind.", commission: "Made for you, in your size and glaze.", sold: "A new one can be made to commission.", archive: "Kept by the studio." };
   const buttons = !p || p.status === "archive" ? ask("About", "Ask about this piece")
     : p.status === "available" ? `<button type="button" class="btn" data-add ${inBasket(w) ? "disabled" : ""}>${inBasket(w) ? "In your basket" : "Add to basket"}</button> ${ask("About", "Ask a question")}`
     : ask("Commission enquiry", "Ask about a commission");
