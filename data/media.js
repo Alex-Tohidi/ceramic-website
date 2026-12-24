@@ -889,7 +889,6 @@ export const WORKS_COLLECTIONS = [
         "title": "Handmade green ribbed vase",
         "caption": "Coil upon coil, this stoneware vase was built slowly by hand until it stood 125 cm tall and weighed about 35 kilos. Copper oxide, copper carbonate and manganese melted over its ribs in the kiln, and left them in many colours. It has since been sold, and lives happily in its new home.",
         "alt": "Handmade green ribbed vase: Coil upon coil, this stoneware vase was built slowly by hand until it stood 125 cm tall and weighed about 35 kilos. Copper oxide, copper carbonate and manganese melted over its ribs in the kiln, and left them in many colours. It has since been sold, and lives happily in its new home.",
-        "check": true,
         "id": "green-ribbed-vase",
         "price": "sold",
         "more": [
