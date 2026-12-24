@@ -889,6 +889,22 @@ export const WORKS_COLLECTIONS = [
         "caption": "",
         "alt": "Cactus pots",
         "id": "20240524-230036"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20251009_133451.jpg",
+        "title": "Terracotta bottles",
+        "caption": "",
+        "alt": "Terracotta bottles",
+        "id": "20251009-133451"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20251009_142357.jpg",
+        "title": "Turquoise lidded jar",
+        "caption": "",
+        "alt": "Turquoise lidded jar",
+        "id": "20251009-142357"
       }
     ],
     "cover": "media/works/handmade-ceramics/icosahedron.jpg"
