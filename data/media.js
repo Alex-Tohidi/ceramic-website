@@ -609,15 +609,8 @@ export const WORKS_COLLECTIONS = [
         "title": "Fibonacci vessels",
         "caption": "Stoneware, 3D printed and glazed. From my PhD: each segment follows the Fibonacci sequence, 1, 1, 2, 3, 5.",
         "alt": "Fibonacci vessels: Stoneware, 3D printed and glazed. From my PhD: each segment follows the Fibonacci sequence, 1, 1, 2, 3, 5.",
-        "id": "20240626-102334"
-      },
-      {
-        "kind": "photo",
-        "image": "media/works/one-of-a-kind/IMG_20240505_155221_791.jpg",
-        "title": "Lit star vessel",
-        "caption": "",
-        "alt": "Lit star vessel",
-        "id": "img-20240505-155221-791"
+        "id": "20240626-102334",
+        "price": "$8000"
       },
       {
         "kind": "photo",
@@ -639,14 +632,6 @@ export const WORKS_COLLECTIONS = [
       "The tallest grew from the Fibonacci sequence: segments in the proportions 1, 1, 2, 3, 5, stacked up to 120 cm, as tall as the kiln allowed."
     ],
     "items": [
-      {
-        "kind": "photo",
-        "image": "media/works/3d-printed/fibonacci-glazed.jpg",
-        "title": "Fibonacci vessels",
-        "caption": "Stoneware, 3D printed, glazed. Each segment follows the Fibonacci sequence: 1, 1, 2, 3, 5.",
-        "alt": "Fibonacci vessels: Stoneware, 3D printed, glazed. Each segment follows the Fibonacci sequence: 1, 1, 2, 3, 5.",
-        "id": "fibonacci-glazed"
-      },
       {
         "kind": "photo",
         "image": "media/works/3d-printed/tall-pots-blue-chun.jpg",
@@ -728,7 +713,7 @@ export const WORKS_COLLECTIONS = [
         "id": "pyramids"
       }
     ],
-    "cover": "media/works/3d-printed/fibonacci-glazed.jpg"
+    "cover": "media/works/3d-printed/tall-pots-blue-chun.jpg"
   },
   {
     "id": "handmade-ceramics",
@@ -969,8 +954,8 @@ export const WORKS_COLLECTIONS = [
         "kind": "photo",
         "image": "media/works/archive/woven-vessels.jpg",
         "title": "Woven vessels",
-        "caption": "Four vessels of earthenware clay, the tallest standing 1.1 metres. Each has two walls, one inside the other, and threads of clay cross between them like the weave of a basket. At the rim the weave lies open, a lattice you can look down into; below it run the hidden channels where air moves, so the clay seems to breathe. A printer drew every line, with a basket maker's patience. They are sold now, and breathe in new homes.",
-        "alt": "Woven vessels: Four vessels of earthenware clay, the tallest standing 1.1 metres. Each has two walls, one inside the other, and threads of clay cross between them like the weave of a basket. At the rim the weave lies open, a lattice you can look down into; below it run the hidden channels where air moves, so the clay seems to breathe. A printer drew every line, with a basket maker's patience. They are sold now, and breathe in new homes.",
+        "caption": "Four vessels of earthenware clay, the tallest standing 80 cm. Each has two walls, one inside the other, and threads of clay cross between them like the weave of a basket. At the rim the weave lies open, a lattice you can look down into; below it run the hidden channels where air moves, so the clay seems to breathe. A printer drew every line, with a basket maker's patience. They are sold now, and breathe in new homes.",
+        "alt": "Woven vessels: Four vessels of earthenware clay, the tallest standing 80 cm. Each has two walls, one inside the other, and threads of clay cross between them like the weave of a basket. At the rim the weave lies open, a lattice you can look down into; below it run the hidden channels where air moves, so the clay seems to breathe. A printer drew every line, with a basket maker's patience. They are sold now, and breathe in new homes.",
         "check": true,
         "id": "woven-vessels",
         "price": "sold",
@@ -992,7 +977,8 @@ export const WORKS_COLLECTIONS = [
         "price": "sold",
         "more": [
           "media/works/archive/fibonacci-vases-2.jpg",
-          "media/works/archive/fibonacci-vases-3.jpg"
+          "media/works/archive/fibonacci-vases-3.jpg",
+          "media/works/archive/fibonacci-vases-4.jpg"
         ]
       },
       {
@@ -1020,7 +1006,9 @@ export const WORKS_COLLECTIONS = [
         "price": "sold",
         "more": [
           "media/works/archive/red-woven-vase-2.jpg",
-          "media/works/archive/red-woven-vase-3.jpg"
+          "media/works/archive/red-woven-vase-3.jpg",
+          "media/works/archive/red-woven-vase-4.jpg",
+          "media/works/archive/red-woven-vase-5.mp4"
         ]
       },
       {
