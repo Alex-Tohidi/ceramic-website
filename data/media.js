@@ -870,9 +870,12 @@ export const WORKS_COLLECTIONS = [
         "kind": "photo",
         "image": "media/works/archive/green-ribbed-vase.jpg",
         "title": "Green ribbed vase",
-        "caption": "",
-        "alt": "Green ribbed vase",
-        "id": "green-ribbed-vase"
+        "caption": "Handmade vase, 120 cm tall. This object was coiled and built manually. Heavy object, weighs about 35 kilos. Lots of coiling, lots of various glaze colours.",
+        "alt": "Green ribbed vase: Handmade vase, 120 cm tall. This object was coiled and built manually. Heavy object, weighs about 35 kilos. Lots of coiling, lots of various glaze colours.",
+        "id": "green-ribbed-vase",
+        "more": [
+          "media/works/archive/green-ribbed-vase-2.jpg"
+        ]
       }
     ],
     "cover": "media/works/archive/green-ribbed-vase.jpg"
