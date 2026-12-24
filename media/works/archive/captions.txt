@@ -1,4 +1,4 @@
 # One line per file, in the order to show them: file name | title | caption | price
 # Price: $480 (ready to buy), from $1200 (made to commission), sold, not for sale, or leave it out.
 # More photos of one piece: the same file name with -2, -3 on the end (vase.jpg, vase-2.jpg).
-green-ribbed-vase.jpg | Green ribbed vase | Handmade vase, 120 cm tall. This object was coiled and built manually. Heavy object, weighs about 35 kilos. Lots of coiling, lots of various glaze colours. |
+green-ribbed-vase.jpg | Handmade green ribbed vase | Stoneware, copper glaze, 125 cm tall. This object was coiled and built manually. Heavy object, weighs about 35 kilos. Lots of coiling, lots of various glaze colours. | Sold for $4000

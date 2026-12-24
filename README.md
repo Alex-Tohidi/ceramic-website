@@ -83,6 +83,7 @@ In a Works collection, two more things:
   | `from $1200` | "From $1,200", made to commission, with an Ask about a commission button |
   | `commission` | "Made to commission" |
   | `sold` | "Sold" |
+  | `sold for $4000` | "Sold for $4,000" |
   | `not for sale` | "Not for sale" |
   | nothing | no price line, and an Ask about this piece button |
 

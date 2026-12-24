@@ -14,9 +14,10 @@ test("'from' or 'commission' is made to commission", () => {
   assert.deepEqual(parsePrice("commission"), { status: "commission", amount: null, label: "Made to commission" });
 });
 
-test("sold and not for sale carry no amount", () => {
+test("sold shows its price only when it says \"sold for\"", () => {
   assert.equal(parsePrice("Sold").status, "sold");
   assert.equal(parsePrice("sold $300").amount, null);
+  assert.deepEqual(parsePrice("Sold for $4000$"), { status: "sold", amount: 4000, label: "Sold for $4,000" });
   assert.equal(parsePrice("not for sale").label, "Not for sale");
   assert.equal(parsePrice("archive").status, "archive");
 });
