@@ -648,14 +648,6 @@ export const WORKS_COLLECTIONS = [
     "items": [
       {
         "kind": "photo",
-        "image": "media/works/3d-printed/tall-object-70cm.jpg",
-        "title": "Tall object, 70 cm",
-        "caption": "Stoneware in gradients of blue, gas kiln. Printed in two sections and joined.",
-        "alt": "Tall object, 70 cm: Stoneware in gradients of blue, gas kiln. Printed in two sections and joined.",
-        "id": "tall-object-70cm"
-      },
-      {
-        "kind": "photo",
         "image": "media/works/3d-printed/second-iteration.jpg",
         "title": "Second design iteration",
         "caption": "Stoneware, magnesium and blue copper glazes, gas kiln. Printed in four sections and joined.",
@@ -695,7 +687,7 @@ export const WORKS_COLLECTIONS = [
         "id": "pyramids"
       }
     ],
-    "cover": "media/works/3d-printed/tall-object-70cm.jpg"
+    "cover": "media/works/3d-printed/second-iteration.jpg"
   },
   {
     "id": "handmade-ceramics",
@@ -1006,6 +998,15 @@ export const WORKS_COLLECTIONS = [
           "media/works/archive/ocean-to-sky-vase-3.jpg",
           "media/works/archive/ocean-to-sky-vase-4.mp4"
         ]
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/archive/tall-object-70cm.jpg",
+        "title": "Tall object, 70 cm",
+        "caption": "Stoneware in gradients of blue, gas kiln. Printed in two sections and joined.",
+        "alt": "Tall object, 70 cm: Stoneware in gradients of blue, gas kiln. Printed in two sections and joined.",
+        "id": "tall-object-70cm",
+        "price": "sold"
       }
     ],
     "cover": "media/works/archive/green-ribbed-vase.jpg"
