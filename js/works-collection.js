@@ -15,11 +15,21 @@ const list = WORKS_COLLECTIONS.filter((c) => c.items.length);
 const id = new URLSearchParams(location.search).get("c");
 const c = list.find((x) => x.id === id);
 
-// the photos and clips of one piece, its first one leading
+// the photos and clips of one piece, its first one leading; a clip's still has
+// the clip's own name, as .jpg
+const CLIP = /\.(mp4|webm)$/i;
 const slides = (w) => [
   w.kind === "clip" ? { clip: w.clip, poster: w.poster } : { image: w.image },
-  ...(w.more ?? []).map((p) => (/\.(mp4|webm)$/i.test(p) ? { clip: p } : { image: p })),
+  ...(w.more ?? []).map((p) => (CLIP.test(p) ? { clip: p, poster: p.replace(CLIP, ".jpg") } : { image: p })),
 ];
+// "2 photos + clip", or nothing for a piece with one photo
+const badge = (w) => {
+  const all = slides(w);
+  const clips = all.filter((s) => s.clip).length;
+  const photos = all.length - clips;
+  if (all.length < 2) return clips ? "Clip" : "";
+  return [photos && `${photos} photo${photos > 1 ? "s" : ""}`, clips && (clips > 1 ? `${clips} clips` : "clip")].filter(Boolean).join(" + ");
+};
 const thumbOf = (w) => w.image ?? w.poster ?? "";
 const priceLine = (p) => (p ? `<span class="piece-price"><span class="dot ${p.status}" aria-hidden="true"></span>${esc(p.label)}</span>` : "");
 
@@ -39,7 +49,7 @@ if (!c) {
     <div class="pieces">${c.items.map((w, i) => `
       <button type="button" class="piece" data-piece="${i}" aria-haspopup="dialog">
         <span class="piece-pic">${thumbOf(w) ? `<img src="${esc(thumbOf(w))}" alt="${esc(w.alt ?? w.title)}" loading="lazy" />` : ""}
-          ${(w.more?.length ?? 0) > 0 ? `<span class="badge">${w.more.length + 1} photos</span>` : w.kind === "clip" ? `<span class="badge">Clip</span>` : ""}</span>
+          ${badge(w) ? `<span class="badge">${badge(w)}</span>` : ""}</span>
         <span class="piece-name">${esc(w.title)}</span>
         ${priceLine(parsePrice(w.price))}
       </button>`).join("")}</div>
@@ -95,7 +105,7 @@ function open(n) {
   const all = slides(w);
   card.classList.toggle("one", all.length < 2);
   card.querySelector(".pc-thumbs").innerHTML = all.length < 2 ? "" : all.map((s, i) =>
-    `<button type="button" data-shot="${i}" aria-label="Photo ${i + 1} of ${all.length}"><img src="${esc(s.image ?? s.poster ?? "")}" alt="" /></button>`).join("");
+    `<button type="button" data-shot="${i}" aria-label="${s.clip ? "Clip" : "Photo"}, ${i + 1} of ${all.length}"><img src="${esc(s.image ?? s.poster ?? "")}" alt="" /></button>`).join("");
   text(w);
   show(0);
   if (!card.open) card.showModal();

@@ -893,7 +893,8 @@ export const WORKS_COLLECTIONS = [
         "id": "green-ribbed-vase",
         "price": "sold",
         "more": [
-          "media/works/archive/green-ribbed-vase-2.jpg"
+          "media/works/archive/green-ribbed-vase-2.jpg",
+          "media/works/archive/green-ribbed-vase-4.mp4"
         ]
       },
       {
