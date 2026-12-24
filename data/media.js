@@ -1017,7 +1017,6 @@ export const WORKS_COLLECTIONS = [
         "title": "Ocean to sky vase",
         "caption": "This porcelain vase stands 1.1 metres tall. Its layers are woven together, thread over thread, and the weave leaves vertical channels running through the wall. The glaze climbs the way nature does: green at the base for the Australian bush, then blue for the ocean, brown for the mountains, white for the snow, and blue and yellow at the top for the sky and the sun. A magnificent piece, and quite a challenge to make, it now has a beautiful home.",
         "alt": "Ocean to sky vase: This porcelain vase stands 1.1 metres tall. Its layers are woven together, thread over thread, and the weave leaves vertical channels running through the wall. The glaze climbs the way nature does: green at the base for the Australian bush, then blue for the ocean, brown for the mountains, white for the snow, and blue and yellow at the top for the sky and the sun. A magnificent piece, and quite a challenge to make, it now has a beautiful home.",
-        "check": true,
         "id": "ocean-to-sky-vase",
         "price": "sold",
         "more": [
