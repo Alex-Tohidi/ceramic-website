@@ -22,7 +22,7 @@ export const PRODUCTS = [
     id: "mugs",
     name: "Mugs",
     href: "products/mugs.html",
-    tagline: "A printed clay mug whose wall follows a sine wave. Set the width, height, wave and multiplier, then the clay and glaze.",
+    tagline: "A printed clay mug whose size, wall and design follow your instructions.",
   },
   {
     id: "candle-holder",
