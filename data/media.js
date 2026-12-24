@@ -905,7 +905,9 @@ export const WORKS_COLLECTIONS = [
     "id": "archive",
     "title": "Archive",
     "subtitle": "",
-    "paragraphs": [],
+    "paragraphs": [
+      "Many pieces have been sold over the years. What follows is only a handful, a small selection of the work that has found a home so far."
+    ],
     "items": [
       {
         "kind": "photo",
