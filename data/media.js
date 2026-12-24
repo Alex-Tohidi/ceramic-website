@@ -919,6 +919,18 @@ export const WORKS_COLLECTIONS = [
         "more": [
           "media/works/archive/porcelain-vase-2.jpg"
         ]
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/archive/abstract-vase.jpg",
+        "title": "Abstract vase",
+        "caption": "Stoneware abstract vase, glazed with cobalt and manganese. It lives happily in its new home.",
+        "alt": "Abstract vase: Stoneware abstract vase, glazed with cobalt and manganese. It lives happily in its new home.",
+        "id": "abstract-vase",
+        "price": "sold",
+        "more": [
+          "media/works/archive/abstract-vase-2.jpg"
+        ]
       }
     ],
     "cover": "media/works/archive/green-ribbed-vase.jpg"

@@ -3,3 +3,4 @@
 # More photos of one piece: the same file name with -2, -3 on the end (vase.jpg, vase-2.jpg).
 green-ribbed-vase.jpg | Handmade green ribbed vase | Coil upon coil, this stoneware vase was built slowly by hand until it stood 125 cm tall and weighed about 35 kilos. Copper oxide, copper carbonate and manganese melted over its ribs in the kiln, and left them in many colours. It has since been sold, and lives happily in its new home. | sold
 porcelain-vase.jpg | Porcelain vase | A 3D printed porcelain vase, glazed with manganese oxide. It lives happily in its new home. | sold
+abstract-vase.jpg | Abstract vase | Stoneware abstract vase, glazed with cobalt and manganese. It lives happily in its new home. | sold
