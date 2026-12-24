@@ -931,6 +931,20 @@ export const WORKS_COLLECTIONS = [
         "more": [
           "media/works/archive/abstract-vase-2.jpg"
         ]
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/archive/stoneware-vase.jpg",
+        "title": "Stoneware vase",
+        "caption": "A stoneware vase, glazed and given to the flames of the gas kiln. The fire has long gone quiet, and the vase now lives happily in its home.",
+        "alt": "Stoneware vase: A stoneware vase, glazed and given to the flames of the gas kiln. The fire has long gone quiet, and the vase now lives happily in its home.",
+        "check": true,
+        "id": "stoneware-vase",
+        "price": "sold",
+        "more": [
+          "media/works/archive/stoneware-vase-2.jpg",
+          "media/works/archive/stoneware-vase-3.mp4"
+        ]
       }
     ],
     "cover": "media/works/archive/green-ribbed-vase.jpg"
