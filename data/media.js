@@ -896,7 +896,9 @@ export const WORKS_COLLECTIONS = [
           "media/works/archive/green-ribbed-vase-2.jpg",
           "media/works/archive/green-ribbed-vase-3.jpg",
           "media/works/archive/green-ribbed-vase-4.mp4",
-          "media/works/archive/green-ribbed-vase-5.jpg"
+          "media/works/archive/green-ribbed-vase-5.jpg",
+          "media/works/archive/green-ribbed-vase-6.jpg",
+          "media/works/archive/green-ribbed-vase-7.mp4"
         ]
       },
       {
