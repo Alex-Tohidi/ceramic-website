@@ -658,14 +658,6 @@ export const WORKS_COLLECTIONS = [
       },
       {
         "kind": "photo",
-        "image": "media/works/3d-printed/green-vessel.jpg",
-        "title": "Green vessel",
-        "caption": "Stoneware, copper oxide glaze, electric kiln. The runny, semi-transparent glaze fills the printed grooves, so the layers show but the surface feels smooth.",
-        "alt": "Green vessel: Stoneware, copper oxide glaze, electric kiln. The runny, semi-transparent glaze fills the printed grooves, so the layers show but the surface feels smooth.",
-        "id": "green-vessel"
-      },
-      {
-        "kind": "photo",
         "image": "media/works/3d-printed/magnesium-pot.jpg",
         "title": "Pot",
         "caption": "Stoneware, magnesium glaze, gas kiln. The glaze picks out the precise geometry and printed grooves, giving it a mechanical look.",
