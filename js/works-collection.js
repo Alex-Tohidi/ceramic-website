@@ -39,7 +39,7 @@ if (!c) {
   document.title = `${c.title} · Works · A.T. 3D Earth`;
   main.innerHTML = `
     <p class="crumb"><a href="works.html">← Works</a></p>
-    <header class="collection-top">
+    <header class="collection-top" data-collection="${esc(c.id)}">
       <div>
         <h1>${esc(c.title)}</h1>
         ${c.subtitle ? `<p class="arch-sub">${esc(c.subtitle)}</p>` : ""}

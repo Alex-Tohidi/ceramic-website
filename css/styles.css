@@ -750,6 +750,8 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
 .crumb a { color: var(--muted); text-decoration: none; background: var(--bg); }
 .crumb a:hover { color: var(--ink); }
 .collection-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 48px; align-items: start; margin-bottom: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+/* The Archive's introduction sits under its title, not beside it. */
+.collection-top[data-collection="archive"] { grid-template-columns: 1fr; gap: 14px; }
 .collection-top h1 { line-height: 1.05; }
 .collection-text { color: var(--muted); font-size: 15.5px; max-width: 60ch; }
 .collection-text p { margin: 0 0 12px; background: var(--bg); }
