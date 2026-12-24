@@ -1022,6 +1022,21 @@ export const WORKS_COLLECTIONS = [
           "media/works/archive/red-woven-vase-2.jpg",
           "media/works/archive/red-woven-vase-3.jpg"
         ]
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/archive/ocean-to-sky-vase.jpg",
+        "title": "Ocean to sky vase",
+        "caption": "This porcelain vase stands 1.1 metres tall. Its layers are woven together, thread over thread, and the weave leaves vertical channels running through the wall. The glaze climbs the way nature does: blue at the foot for the ocean, brown for the mountains, white for the snow, and blue again at the top for the sky. A magnificent piece, and quite a challenge to make, it now has a beautiful home.",
+        "alt": "Ocean to sky vase: This porcelain vase stands 1.1 metres tall. Its layers are woven together, thread over thread, and the weave leaves vertical channels running through the wall. The glaze climbs the way nature does: blue at the foot for the ocean, brown for the mountains, white for the snow, and blue again at the top for the sky. A magnificent piece, and quite a challenge to make, it now has a beautiful home.",
+        "check": true,
+        "id": "ocean-to-sky-vase",
+        "price": "sold",
+        "more": [
+          "media/works/archive/ocean-to-sky-vase-2.jpg",
+          "media/works/archive/ocean-to-sky-vase-3.jpg",
+          "media/works/archive/ocean-to-sky-vase-4.mp4"
+        ]
       }
     ],
     "cover": "media/works/archive/green-ribbed-vase.jpg"
