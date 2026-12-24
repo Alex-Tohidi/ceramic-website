@@ -28,7 +28,7 @@ export const PRODUCTS = [
     id: "candle-holder",
     name: "Candle holder",
     href: "products/candle-holder.html",
-    tagline: "Casts a beautiful light at night and keeps tea, coffee and food warm while you serve. Choose the pattern, size, wall shape, clay and glaze.",
+    tagline: "Casts a beautiful light at night and keeps tea, coffee and food warm while you serve.",
     // the home page card picture (the product page keeps its own order)
     cover: "media/products/candle-holder/lit-flower.jpg",
     coverAlt: "Candle holder lit from inside, glowing through the flower pattern",
@@ -37,7 +37,7 @@ export const PRODUCTS = [
     id: "wall-pieces",
     name: "Wall pieces",
     href: "products/wall-pieces.html",
-    tagline: "Openwork discs printed in clay and glazed by hand, made to hang on the wall. Choose the pattern, diameter, height, clay and glaze.",
+    tagline: "Openwork discs printed in clay and glazed by hand, made to hang on the wall.",
     cover: "media/products/wall-pieces/alter-8-cover.jpg",
     coverAlt: "Alter 8, a green openwork wall hanger in front of its pattern drawn in light",
   },
@@ -45,13 +45,13 @@ export const PRODUCTS = [
     id: "pendant-light-muqarnas",
     name: "Pendant light Muqarnas",
     href: "products/pendant-light-muqarnas.html",
-    tagline: "A stepped Muqarnas shade, printed in porcelain or terracotta. Choose the profile, pattern, size, clay and glaze.",
+    tagline: "A shade drawn from muqarnas, the stepped, honeycomb-like vaults that crown domes and doorways.",
   },
   {
     id: "babel-in-bloom",
     name: "Babel in Bloom",
     href: "products/babel-in-bloom.html",
-    tagline: "A porcelain tower of stepped levels cut with arched openings, glazed like snow on a mountain. Choose the frequency, diameter, height, glaze and light.",
+    tagline: "A decorative ceramic light tower, lit from within, its stepped levels cut with arched openings and glazed like snow on a mountain.",
   },
   {
     id: "woven-vessel",
