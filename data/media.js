@@ -613,14 +613,6 @@ export const WORKS_COLLECTIONS = [
       },
       {
         "kind": "photo",
-        "image": "media/works/one-of-a-kind/20240606_162433.jpg",
-        "title": "Glazed bowl",
-        "caption": "",
-        "alt": "Glazed bowl",
-        "id": "20240606-162433"
-      },
-      {
-        "kind": "photo",
         "image": "media/works/one-of-a-kind/IMG_20240505_155221_791.jpg",
         "title": "Lit star vessel",
         "caption": "",
