@@ -3,10 +3,13 @@
 //
 //   media/products/<product id>/   photos and clips under that product's
 //                                  configurator (ids are in data/products.js)
-//   media/works/                   the Works page (one-of-a-kind pieces)
-//   media/works/<collection>/      a collection on the Works page: its photos,
-//                                  and about.txt as for architecture below;
-//                                  media/works/order.txt sets their order
+//   media/works/<collection>/      a collection on the Works page (One of a
+//                                  kind, 3D printed, Handmade ceramics,
+//                                  Archive): its pieces, and about.txt as for
+//                                  architecture below; media/works/order.txt
+//                                  sets their order. Here captions.txt takes a
+//                                  fourth part, the price, and a piece can
+//                                  have more photos (see below).
 //   media/architecture/<project>/  one Architecture project each: its photos
 //                                  and clips, and about.txt (first line the
 //                                  name, second line a subtitle, then the
@@ -26,6 +29,15 @@
 //     file name | title | caption (a caption starting with "?" shows in red,
 //     to be checked). Files not listed come after, by name,
 //     titled from their file name ("glaze-tests.jpg" -> "Glaze tests").
+//
+// Works collections only:
+//   - price, a fourth part of the captions.txt line:
+//         green-vase.jpg | Green ribbed vase | Stoneware, copper glaze | $480
+//     "$480" ready to buy, "from $1200" made to commission, "sold",
+//     "not for sale", or nothing (js/works-price.js reads it)
+//   - more photos of one piece: the same file name with -2, -3 ... on the
+//     end ("green-vase-2.jpg", "green-vase-3.jpg"). They show inside the
+//     piece's card, not as pieces of their own.
 //
 // Run: node tools/build-media.mjs   (GitHub runs it for you on every push
 // that changes media/, see .github/workflows/media.yml)
@@ -50,10 +62,19 @@ function readCaptions(dir) {
   if (!existsSync(f)) return [];
   return readFileSync(f, "utf8").split(/\r?\n/)
     .map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
-    .map((l) => { const [file, title, caption] = l.split("|").map((x) => (x ?? "").trim()); return { file, title, caption }; });
+    .map((l) => { const [file, title, caption, price] = l.split("|").map((x) => (x ?? "").trim()); return { file, title, caption, price: price ?? "" }; });
 }
 
-function scan(rel) {
+// "green-vase-2.jpg" is another photo of "green-vase.jpg" (or .mp4 ...), when
+// that first file is in the same folder: [first file, number], else null.
+function extraOf(f, files) {
+  const m = basename(f, extname(f)).match(/^(.+?)[\s_-]+(\d{1,2})$/);
+  if (!m || +m[2] < 2) return null;
+  const first = files.find((x) => x !== f && basename(x, extname(x)) === m[1] && (PHOTO.has(extname(x).toLowerCase()) || CLIP.has(extname(x).toLowerCase())));
+  return first ? [first, +m[2]] : null;
+}
+
+function scan(rel, { pieces = false } = {}) {
   const dir = join(ROOT, rel);
   if (!existsSync(dir) || !statSync(dir).isDirectory()) return { items: [], cover: null };
   const files = readdirSync(dir).filter((f) => !f.startsWith("."));
@@ -61,10 +82,20 @@ function scan(rel) {
   const clips = files.filter((f) => CLIP.has(extname(f).toLowerCase()));
   // stills that belong to a clip are not shown as photos of their own
   const stills = new Set(clips.map((c) => [".jpg", ".jpeg", ".png", ".webp"].map((e) => basename(c, extname(c)) + e).find((s) => has.has(s))).filter(Boolean));
-  const shown = files.filter((f) => {
+  const media = files.filter((f) => {
     const e = extname(f).toLowerCase();
     return CLIP.has(e) || (PHOTO.has(e) && !stills.has(f));
   });
+  // works collections: a piece's further photos ride with its first one
+  const more = new Map();
+  if (pieces) {
+    for (const f of media) {
+      const x = extraOf(f, media);
+      if (x) more.set(x[0], [...(more.get(x[0]) ?? []), { f, n: x[1] }]);
+    }
+  }
+  const extras = new Set([...more.values()].flat().map((x) => x.f));
+  const shown = media.filter((f) => !extras.has(f));
   const caps = readCaptions(dir);
   const listed = caps.map((c) => c.file).filter((f) => shown.includes(f));
   // the cover leads, unless captions.txt places it elsewhere
@@ -81,6 +112,12 @@ function scan(rel) {
     const check = (c.caption || "").startsWith("?");
     const caption = (c.caption || "").replace(/^\?\s*/, "");
     const item = { title, caption, alt: caption ? `${title}: ${caption}` : title, ...(check ? { check: true } : {}) };
+    if (pieces) {
+      item.id = basename(f, extname(f)).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (c.price) item.price = c.price;
+      const rest = (more.get(f) ?? []).sort((a, b) => a.n - b.n).map((x) => `${rel}/${x.f}`);
+      if (rest.length) item.more = rest;
+    }
     if (CLIP.has(extname(f).toLowerCase())) {
       const still = [...stills].find((s) => basename(s, extname(s)) === basename(f, extname(f)));
       return { kind: "clip", clip: path, ...(still ? { poster: `${rel}/${still}` } : {}), ...item };
@@ -101,12 +138,13 @@ if (existsSync(pdir)) {
 const works = scan("media/works").items;
 
 // Works collections: media/works/<collection>/ each, with about.txt like an
-// architecture project (shown under the main grid on the Works page)
+// architecture project. Each is a cover on the Works page and opens as
+// works-collection.html?c=<folder>.
 const worksCollections = [];
 const wdir = join(ROOT, "media/works");
 if (existsSync(wdir)) {
   for (const id of readdirSync(wdir).filter((d) => statSync(join(wdir, d)).isDirectory()).sort()) {
-    const m = scan(`media/works/${id}`);
+    const m = scan(`media/works/${id}`, { pieces: true });
     worksCollections.push({ id, ...readAbout(join(wdir, id), id), items: m.items, cover: m.cover });
   }
   // media/works/order.txt (optional): collection folder names, one a line

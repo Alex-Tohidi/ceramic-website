@@ -1,4 +1,7 @@
-# One line per file, in the order to show them: file name | title | caption
+# One line per file, in the order to show them: file name | title | caption | price
+# Price: $480 (ready to buy), from $1200 (made to commission), sold, not for sale, or leave it out.
+# More photos of one piece: the same file name with -2, -3 on the end (vase.jpg, vase-2.jpg).
+
 icosahedron.jpg | Icosahedron and bowls | Earthenware, clear glaze with copper and magnesium oxide, mid-fire. The icosahedron began as one 3D-printed triangle; a plaster mould was made from it and twenty cast faces were joined. The bowls are thrown, and quite large.
 green-vessels.jpg | Green vessels | Wheel-thrown stoneware, green and Shino glazes, gas fired.
 vase-roses-reflection.jpg | Vase with roses | Hand thrown stoneware on the wheel, green glaze. Roses, reflection.

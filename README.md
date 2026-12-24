@@ -12,9 +12,12 @@ The studio site has two halves:
   (`products/frequency-flower.html`), the Candle holder
   (`products/candle-holder.html`), Wall pieces
   (`products/wall-pieces.html`) and Mugs (`products/mugs.html`). Add a product by adding an entry there.
-- **Works** (`works.html`, `data/works.js`): one-of-a-kind art pieces, made to
-  commission and not sold as products. Slots are placeholders until photographs
-  are added.
+- **Works** (`works.html`, `works-collection.html`): art pieces, kept in
+  collections (One of a Kind, 3D Printed, Handmade Ceramics, Archive). The
+  Works page shows one cover per collection. A collection shows only a photo,
+  a name and a short price line for each piece; choosing a piece opens its
+  card with all its photos, its description, its price and a button to add it
+  to the basket or ask about it.
 
 The home page (`index.html`) opens on a real clip of a lit pendant, then lists
 the products, a few works and the studio. The basket is `basket.html`.
@@ -54,8 +57,7 @@ and the site follows; no code to edit.
 | `media/products/candle-holder/` | The Candle holder page, and its home page card |
 | `media/products/wall-pieces/` | The Wall pieces page, and its home page card |
 | `media/products/mugs/` | Under the Mugs designer, and its home page card |
-| `media/works/` | The Works page (one-of-a-kind pieces), first four on the home page |
-| `media/works/<collection>/` | A collection under the pieces on the Works page (3D printed vessels, Handmade ceramics): its photos, and `about.txt` like an architecture project. `media/works/order.txt` sets their order |
+| `media/works/<collection>/` | One collection on the Works page each (`one-of-a-kind`, `3d-printed`, `handmade-ceramics`, `archive`): its pieces, and `about.txt` like an architecture project (line 1 is the collection's name). `media/works/order.txt` sets their order. A collection with no photos yet is not shown. The first four pieces of the first collection are on the home page. To move a piece to another collection, move its file and its `captions.txt` line. |
 | `media/architecture/<project>/` | One project on the Architecture page each: its photos and clips, and `about.txt` (first line the name, second line a subtitle, then the text, with a blank line between paragraphs) |
 | `media/home/cover.mp4` | The video at the top of the home page (keep this name) |
 | `media/architecture/order.txt` | The order of the Architecture projects, one folder name per line; a line `## Name` starts a group (now "Building in earth" and "Computation"). Folders not listed go at the end of the first group. |
@@ -69,6 +71,25 @@ In each product or works folder:
   (`glaze-tests.jpg` shows as "Glaze tests").
 - A caption starting with `?` shows in **red** on the site: Claude wrote it, not you.
   Check the words, then delete the `?` and the caption turns grey like the rest.
+
+In a Works collection, two more things:
+
+- **Price**: a fourth part on the piece's `captions.txt` line,
+  `file name | title | description | price`:
+
+  | You write | The site shows |
+  | --- | --- |
+  | `$480` | "$480", ready to buy, with an Add to basket button (it can go in the basket once) |
+  | `from $1200` | "From $1,200", made to commission, with an Ask about a commission button |
+  | `commission` | "Made to commission" |
+  | `sold` | "Sold" |
+  | `not for sale` | "Not for sale" |
+  | nothing | no price line, and an Ask about this piece button |
+
+- **More photos of one piece**: give them the same file name with `-2`, `-3`
+  and so on at the end (`green-vase.jpg`, `green-vase-2.jpg`,
+  `green-vase-3.jpg`). They show inside the piece's card, not as separate
+  pieces. Only the first file needs a line in `captions.txt`.
 
 **On GitHub, in the browser:** open the folder, then *Add file → Upload files*
 (or click a file, then the bin icon to delete it), and *Commit changes*. A
@@ -115,7 +136,7 @@ It can be hosted as-is on GitHub Pages, Netlify, Cloudflare Pages or any web hos
 | --- | --- |
 | `media/` | Photos and clips (see "Changing photos and clips"). `data/media.js` is made from it. |
 | `data/about.js` | The words on the About page (`about.html`): introduction, practice, work history, education, teaching, talks, publications and links. |
-| `data/works.js` | Placeholders for the Works page until `media/works/` has files, and YouTube/Vimeo films. |
+| `data/works.js` | Every Works piece in one list for the home page (made from `media/works/`), and YouTube/Vimeo films. |
 | `data/profiles.js` | The profiles. One entry per profile; add, remove or disable profiles here. |
 | `js/config.js` | Frequency and size limits, clays, glazes, every price input, site copy, the order email (order requests go to `ORDER_EMAIL`). |
 | `js/geometry.js` | The pendant generator (pattern rings, mapping onto the profile, stepped cells, top collar). |

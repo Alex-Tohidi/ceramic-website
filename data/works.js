@@ -1,9 +1,9 @@
-import { WORKS_MEDIA } from "./media.js";
+import { WORKS_MEDIA, WORKS_COLLECTIONS } from "./media.js";
 
-// The Works page: one-of-a-kind art pieces, made to commission and not sold
-// as products (products and their photographs are in data/products.js).
-// One entry per piece, newest first. The home page shows the
-// first four. Paths are relative to the site root (put files in media/works/).
+// Works: art pieces, kept in collections (media/works/<collection>/, see the
+// README). The Works page shows the collections (js/works-page.js) and each
+// opens on its own page (js/works-collection.js). WORKS below is every piece
+// in one list, in collection order: the home page shows the first four. Paths are relative to the site root (put files in media/works/).
 //
 // Photos and clips: put the files in media/works/ (see the README,
 // "Changing photos"); they replace the placeholders below automatically.
@@ -40,4 +40,6 @@ const PLACEHOLDERS = [
 // YouTube / Vimeo films, added by hand: { kind: "video", video: "https://youtu.be/...", title, year }
 const EXTRA_WORKS = [];
 
-export const WORKS = WORKS_MEDIA.length || EXTRA_WORKS.length ? [...WORKS_MEDIA, ...EXTRA_WORKS] : PLACEHOLDERS;
+const PIECES = [...WORKS_MEDIA, ...WORKS_COLLECTIONS.flatMap((c) => c.items)];
+
+export const WORKS = PIECES.length || EXTRA_WORKS.length ? [...PIECES, ...EXTRA_WORKS] : PLACEHOLDERS;

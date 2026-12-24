@@ -1,4 +1,4 @@
-3D Printed Vessels
+3D Printed
 From my PhD: printing, firing and glazing
 
 Many vessels were printed during my research to learn what clay, machine and toolpath can do together. Each one tested something: a steeper curve, a crossing toolpath, more clay laid on a weak corner, a core printed inside to stop a tall form buckling, or sand poured in to hold it up in the kiln.

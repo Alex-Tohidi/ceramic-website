@@ -54,7 +54,8 @@ export const basket = {
       item = { ...item, attachments: pending.meta() };
     }
     const same = items.find((i) => key(i) === key(item));
-    if (same) same.qty += 1;
+    // a one-of-a-kind piece (unique: true) can only be in the basket once
+    if (same) same.qty = same.unique ? 1 : same.qty + 1;
     else items.push({ ...item, id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, qty: 1 });
     write();
   },
@@ -86,7 +87,7 @@ export const basket = {
     const it = items.find((i) => i.id === id);
     if (!it) return;
     if (qty <= 0) items = items.filter((i) => i.id !== id);
-    else it.qty = Math.min(qty, 20);
+    else it.qty = it.unique ? 1 : Math.min(qty, 20);
     write();
     if (qty <= 0) tidy();
   },

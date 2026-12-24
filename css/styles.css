@@ -736,27 +736,97 @@ button.work-media[data-zoom-clip] { cursor: zoom-in; }
 
 /* ---------------------------------------------------- works collections */
 
-.chapters { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; margin: -8px 0 28px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.chapters .label { color: var(--muted); margin-right: 4px; }
-.chapters a { text-decoration: none; font-family: var(--font-display); font-size: 21px; color: var(--ink); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
-.chapters a:hover, .chapters a:focus-visible { border-color: var(--ink); }
-.chapter-no { font-family: var(--font-label); font-size: var(--label-size); letter-spacing: var(--label-track); color: var(--muted); margin-right: 10px; }
-.collection { margin-top: 96px; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
-.collection-head { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 40px; align-items: start; margin-bottom: 32px; }
-.collection-head .chapter-no { font-family: var(--font-display); font-size: 44px; letter-spacing: 0; line-height: 1; color: var(--muted); margin: 0; }
-.collection-head h2 { font-size: calc(30px * var(--display-scale)); margin: 0; line-height: 1.05; }
+/* The Works page: one cover per collection, nothing else. */
+.rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; }
+.room { display: flex; flex-direction: column; text-decoration: none; min-width: 0; }
+.room-pic { display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--viewer-flat); }
+.room-pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease, opacity 0.3s; }
+.room:hover .room-pic img, .room:focus-visible .room-pic img { transform: scale(1.03); opacity: 0.9; }
+.room-name { font-family: var(--font-display); font-weight: var(--display-weight); font-size: calc(22px * var(--display-scale)); line-height: 1.1; padding-top: 14px; background: var(--bg); }
+.room-count { font-size: 12px; color: var(--muted); padding-top: 4px; background: var(--bg); }
+
+/* One collection: a quiet grid. A photo, a name, one short price line. */
+.crumb { margin: 0 0 22px; font-size: 13px; }
+.crumb a { color: var(--muted); text-decoration: none; background: var(--bg); }
+.crumb a:hover { color: var(--ink); }
+.collection-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 48px; align-items: start; margin-bottom: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.collection-top h1 { line-height: 1.05; }
 .collection-text { color: var(--muted); font-size: 15.5px; max-width: 60ch; }
-.collection-text p { margin: 0 0 12px; }
-.collection-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
-.collection-grid .work-media { aspect-ratio: 4 / 5; }
-.lead-wide .work:first-child { grid-column: span 2; }
-.lead-wide .work:first-child .work-media { aspect-ratio: 8 / 5; }
+.collection-text p { margin: 0 0 12px; background: var(--bg); }
+.pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 28px 20px; }
+.piece { display: flex; flex-direction: column; text-align: left; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-width: 0; }
+.piece-pic { position: relative; display: block; aspect-ratio: 4 / 5; background: var(--viewer-flat); overflow: hidden; }
+.piece-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.3s; }
+.piece:hover .piece-pic img { opacity: 0.85; }
+.piece:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+.piece-pic .badge {
+  position: absolute; left: 10px; top: 10px; font: 11px var(--font-label);
+  letter-spacing: var(--label-track); text-transform: uppercase; color: var(--ink);
+  background: rgba(18, 17, 15, 0.6); padding: 3px 7px;
+}
+.piece-name { font-size: 14px; padding-top: 10px; background: var(--bg); }
+.piece-price { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); padding-top: 2px; background: var(--bg); }
+/* the price dot: filled is ready to buy, a ring is made to commission */
+.dot { flex: none; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--ink); display: inline-block; }
+.dot.available { background: var(--ink); }
+.dot.sold, .dot.archive { border-color: var(--muted); }
+.rooms-next { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); }
+.rooms-next a { font-family: var(--font-display); font-size: 21px; text-decoration: none; background: var(--bg); border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+.rooms-next a:hover, .rooms-next a:focus-visible { border-color: var(--ink); }
+
+/* The piece card: the photos on one side, the words, price and button on
+   the other. It comes in from the right; on a phone it fills the screen. */
+.piece-card {
+  width: min(1180px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh;
+  margin: 0 0 0 auto; padding: 0; border: 0; border-left: 1px solid var(--line);
+  background: var(--bg); color: var(--ink);
+}
+.piece-card[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); animation: card-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.piece-card form { display: contents; }
+.piece-card::backdrop { background: rgba(8, 8, 7, 0.72); }
+@keyframes card-in { from { transform: translateX(40px); opacity: 0; } }
+.piece-card .close {
+  position: absolute; right: 10px; top: 10px; z-index: 2; width: 40px; height: 40px; border: 0; cursor: pointer;
+  background: rgba(18, 17, 15, 0.7); color: var(--ink); font-size: 24px; line-height: 1;
+}
+.pc-stage { position: relative; display: flex; flex-direction: column; min-height: 0; background: #0b0a09; }
+.pc-photo { position: relative; flex: 1; min-height: 0; }
+.pc-photo img, .pc-photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.pc-arrow {
+  position: absolute; top: calc(50% - 46px); width: 44px; height: 56px; border: 0; cursor: pointer;
+  background: rgba(18, 17, 15, 0.55); color: var(--ink); font-size: 30px; line-height: 1;
+}
+.pc-arrow.prev { left: 0; }
+.pc-arrow.next { right: 0; }
+.pc-thumbs { display: flex; gap: 6px; padding: 10px; overflow-x: auto; }
+.pc-thumbs button { flex: none; width: 60px; height: 72px; padding: 0; border: 0; background: var(--viewer-flat); cursor: pointer; opacity: 0.5; transition: opacity 0.2s; }
+.pc-thumbs button[aria-current="true"] { opacity: 1; outline: 1px solid var(--ink); outline-offset: -1px; }
+.pc-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.piece-card.one .pc-arrow, .piece-card.one .pc-thumbs { display: none; }
+.pc-text { padding: 64px 32px 28px; overflow-y: auto; display: flex; flex-direction: column; }
+.pc-text h2 { font-size: calc(30px * var(--display-scale)); line-height: 1.05; margin: 10px 0 14px; }
+.pc-words { color: var(--muted); font-size: 15.5px; margin: 0 0 22px; }
+.pc-words.check { color: #ff5a4e; }
+.pc-price { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 30px; line-height: 1; margin: 0 0 6px; }
+.pc-price .dot { width: 9px; height: 9px; }
+.pc-aud { font-family: var(--font-label); font-size: var(--label-size); letter-spacing: var(--label-track); color: var(--muted); }
+.pc-note { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+.pc-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+.pc-buttons .btn[disabled] { opacity: 0.5; cursor: default; }
+.pc-step { display: flex; justify-content: space-between; gap: 12px; margin: auto 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
 @media (max-width: 860px) {
-  .collection-head { grid-template-columns: 1fr; gap: 12px; }
-  .collection-head .chapter-no { font-size: 32px; }
-  .collection { margin-top: 64px; }
-  .lead-wide .work:first-child { grid-column: auto; }
-  .lead-wide .work:first-child .work-media { aspect-ratio: 4 / 5; }
+  .collection-top { grid-template-columns: 1fr; gap: 14px; }
+  .pieces { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .rooms { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .piece-card { border-left: 0; overflow-y: auto; width: 100%; }
+  .piece-card[open] { display: block; }
+  .pc-stage { height: 62dvh; }
+  .pc-text { padding: 22px 16px 28px; overflow: visible; display: block; }
+  .pc-step { margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piece-card[open] { animation: none; }
+  .room-pic img { transition: none; }
 }
 
 /* mugs: the sine wave as a Grasshopper graph mapper. A gridded square with

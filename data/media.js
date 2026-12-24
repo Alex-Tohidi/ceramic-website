@@ -454,161 +454,192 @@ export const PRODUCT_MEDIA = {
   }
 };
 
-export const WORKS_MEDIA = [
-  {
-    "kind": "clip",
-    "clip": "media/works/lit-vessel.mp4",
-    "poster": "media/works/lit-vessel.jpg",
-    "title": "Lit vessel",
-    "caption": "",
-    "alt": "Lit vessel"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20260522_143544.jpg",
-    "title": "Planters",
-    "caption": "",
-    "alt": "Planters"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20260409_232136.jpg",
-    "title": "Lit tiers",
-    "caption": "",
-    "alt": "Lit tiers"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20260211_102117.jpg",
-    "title": "Green ribbed vase",
-    "caption": "",
-    "alt": "Green ribbed vase"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20260211_102016.jpg",
-    "title": "Tall vase with reeds",
-    "caption": "",
-    "alt": "Tall vase with reeds"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20260211_094526.jpg",
-    "title": "Vase with reeds",
-    "caption": "",
-    "alt": "Vase with reeds"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20251129_181134.jpg",
-    "title": "Terracotta vessels",
-    "caption": "",
-    "alt": "Terracotta vessels"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/IMG-20251018-WA0030.jpg",
-    "title": "Planter in flower",
-    "caption": "",
-    "alt": "Planter in flower"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20251009_125243.jpg",
-    "title": "Twisted column",
-    "caption": "",
-    "alt": "Twisted column"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20251008_224800.jpg",
-    "title": "Looped vessel",
-    "caption": "",
-    "alt": "Looped vessel"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20250409_203009.jpg",
-    "title": "Tall vessel and wall piece",
-    "caption": "",
-    "alt": "Tall vessel and wall piece"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20250407_202444.jpg",
-    "title": "Tall vessel with medallions",
-    "caption": "",
-    "alt": "Tall vessel with medallions"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20250325_112944.jpg",
-    "title": "Wall pieces",
-    "caption": "",
-    "alt": "Wall pieces"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20240826_121529.jpg",
-    "title": "Pieces in the garden",
-    "caption": "",
-    "alt": "Pieces in the garden"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20240809_204126.jpg",
-    "title": "Tall ribbed vessels",
-    "caption": "",
-    "alt": "Tall ribbed vessels"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20240726_130648.jpg",
-    "title": "Twisted terracotta columns",
-    "caption": "",
-    "alt": "Twisted terracotta columns"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20240626_102334.jpg",
-    "title": "Fibonacci vessels",
-    "caption": "Stoneware, 3D printed and glazed. From my PhD: each segment follows the Fibonacci sequence, 1, 1, 2, 3, 5.",
-    "alt": "Fibonacci vessels: Stoneware, 3D printed and glazed. From my PhD: each segment follows the Fibonacci sequence, 1, 1, 2, 3, 5."
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/20240606_162433.jpg",
-    "title": "Glazed bowl",
-    "caption": "",
-    "alt": "Glazed bowl"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/IMG_20240505_155221_791.jpg",
-    "title": "Lit star vessel",
-    "caption": "",
-    "alt": "Lit star vessel"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/Other.jpg",
-    "title": "Vase and wall piece",
-    "caption": "",
-    "alt": "Vase and wall piece"
-  },
-  {
-    "kind": "photo",
-    "image": "media/works/dddc888e-267c-4475-9229-6ceaaa4fa4fc.jpg",
-    "title": "Green column",
-    "caption": "",
-    "alt": "Green column"
-  }
-];
+export const WORKS_MEDIA = [];
 
 export const WORKS_COLLECTIONS = [
   {
-    "id": "3d-printed-vessels",
-    "title": "3D Printed Vessels",
+    "id": "one-of-a-kind",
+    "title": "One of a Kind",
+    "subtitle": "",
+    "paragraphs": [
+      "One-of-a-kind art pieces, made to commission."
+    ],
+    "items": [
+      {
+        "kind": "clip",
+        "clip": "media/works/one-of-a-kind/lit-vessel.mp4",
+        "poster": "media/works/one-of-a-kind/lit-vessel.jpg",
+        "title": "Lit vessel",
+        "caption": "",
+        "alt": "Lit vessel",
+        "id": "lit-vessel"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20260522_143544.jpg",
+        "title": "Planters",
+        "caption": "",
+        "alt": "Planters",
+        "id": "20260522-143544"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20260409_232136.jpg",
+        "title": "Lit tiers",
+        "caption": "",
+        "alt": "Lit tiers",
+        "id": "20260409-232136"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20260211_102117.jpg",
+        "title": "Green ribbed vase",
+        "caption": "",
+        "alt": "Green ribbed vase",
+        "id": "20260211-102117"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20260211_102016.jpg",
+        "title": "Tall vase with reeds",
+        "caption": "",
+        "alt": "Tall vase with reeds",
+        "id": "20260211-102016"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20260211_094526.jpg",
+        "title": "Vase with reeds",
+        "caption": "",
+        "alt": "Vase with reeds",
+        "id": "20260211-094526"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20251129_181134.jpg",
+        "title": "Terracotta vessels",
+        "caption": "",
+        "alt": "Terracotta vessels",
+        "id": "20251129-181134"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/IMG-20251018-WA0030.jpg",
+        "title": "Planter in flower",
+        "caption": "",
+        "alt": "Planter in flower",
+        "id": "img-20251018-wa0030"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20251009_125243.jpg",
+        "title": "Twisted column",
+        "caption": "",
+        "alt": "Twisted column",
+        "id": "20251009-125243"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20251008_224800.jpg",
+        "title": "Looped vessel",
+        "caption": "",
+        "alt": "Looped vessel",
+        "id": "20251008-224800"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20250409_203009.jpg",
+        "title": "Tall vessel and wall piece",
+        "caption": "",
+        "alt": "Tall vessel and wall piece",
+        "id": "20250409-203009"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20250407_202444.jpg",
+        "title": "Tall vessel with medallions",
+        "caption": "",
+        "alt": "Tall vessel with medallions",
+        "id": "20250407-202444"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20250325_112944.jpg",
+        "title": "Wall pieces",
+        "caption": "",
+        "alt": "Wall pieces",
+        "id": "20250325-112944"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20240826_121529.jpg",
+        "title": "Pieces in the garden",
+        "caption": "",
+        "alt": "Pieces in the garden",
+        "id": "20240826-121529"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20240809_204126.jpg",
+        "title": "Tall ribbed vessels",
+        "caption": "",
+        "alt": "Tall ribbed vessels",
+        "id": "20240809-204126"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20240726_130648.jpg",
+        "title": "Twisted terracotta columns",
+        "caption": "",
+        "alt": "Twisted terracotta columns",
+        "id": "20240726-130648"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20240626_102334.jpg",
+        "title": "Fibonacci vessels",
+        "caption": "Stoneware, 3D printed and glazed. From my PhD: each segment follows the Fibonacci sequence, 1, 1, 2, 3, 5.",
+        "alt": "Fibonacci vessels: Stoneware, 3D printed and glazed. From my PhD: each segment follows the Fibonacci sequence, 1, 1, 2, 3, 5.",
+        "id": "20240626-102334"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/20240606_162433.jpg",
+        "title": "Glazed bowl",
+        "caption": "",
+        "alt": "Glazed bowl",
+        "id": "20240606-162433"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/IMG_20240505_155221_791.jpg",
+        "title": "Lit star vessel",
+        "caption": "",
+        "alt": "Lit star vessel",
+        "id": "img-20240505-155221-791"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/Other.jpg",
+        "title": "Vase and wall piece",
+        "caption": "",
+        "alt": "Vase and wall piece",
+        "id": "other"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/one-of-a-kind/dddc888e-267c-4475-9229-6ceaaa4fa4fc.jpg",
+        "title": "Green column",
+        "caption": "",
+        "alt": "Green column",
+        "id": "dddc888e-267c-4475-9229-6ceaaa4fa4fc"
+      }
+    ],
+    "cover": "media/works/one-of-a-kind/lit-vessel.jpg"
+  },
+  {
+    "id": "3d-printed",
+    "title": "3D Printed",
     "subtitle": "From my PhD: printing, firing and glazing",
     "paragraphs": [
       "Many vessels were printed during my research to learn what clay, machine and toolpath can do together. Each one tested something: a steeper curve, a crossing toolpath, more clay laid on a weak corner, a core printed inside to stop a tall form buckling, or sand poured in to hold it up in the kiln.",
@@ -617,83 +648,94 @@ export const WORKS_COLLECTIONS = [
     "items": [
       {
         "kind": "photo",
-        "image": "media/works/3d-printed-vessels/fibonacci-glazed.jpg",
+        "image": "media/works/3d-printed/fibonacci-glazed.jpg",
         "title": "Fibonacci vessels",
         "caption": "Stoneware, 3D printed, glazed. Each segment follows the Fibonacci sequence: 1, 1, 2, 3, 5.",
-        "alt": "Fibonacci vessels: Stoneware, 3D printed, glazed. Each segment follows the Fibonacci sequence: 1, 1, 2, 3, 5."
+        "alt": "Fibonacci vessels: Stoneware, 3D printed, glazed. Each segment follows the Fibonacci sequence: 1, 1, 2, 3, 5.",
+        "id": "fibonacci-glazed"
       },
       {
         "kind": "photo",
-        "image": "media/works/3d-printed-vessels/tall-pots-blue-chun.jpg",
+        "image": "media/works/3d-printed/tall-pots-blue-chun.jpg",
         "title": "Tall pots",
         "caption": "Stoneware, Blue Chun glaze, gas kiln. The tallest is 35 cm.",
-        "alt": "Tall pots: Stoneware, Blue Chun glaze, gas kiln. The tallest is 35 cm."
+        "alt": "Tall pots: Stoneware, Blue Chun glaze, gas kiln. The tallest is 35 cm.",
+        "id": "tall-pots-blue-chun"
       },
       {
         "kind": "photo",
-        "image": "media/works/3d-printed-vessels/tall-object-70cm.jpg",
+        "image": "media/works/3d-printed/tall-object-70cm.jpg",
         "title": "Tall object, 70 cm",
         "caption": "Stoneware in gradients of blue, gas kiln. Printed in two sections and joined.",
-        "alt": "Tall object, 70 cm: Stoneware in gradients of blue, gas kiln. Printed in two sections and joined."
+        "alt": "Tall object, 70 cm: Stoneware in gradients of blue, gas kiln. Printed in two sections and joined.",
+        "id": "tall-object-70cm"
       },
       {
         "kind": "photo",
-        "image": "media/works/3d-printed-vessels/second-iteration.jpg",
+        "image": "media/works/3d-printed/second-iteration.jpg",
         "title": "Second design iteration",
         "caption": "Stoneware, magnesium and blue copper glazes, gas kiln. Printed in four sections and joined.",
-        "alt": "Second design iteration: Stoneware, magnesium and blue copper glazes, gas kiln. Printed in four sections and joined."
+        "alt": "Second design iteration: Stoneware, magnesium and blue copper glazes, gas kiln. Printed in four sections and joined.",
+        "id": "second-iteration"
       },
       {
         "kind": "photo",
-        "image": "media/works/3d-printed-vessels/green-vessel.jpg",
+        "image": "media/works/3d-printed/green-vessel.jpg",
         "title": "Green vessel",
         "caption": "Stoneware, copper oxide glaze, electric kiln. The runny, semi-transparent glaze fills the printed grooves, so the layers show but the surface feels smooth.",
-        "alt": "Green vessel: Stoneware, copper oxide glaze, electric kiln. The runny, semi-transparent glaze fills the printed grooves, so the layers show but the surface feels smooth."
+        "alt": "Green vessel: Stoneware, copper oxide glaze, electric kiln. The runny, semi-transparent glaze fills the printed grooves, so the layers show but the surface feels smooth.",
+        "id": "green-vessel"
       },
       {
         "kind": "photo",
-        "image": "media/works/3d-printed-vessels/magnesium-pot.jpg",
+        "image": "media/works/3d-printed/magnesium-pot.jpg",
         "title": "Pot",
         "caption": "Stoneware, magnesium glaze, gas kiln. The glaze picks out the precise geometry and printed grooves, giving it a mechanical look.",
-        "alt": "Pot: Stoneware, magnesium glaze, gas kiln. The glaze picks out the precise geometry and printed grooves, giving it a mechanical look."
+        "alt": "Pot: Stoneware, magnesium glaze, gas kiln. The glaze picks out the precise geometry and printed grooves, giving it a mechanical look.",
+        "id": "magnesium-pot"
       },
       {
         "kind": "photo",
-        "image": "media/works/3d-printed-vessels/shino-bowl.jpg",
+        "image": "media/works/3d-printed/shino-bowl.jpg",
         "title": "Bowl",
         "caption": "Earthenware, Shino glaze. More clay was laid on the weak points of the form.",
-        "alt": "Bowl: Earthenware, Shino glaze. More clay was laid on the weak points of the form."
+        "alt": "Bowl: Earthenware, Shino glaze. More clay was laid on the weak points of the form.",
+        "id": "shino-bowl"
       },
       {
         "kind": "photo",
-        "image": "media/works/3d-printed-vessels/wave-vessels.jpg",
+        "image": "media/works/3d-printed/wave-vessels.jpg",
         "title": "Wave formulas",
         "caption": "Stoneware, magnesium oxide glaze. The form is shaped by wave equations; the podium is laser-cut MDF.",
-        "alt": "Wave formulas: Stoneware, magnesium oxide glaze. The form is shaped by wave equations; the podium is laser-cut MDF."
+        "alt": "Wave formulas: Stoneware, magnesium oxide glaze. The form is shaped by wave equations; the podium is laser-cut MDF.",
+        "id": "wave-vessels"
       },
       {
         "kind": "photo",
-        "image": "media/works/3d-printed-vessels/algorithmic-geometry.jpg",
+        "image": "media/works/3d-printed/algorithmic-geometry.jpg",
         "title": "Algorithmic geometry",
         "caption": "Stoneware, clear glaze, electric kiln.",
-        "alt": "Algorithmic geometry: Stoneware, clear glaze, electric kiln."
+        "alt": "Algorithmic geometry: Stoneware, clear glaze, electric kiln.",
+        "id": "algorithmic-geometry"
       },
       {
         "kind": "photo",
-        "image": "media/works/3d-printed-vessels/vase-with-core.jpg",
+        "image": "media/works/3d-printed/vase-with-core.jpg",
         "title": "Vase with a core",
         "caption": "The core was printed and glazed inside the vase to stop the tall form buckling.",
-        "alt": "Vase with a core: The core was printed and glazed inside the vase to stop the tall form buckling."
+        "alt": "Vase with a core: The core was printed and glazed inside the vase to stop the tall form buckling.",
+        "id": "vase-with-core"
       },
       {
         "kind": "photo",
-        "image": "media/works/3d-printed-vessels/pyramids.jpg",
+        "image": "media/works/3d-printed/pyramids.jpg",
         "title": "Pyramids",
         "caption": "Earthenware, clear glaze: the most basic and fundamental geometry.",
-        "alt": "Pyramids: Earthenware, clear glaze: the most basic and fundamental geometry."
+        "alt": "Pyramids: Earthenware, clear glaze: the most basic and fundamental geometry.",
+        "id": "pyramids"
       }
     ],
-    "cover": "media/works/3d-printed-vessels/fibonacci-glazed.jpg"
+    "cover": "media/works/3d-printed/fibonacci-glazed.jpg"
   },
   {
     "id": "handmade-ceramics",
@@ -708,38 +750,51 @@ export const WORKS_COLLECTIONS = [
         "image": "media/works/handmade-ceramics/icosahedron.jpg",
         "title": "Icosahedron and bowls",
         "caption": "Earthenware, clear glaze with copper and magnesium oxide, mid-fire. The icosahedron began as one 3D-printed triangle; a plaster mould was made from it and twenty cast faces were joined. The bowls are thrown, and quite large.",
-        "alt": "Icosahedron and bowls: Earthenware, clear glaze with copper and magnesium oxide, mid-fire. The icosahedron began as one 3D-printed triangle; a plaster mould was made from it and twenty cast faces were joined. The bowls are thrown, and quite large."
+        "alt": "Icosahedron and bowls: Earthenware, clear glaze with copper and magnesium oxide, mid-fire. The icosahedron began as one 3D-printed triangle; a plaster mould was made from it and twenty cast faces were joined. The bowls are thrown, and quite large.",
+        "id": "icosahedron"
       },
       {
         "kind": "photo",
         "image": "media/works/handmade-ceramics/green-vessels.jpg",
         "title": "Green vessels",
         "caption": "Wheel-thrown stoneware, green and Shino glazes, gas fired.",
-        "alt": "Green vessels: Wheel-thrown stoneware, green and Shino glazes, gas fired."
+        "alt": "Green vessels: Wheel-thrown stoneware, green and Shino glazes, gas fired.",
+        "id": "green-vessels"
       },
       {
         "kind": "photo",
         "image": "media/works/handmade-ceramics/vase-roses-reflection.jpg",
         "title": "Vase with roses",
         "caption": "Hand thrown stoneware on the wheel, green glaze. Roses, reflection.",
-        "alt": "Vase with roses: Hand thrown stoneware on the wheel, green glaze. Roses, reflection."
+        "alt": "Vase with roses: Hand thrown stoneware on the wheel, green glaze. Roses, reflection.",
+        "id": "vase-roses-reflection"
       },
       {
         "kind": "photo",
         "image": "media/works/handmade-ceramics/vase-blue-chun.jpg",
         "title": "Vase",
         "caption": "Wheel-thrown stoneware, Blue Chun and copper red glazes, gas kiln.",
-        "alt": "Vase: Wheel-thrown stoneware, Blue Chun and copper red glazes, gas kiln."
+        "alt": "Vase: Wheel-thrown stoneware, Blue Chun and copper red glazes, gas kiln.",
+        "id": "vase-blue-chun"
       },
       {
         "kind": "photo",
         "image": "media/works/handmade-ceramics/vase-copper.jpg",
         "title": "Vase",
         "caption": "Hand-built stoneware, copper glaze, gas kiln.",
-        "alt": "Vase: Hand-built stoneware, copper glaze, gas kiln."
+        "alt": "Vase: Hand-built stoneware, copper glaze, gas kiln.",
+        "id": "vase-copper"
       }
     ],
     "cover": "media/works/handmade-ceramics/icosahedron.jpg"
+  },
+  {
+    "id": "archive",
+    "title": "Archive",
+    "subtitle": "",
+    "paragraphs": [],
+    "items": [],
+    "cover": null
   }
 ];
 
