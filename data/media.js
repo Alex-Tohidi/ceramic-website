@@ -656,14 +656,6 @@ export const WORKS_COLLECTIONS = [
       },
       {
         "kind": "photo",
-        "image": "media/works/3d-printed/shino-bowl.jpg",
-        "title": "Bowl",
-        "caption": "Earthenware, Shino glaze. More clay was laid on the weak points of the form.",
-        "alt": "Bowl: Earthenware, Shino glaze. More clay was laid on the weak points of the form.",
-        "id": "shino-bowl"
-      },
-      {
-        "kind": "photo",
         "image": "media/works/3d-printed/algorithmic-geometry.jpg",
         "title": "Algorithmic geometry",
         "caption": "Stoneware, clear glaze, electric kiln.",
@@ -1006,6 +998,15 @@ export const WORKS_COLLECTIONS = [
         "caption": "Stoneware in gradients of blue, gas kiln. Printed in two sections and joined.",
         "alt": "Tall object, 70 cm: Stoneware in gradients of blue, gas kiln. Printed in two sections and joined.",
         "id": "tall-object-70cm",
+        "price": "sold"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/archive/shino-bowl.jpg",
+        "title": "Bowl",
+        "caption": "Earthenware, Shino glaze. More clay was laid on the weak points of the form.",
+        "alt": "Bowl: Earthenware, Shino glaze. More clay was laid on the weak points of the form.",
+        "id": "shino-bowl",
         "price": "sold"
       }
     ],
