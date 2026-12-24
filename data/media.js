@@ -1006,6 +1006,20 @@ export const WORKS_COLLECTIONS = [
           "media/works/archive/stepped-rim-planter-2.jpg",
           "media/works/archive/stepped-rim-planter-3.jpg"
         ]
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/archive/red-woven-vase.jpg",
+        "title": "Red woven vase",
+        "caption": "Two walls, one inside the other, with threads of clay crossing between them like the weave of a basket. Copper glaze and tenmoku went with it into the gas kiln, and it came out red above and almost black below. At the rim the weave lies open, a star you can look down into. It has been sold, and lives happily in its new home.",
+        "alt": "Red woven vase: Two walls, one inside the other, with threads of clay crossing between them like the weave of a basket. Copper glaze and tenmoku went with it into the gas kiln, and it came out red above and almost black below. At the rim the weave lies open, a star you can look down into. It has been sold, and lives happily in its new home.",
+        "check": true,
+        "id": "red-woven-vase",
+        "price": "sold",
+        "more": [
+          "media/works/archive/red-woven-vase-2.jpg",
+          "media/works/archive/red-woven-vase-3.jpg"
+        ]
       }
     ],
     "cover": "media/works/archive/green-ribbed-vase.jpg"
