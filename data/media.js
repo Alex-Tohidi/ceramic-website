@@ -613,14 +613,6 @@ export const WORKS_COLLECTIONS = [
       },
       {
         "kind": "photo",
-        "image": "media/works/one-of-a-kind/20240606_162433.jpg",
-        "title": "Glazed bowl",
-        "caption": "",
-        "alt": "Glazed bowl",
-        "id": "20240606-162433"
-      },
-      {
-        "kind": "photo",
         "image": "media/works/one-of-a-kind/IMG_20240505_155221_791.jpg",
         "title": "Lit star vessel",
         "caption": "",
@@ -889,6 +881,22 @@ export const WORKS_COLLECTIONS = [
         "caption": "",
         "alt": "Cactus pots",
         "id": "20240524-230036"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20251009_133451.jpg",
+        "title": "Terracotta bottles",
+        "caption": "",
+        "alt": "Terracotta bottles",
+        "id": "20251009-133451"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20251009_142357.jpg",
+        "title": "Turquoise lidded jar",
+        "caption": "",
+        "alt": "Turquoise lidded jar",
+        "id": "20251009-142357"
       }
     ],
     "cover": "media/works/handmade-ceramics/icosahedron.jpg"
@@ -897,7 +905,9 @@ export const WORKS_COLLECTIONS = [
     "id": "archive",
     "title": "Archive",
     "subtitle": "",
-    "paragraphs": [],
+    "paragraphs": [
+      "Many pieces have been sold over the years. What follows is only a handful, a small selection of the work that has found a home so far."
+    ],
     "items": [
       {
         "kind": "photo",
@@ -983,6 +993,49 @@ export const WORKS_COLLECTIONS = [
         "more": [
           "media/works/archive/fibonacci-vases-2.jpg",
           "media/works/archive/fibonacci-vases-3.jpg"
+        ]
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/archive/stepped-rim-planter.jpg",
+        "title": "Stepped rim planter",
+        "caption": "Its rim rises and falls in steps, like the top of an old wall. Copper left the green, manganese the brown, and a clear glaze lets the pale clay show between them. It has been sold, and lives happily in its own new home.",
+        "alt": "Stepped rim planter: Its rim rises and falls in steps, like the top of an old wall. Copper left the green, manganese the brown, and a clear glaze lets the pale clay show between them. It has been sold, and lives happily in its own new home.",
+        "check": true,
+        "id": "stepped-rim-planter",
+        "price": "sold",
+        "more": [
+          "media/works/archive/stepped-rim-planter-2.jpg",
+          "media/works/archive/stepped-rim-planter-3.jpg"
+        ]
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/archive/red-woven-vase.jpg",
+        "title": "Red woven vase",
+        "caption": "Two walls, one inside the other, with threads of clay crossing between them like the weave of a basket. Copper glaze and tenmoku went with it into the gas kiln, and it came out red above and almost black below. At the rim the weave lies open, a star you can look down into. It has been sold, and lives happily in its new home.",
+        "alt": "Red woven vase: Two walls, one inside the other, with threads of clay crossing between them like the weave of a basket. Copper glaze and tenmoku went with it into the gas kiln, and it came out red above and almost black below. At the rim the weave lies open, a star you can look down into. It has been sold, and lives happily in its new home.",
+        "check": true,
+        "id": "red-woven-vase",
+        "price": "sold",
+        "more": [
+          "media/works/archive/red-woven-vase-2.jpg",
+          "media/works/archive/red-woven-vase-3.jpg"
+        ]
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/archive/ocean-to-sky-vase.jpg",
+        "title": "Ocean to sky vase",
+        "caption": "This porcelain vase stands 1.1 metres tall. Its layers are woven together, thread over thread, and the weave leaves vertical channels running through the wall. The glaze climbs the way nature does: blue at the foot for the ocean, brown for the mountains, white for the snow, and blue again at the top for the sky. A magnificent piece, and quite a challenge to make, it now has a beautiful home.",
+        "alt": "Ocean to sky vase: This porcelain vase stands 1.1 metres tall. Its layers are woven together, thread over thread, and the weave leaves vertical channels running through the wall. The glaze climbs the way nature does: blue at the foot for the ocean, brown for the mountains, white for the snow, and blue again at the top for the sky. A magnificent piece, and quite a challenge to make, it now has a beautiful home.",
+        "check": true,
+        "id": "ocean-to-sky-vase",
+        "price": "sold",
+        "more": [
+          "media/works/archive/ocean-to-sky-vase-2.jpg",
+          "media/works/archive/ocean-to-sky-vase-3.jpg",
+          "media/works/archive/ocean-to-sky-vase-4.mp4"
         ]
       }
     ],
