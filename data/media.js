@@ -888,7 +888,7 @@ export const WORKS_COLLECTIONS = [
   },
   {
     "id": "archive",
-    "title": "Archive",
+    "title": "Archive (Sold)",
     "subtitle": "",
     "paragraphs": [
       "Many pieces have been sold over the years. What follows is only a handful, a small selection of the work that has found a home so far."
