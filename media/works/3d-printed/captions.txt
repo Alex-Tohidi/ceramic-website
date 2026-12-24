@@ -2,9 +2,7 @@
 # Price: $480 (ready to buy), from $1200 (made to commission), sold, not for sale, or leave it out.
 # More photos of one piece: the same file name with -2, -3 on the end (vase.jpg, vase-2.jpg).
 
-tall-object-70cm.jpg | Tall object, 70 cm | Stoneware in gradients of blue, gas kiln. Printed in two sections and joined.
 second-iteration.jpg | Second design iteration | Stoneware, magnesium and blue copper glazes, gas kiln. Printed in four sections and joined.
-shino-bowl.jpg | Bowl | Earthenware, Shino glaze. More clay was laid on the weak points of the form.
 algorithmic-geometry.jpg | Algorithmic geometry | Stoneware, clear glaze, electric kiln.
 vase-with-core.jpg | Vase with a core | The core was printed and glazed inside the vase to stop the tall form buckling.
 pyramids.jpg | Pyramids | Earthenware, clear glaze: the most basic and fundamental geometry.

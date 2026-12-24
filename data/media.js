@@ -539,14 +539,6 @@ export const WORKS_COLLECTIONS = [
       },
       {
         "kind": "photo",
-        "image": "media/works/one-of-a-kind/20251129_181134.jpg",
-        "title": "Terracotta vessels",
-        "caption": "",
-        "alt": "Terracotta vessels",
-        "id": "20251129-181134"
-      },
-      {
-        "kind": "photo",
         "image": "media/works/one-of-a-kind/IMG-20251018-WA0030.jpg",
         "title": "Planter in flower",
         "caption": "",
@@ -648,27 +640,11 @@ export const WORKS_COLLECTIONS = [
     "items": [
       {
         "kind": "photo",
-        "image": "media/works/3d-printed/tall-object-70cm.jpg",
-        "title": "Tall object, 70 cm",
-        "caption": "Stoneware in gradients of blue, gas kiln. Printed in two sections and joined.",
-        "alt": "Tall object, 70 cm: Stoneware in gradients of blue, gas kiln. Printed in two sections and joined.",
-        "id": "tall-object-70cm"
-      },
-      {
-        "kind": "photo",
         "image": "media/works/3d-printed/second-iteration.jpg",
         "title": "Second design iteration",
         "caption": "Stoneware, magnesium and blue copper glazes, gas kiln. Printed in four sections and joined.",
         "alt": "Second design iteration: Stoneware, magnesium and blue copper glazes, gas kiln. Printed in four sections and joined.",
         "id": "second-iteration"
-      },
-      {
-        "kind": "photo",
-        "image": "media/works/3d-printed/shino-bowl.jpg",
-        "title": "Bowl",
-        "caption": "Earthenware, Shino glaze. More clay was laid on the weak points of the form.",
-        "alt": "Bowl: Earthenware, Shino glaze. More clay was laid on the weak points of the form.",
-        "id": "shino-bowl"
       },
       {
         "kind": "photo",
@@ -695,7 +671,7 @@ export const WORKS_COLLECTIONS = [
         "id": "pyramids"
       }
     ],
-    "cover": "media/works/3d-printed/tall-object-70cm.jpg"
+    "cover": "media/works/3d-printed/second-iteration.jpg"
   },
   {
     "id": "handmade-ceramics",
@@ -864,6 +840,14 @@ export const WORKS_COLLECTIONS = [
         "caption": "",
         "alt": "Turquoise lidded jar",
         "id": "20251009-142357"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20251129_181134.jpg",
+        "title": "Terracotta vessels",
+        "caption": "",
+        "alt": "Terracotta vessels",
+        "id": "20251129-181134"
       }
     ],
     "cover": "media/works/handmade-ceramics/icosahedron.jpg"
@@ -1006,6 +990,24 @@ export const WORKS_COLLECTIONS = [
           "media/works/archive/ocean-to-sky-vase-3.jpg",
           "media/works/archive/ocean-to-sky-vase-4.mp4"
         ]
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/archive/tall-object-70cm.jpg",
+        "title": "Tall object, 70 cm",
+        "caption": "Stoneware in gradients of blue, gas kiln. Printed in two sections and joined.",
+        "alt": "Tall object, 70 cm: Stoneware in gradients of blue, gas kiln. Printed in two sections and joined.",
+        "id": "tall-object-70cm",
+        "price": "sold"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/archive/shino-bowl.jpg",
+        "title": "Bowl",
+        "caption": "Earthenware, Shino glaze. More clay was laid on the weak points of the form.",
+        "alt": "Bowl: Earthenware, Shino glaze. More clay was laid on the weak points of the form.",
+        "id": "shino-bowl",
+        "price": "sold"
       }
     ],
     "cover": "media/works/archive/green-ribbed-vase.jpg"
