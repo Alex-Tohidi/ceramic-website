@@ -163,6 +163,14 @@ export const PRODUCT_MEDIA = {
         "title": "On the turntable",
         "caption": "Six printed petals around a hollow centre, turning on a stand",
         "alt": "On the turntable: Six printed petals around a hollow centre, turning on a stand"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/frequency-flower/six-petals-drawing.png",
+        "title": "Six petals from above",
+        "caption": "The digital model of the six-petal flower, before printing. The red arrows mark the slits at the centre, one for each petal.",
+        "alt": "Six petals from above: The digital model of the six-petal flower, before printing. The red arrows mark the slits at the centre, one for each petal.",
+        "check": true
       }
     ],
     "cover": "media/products/frequency-flower/cover.jpg"

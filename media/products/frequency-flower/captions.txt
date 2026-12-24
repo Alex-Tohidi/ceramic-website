@@ -1,2 +1,3 @@
 cover.jpg | Frequency Flower | Frequency 27, hung from the ring of centre triangles and folded by gravity (Default value)
 turntable.mp4 | On the turntable | Six printed petals around a hollow centre, turning on a stand
+six-petals-drawing.png | Six petals from above | ? The digital model of the six-petal flower, before printing. The red arrows mark the slits at the centre, one for each petal.
