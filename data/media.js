@@ -1000,6 +1000,20 @@ export const WORKS_COLLECTIONS = [
           "media/works/archive/fibonacci-vases-2.jpg",
           "media/works/archive/fibonacci-vases-3.jpg"
         ]
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/archive/stepped-rim-planter.jpg",
+        "title": "Stepped rim planter",
+        "caption": "Its rim rises and falls in steps, like the top of an old wall. Copper left the green, manganese the brown, and a clear glaze lets the pale clay show between them. It has been sold, and lives happily in its own new home.",
+        "alt": "Stepped rim planter: Its rim rises and falls in steps, like the top of an old wall. Copper left the green, manganese the brown, and a clear glaze lets the pale clay show between them. It has been sold, and lives happily in its own new home.",
+        "check": true,
+        "id": "stepped-rim-planter",
+        "price": "sold",
+        "more": [
+          "media/works/archive/stepped-rim-planter-2.jpg",
+          "media/works/archive/stepped-rim-planter-3.jpg"
+        ]
       }
     ],
     "cover": "media/works/archive/green-ribbed-vase.jpg"
