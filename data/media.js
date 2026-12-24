@@ -211,6 +211,20 @@ export const PRODUCT_MEDIA = {
         "title": "Turquoise and brown drip",
         "caption": "A wavy printed mug, turquoise glaze running in drips over a dark brown base",
         "alt": "Turquoise and brown drip: A wavy printed mug, turquoise glaze running in drips over a dark brown base"
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/mugs/006.jpg",
+        "title": "Wave formulas",
+        "caption": "Stoneware, magnesium oxide glaze. The form is shaped by wave equations; the podium is laser-cut MDF.",
+        "alt": "Wave formulas: Stoneware, magnesium oxide glaze. The form is shaped by wave equations; the podium is laser-cut MDF."
+      },
+      {
+        "kind": "photo",
+        "image": "media/products/mugs/007.jpg",
+        "title": "Pot",
+        "caption": "Stoneware, magnesium glaze, gas kiln. The glaze picks out the precise geometry and printed grooves, giving it a mechanical look.",
+        "alt": "Pot: Stoneware, magnesium glaze, gas kiln. The glaze picks out the precise geometry and printed grooves, giving it a mechanical look."
       }
     ],
     "cover": "media/products/mugs/001.jpg"
@@ -634,14 +648,6 @@ export const WORKS_COLLECTIONS = [
     "items": [
       {
         "kind": "photo",
-        "image": "media/works/3d-printed/tall-pots-blue-chun.jpg",
-        "title": "Tall pots",
-        "caption": "Stoneware, Blue Chun glaze, gas kiln. The tallest is 35 cm.",
-        "alt": "Tall pots: Stoneware, Blue Chun glaze, gas kiln. The tallest is 35 cm.",
-        "id": "tall-pots-blue-chun"
-      },
-      {
-        "kind": "photo",
         "image": "media/works/3d-printed/tall-object-70cm.jpg",
         "title": "Tall object, 70 cm",
         "caption": "Stoneware in gradients of blue, gas kiln. Printed in two sections and joined.",
@@ -658,27 +664,11 @@ export const WORKS_COLLECTIONS = [
       },
       {
         "kind": "photo",
-        "image": "media/works/3d-printed/magnesium-pot.jpg",
-        "title": "Pot",
-        "caption": "Stoneware, magnesium glaze, gas kiln. The glaze picks out the precise geometry and printed grooves, giving it a mechanical look.",
-        "alt": "Pot: Stoneware, magnesium glaze, gas kiln. The glaze picks out the precise geometry and printed grooves, giving it a mechanical look.",
-        "id": "magnesium-pot"
-      },
-      {
-        "kind": "photo",
         "image": "media/works/3d-printed/shino-bowl.jpg",
         "title": "Bowl",
         "caption": "Earthenware, Shino glaze. More clay was laid on the weak points of the form.",
         "alt": "Bowl: Earthenware, Shino glaze. More clay was laid on the weak points of the form.",
         "id": "shino-bowl"
-      },
-      {
-        "kind": "photo",
-        "image": "media/works/3d-printed/wave-vessels.jpg",
-        "title": "Wave formulas",
-        "caption": "Stoneware, magnesium oxide glaze. The form is shaped by wave equations; the podium is laser-cut MDF.",
-        "alt": "Wave formulas: Stoneware, magnesium oxide glaze. The form is shaped by wave equations; the podium is laser-cut MDF.",
-        "id": "wave-vessels"
       },
       {
         "kind": "photo",
@@ -705,7 +695,7 @@ export const WORKS_COLLECTIONS = [
         "id": "pyramids"
       }
     ],
-    "cover": "media/works/3d-printed/tall-pots-blue-chun.jpg"
+    "cover": "media/works/3d-printed/tall-object-70cm.jpg"
   },
   {
     "id": "handmade-ceramics",
