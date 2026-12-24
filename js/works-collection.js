@@ -49,8 +49,6 @@ if (!c) {
     const b = e.target.closest("[data-piece]");
     if (b) open(+b.dataset.piece);
   });
-  const at = c.items.findIndex((w) => w.id && w.id === decodeURIComponent(location.hash.slice(1)));
-  if (at >= 0) open(at);
 }
 
 // ------------------------------------------------------------ piece card
@@ -159,4 +157,10 @@ function addToBasket() {
     unique: true,
   });
   text(w);
+}
+
+// a link straight to one piece (last, once everything above is set up)
+if (c) {
+  const at = c.items.findIndex((w) => w.id && w.id === decodeURIComponent(location.hash.slice(1)));
+  if (at >= 0) open(at);
 }

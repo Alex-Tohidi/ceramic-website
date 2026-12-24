@@ -492,14 +492,6 @@ export const WORKS_COLLECTIONS = [
       },
       {
         "kind": "photo",
-        "image": "media/works/one-of-a-kind/20260211_102117.jpg",
-        "title": "Green ribbed vase",
-        "caption": "",
-        "alt": "Green ribbed vase",
-        "id": "20260211-102117"
-      },
-      {
-        "kind": "photo",
         "image": "media/works/one-of-a-kind/20260211_102016.jpg",
         "title": "Tall vase with reeds",
         "caption": "",
@@ -625,14 +617,6 @@ export const WORKS_COLLECTIONS = [
         "caption": "",
         "alt": "Vase and wall piece",
         "id": "other"
-      },
-      {
-        "kind": "photo",
-        "image": "media/works/one-of-a-kind/dddc888e-267c-4475-9229-6ceaaa4fa4fc.jpg",
-        "title": "Green column",
-        "caption": "",
-        "alt": "Green column",
-        "id": "dddc888e-267c-4475-9229-6ceaaa4fa4fc"
       }
     ],
     "cover": "media/works/one-of-a-kind/lit-vessel.jpg"
@@ -784,6 +768,94 @@ export const WORKS_COLLECTIONS = [
         "caption": "Hand-built stoneware, copper glaze, gas kiln.",
         "alt": "Vase: Hand-built stoneware, copper glaze, gas kiln.",
         "id": "vase-copper"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/dddc888e-267c-4475-9229-6ceaaa4fa4fc.jpg",
+        "title": "Green column",
+        "caption": "",
+        "alt": "Green column",
+        "id": "dddc888e-267c-4475-9229-6ceaaa4fa4fc"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20230428_161713.jpg",
+        "title": "Bottle vase",
+        "caption": "",
+        "alt": "Bottle vase",
+        "id": "20230428-161713"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20230516_174355.jpg",
+        "title": "Striped vase",
+        "caption": "",
+        "alt": "Striped vase",
+        "id": "20230516-174355"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20230815_211955.jpg",
+        "title": "Dark pots",
+        "caption": "",
+        "alt": "Dark pots",
+        "id": "20230815-211955"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20230815_213435.jpg",
+        "title": "Amber bowls",
+        "caption": "",
+        "alt": "Amber bowls",
+        "id": "20230815-213435"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20230815_214541.jpg",
+        "title": "Blue and brown pot",
+        "caption": "",
+        "alt": "Blue and brown pot",
+        "id": "20230815-214541"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20230816_025256.jpg",
+        "title": "Lidded jar and pots",
+        "caption": "",
+        "alt": "Lidded jar and pots",
+        "id": "20230816-025256"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20230816_174757.jpg",
+        "title": "Terracotta jar, cup and pot",
+        "caption": "",
+        "alt": "Terracotta jar, cup and pot",
+        "id": "20230816-174757"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20230816_175113.jpg",
+        "title": "Banded terracotta pots",
+        "caption": "",
+        "alt": "Banded terracotta pots",
+        "id": "20230816-175113"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20230817_202557.jpg",
+        "title": "Blue bowl",
+        "caption": "",
+        "alt": "Blue bowl",
+        "id": "20230817-202557"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/Green.jpg",
+        "title": "Green bowls",
+        "caption": "",
+        "alt": "Green bowls",
+        "id": "green"
       }
     ],
     "cover": "media/works/handmade-ceramics/icosahedron.jpg"
@@ -793,8 +865,17 @@ export const WORKS_COLLECTIONS = [
     "title": "Archive",
     "subtitle": "",
     "paragraphs": [],
-    "items": [],
-    "cover": null
+    "items": [
+      {
+        "kind": "photo",
+        "image": "media/works/archive/green-ribbed-vase.jpg",
+        "title": "Green ribbed vase",
+        "caption": "",
+        "alt": "Green ribbed vase",
+        "id": "green-ribbed-vase"
+      }
+    ],
+    "cover": "media/works/archive/green-ribbed-vase.jpg"
   }
 ];
 
