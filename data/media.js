@@ -365,6 +365,15 @@ export const PRODUCT_MEDIA = {
         "title": "Wall hangers",
         "caption": "Decorative frequencies of wall hangers",
         "alt": "Wall hangers: Decorative frequencies of wall hangers"
+      },
+      {
+        "kind": "clip",
+        "clip": "media/products/wall-pieces/printing.mp4",
+        "poster": "media/products/wall-pieces/printing.jpg",
+        "title": "Being printed",
+        "caption": "The printer lays the wet clay down in layers, following the pattern",
+        "alt": "Being printed: The printer lays the wet clay down in layers, following the pattern",
+        "check": true
       }
     ],
     "cover": "media/products/wall-pieces/alter-8-cover.jpg"
