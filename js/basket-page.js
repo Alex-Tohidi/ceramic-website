@@ -34,11 +34,11 @@ function render(items) {
       </div>
       <div class="bi-side">
         <div class="bi-price">${aud(i.price * i.qty)}</div>
-        <div class="qty" role="group" aria-label="Quantity">
+        ${i.unique ? "" : `<div class="qty" role="group" aria-label="Quantity">
           <button type="button" data-act="dec" aria-label="One fewer">−</button>
           <span>${i.qty}</span>
           <button type="button" data-act="inc" aria-label="One more">+</button>
-        </div>
+        </div>`}
         ${edit ? `<a class="link-btn" href="${esc(edit)}">Change</a>` : ""}
         <button type="button" class="link-btn" data-act="remove">Remove</button>
       </div>

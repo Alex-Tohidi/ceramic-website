@@ -1,6 +1,22 @@
-# One line per file, in the order to show them: file name | title | caption
+# One line per file, in the order to show them: file name | title | caption | price
+# Price: $480 (ready to buy), from $1200 (made to commission), sold, not for sale, or leave it out.
+# More photos of one piece: the same file name with -2, -3 on the end (vase.jpg, vase-2.jpg).
+
 icosahedron.jpg | Icosahedron and bowls | Earthenware, clear glaze with copper and magnesium oxide, mid-fire. The icosahedron began as one 3D-printed triangle; a plaster mould was made from it and twenty cast faces were joined. The bowls are thrown, and quite large.
 green-vessels.jpg | Green vessels | Wheel-thrown stoneware, green and Shino glazes, gas fired.
 vase-roses-reflection.jpg | Vase with roses | Hand thrown stoneware on the wheel, green glaze. Roses, reflection.
 vase-blue-chun.jpg | Vase | Wheel-thrown stoneware, Blue Chun and copper red glazes, gas kiln.
 vase-copper.jpg | Vase | Hand-built stoneware, copper glaze, gas kiln.
+dddc888e-267c-4475-9229-6ceaaa4fa4fc.jpg | Green column |
+20230428_161713.jpg | Bottle vase |
+20230516_174355.jpg | Striped vase |
+20230815_211955.jpg | Dark pots |
+20230815_213435.jpg | Amber bowls |
+20230815_214541.jpg | Blue and brown pot |
+20230816_025256.jpg | Lidded jar and pots |
+20230816_174757.jpg | Terracotta jar, cup and pot |
+20230816_175113.jpg | Banded terracotta pots |
+20230817_202557.jpg | Blue bowl |
+Green.jpg | Green bowls |
+20240720_141754.jpg | Lidded jar |
+20240524_230036.jpg | Cactus pots |

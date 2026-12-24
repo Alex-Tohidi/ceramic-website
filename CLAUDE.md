@@ -33,8 +33,12 @@ The site has four parts:
   - Frequency Flower: `products/frequency-flower.html`, `js/flower-*.js`
     (the pendant's frequency pattern as a hinged sheet folded by gravity;
     not for sale online yet).
-- **Works** (`works.html`, `js/works-page.js`, `data/works.js`): one-of-a-kind
-  art pieces made to commission, not sold as products.
+- **Works** (`works.html`, `js/works-page.js`; `works-collection.html?c=<folder>`,
+  `js/works-collection.js`, `js/works-price.js`; `data/works.js`): art pieces
+  in collections (One of a Kind, 3D Printed, Handmade Ceramics, Archive). The
+  Works page is one cover per collection; a collection is a quiet grid (photo,
+  name, short price line) and each piece opens a card with its photos,
+  description, price and a basket or enquiry button.
 - **Architecture** (`architecture.html` lists projects,
   `architecture-project.html?p=<folder>` shows one, `js/architecture.js`):
   earthen and printed building projects (Many Little Hands, Concrete 3D
@@ -59,7 +63,7 @@ npm test    # node --test tests/*.test.mjs (geometry and pricing), Node 18+
 
 Pages are ES modules, so open them through the server, not as `file://`.
 Run `npm test` after any change to `js/geometry.js`, `js/pricing.js`,
-`js/babel-*.js`, `js/candle-*.js`, `js/wall-*.js`, `js/mug-*.js` or `js/config.js`. For visual changes, take a screenshot with
+`js/babel-*.js`, `js/candle-*.js`, `js/wall-*.js`, `js/mug-*.js`, `js/works-price.js` or `js/config.js`. For visual changes, take a screenshot with
 Playwright (Chromium is preinstalled in cloud sessions) and look at it before
 saying it works.
 
@@ -110,7 +114,7 @@ and rebuilds the list on every push that touches `media/`.
 | Folder | Shows on |
 | --- | --- |
 | `media/products/<product id>/` | That product's page, under the configurator, and its home page card |
-| `media/works/` | The Works page; the first four also on the home page |
+| `media/works/<collection>/` | One Works collection, with `about.txt`; `media/works/order.txt` sets the order; the first four pieces also on the home page |
 | `media/architecture/<project>/` | One Architecture project, with `about.txt` |
 | `media/architecture/cover.jpg` | The top of the Architecture page |
 | `media/home/cover.*` | The home page cover video: `cover.webm` (with transparency) and `cover.mp4`, with stills `cover.webp` and `cover.jpg`. Keep these names. |
@@ -147,9 +151,12 @@ and keep the owner's order and captions exactly as written.
   `products/<id>.html` by copying `products/woven-vessel.html` (photos only)
   or a configurator page; put its media in `media/products/<id>/`; rebuild
   the media list. The home page lists products in `PRODUCTS` order.
-- **Add a Works piece**: put the file in `media/works/` and a line in its
-  `captions.txt`. YouTube or Vimeo films go in `EXTRA_WORKS` in
-  `data/works.js`.
+- **Add a Works piece**: put the file in its collection's folder,
+  `media/works/<collection>/`, and a line in that folder's `captions.txt`:
+  `file | title | description | price` (`$480`, `from $1200`, `sold`,
+  `not for sale`, or nothing). More photos of the same piece are named
+  `<file>-2.jpg`, `<file>-3.jpg`. YouTube or Vimeo films go in `EXTRA_WORKS`
+  in `data/works.js`.
 - **Add an Architecture project**: create `media/architecture/<project>/`
   with photos, `about.txt` and optional `captions.txt`; rebuild. It appears
   on the list and gets its own page with no HTML to write.
