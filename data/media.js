@@ -873,6 +873,14 @@ export const WORKS_COLLECTIONS = [
         "caption": "",
         "alt": "Green bowls",
         "id": "green"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20240720_141754.jpg",
+        "title": "Lidded jar",
+        "caption": "",
+        "alt": "Lidded jar",
+        "id": "20240720-141754"
       }
     ],
     "cover": "media/works/handmade-ceramics/icosahedron.jpg"
