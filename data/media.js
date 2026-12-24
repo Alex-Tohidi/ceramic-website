@@ -539,14 +539,6 @@ export const WORKS_COLLECTIONS = [
       },
       {
         "kind": "photo",
-        "image": "media/works/one-of-a-kind/20251129_181134.jpg",
-        "title": "Terracotta vessels",
-        "caption": "",
-        "alt": "Terracotta vessels",
-        "id": "20251129-181134"
-      },
-      {
-        "kind": "photo",
         "image": "media/works/one-of-a-kind/IMG-20251018-WA0030.jpg",
         "title": "Planter in flower",
         "caption": "",
@@ -848,6 +840,14 @@ export const WORKS_COLLECTIONS = [
         "caption": "",
         "alt": "Turquoise lidded jar",
         "id": "20251009-142357"
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/handmade-ceramics/20251129_181134.jpg",
+        "title": "Terracotta vessels",
+        "caption": "",
+        "alt": "Terracotta vessels",
+        "id": "20251129-181134"
       }
     ],
     "cover": "media/works/handmade-ceramics/icosahedron.jpg"
