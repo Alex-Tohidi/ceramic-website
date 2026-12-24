@@ -953,6 +953,22 @@ export const WORKS_COLLECTIONS = [
           "media/works/archive/stoneware-vase-2.jpg",
           "media/works/archive/stoneware-vase-3.mp4"
         ]
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/archive/woven-vessels.jpg",
+        "title": "Woven vessels",
+        "caption": "Four vessels of earthenware clay, the tallest standing 1.1 metres. Each has two walls, one inside the other, and threads of clay cross between them like the weave of a basket. At the rim the weave lies open, a lattice you can look down into; below it run the hidden channels where air moves, so the clay seems to breathe. A printer drew every line, with a basket maker's patience. They are sold now, and breathe in new homes.",
+        "alt": "Woven vessels: Four vessels of earthenware clay, the tallest standing 1.1 metres. Each has two walls, one inside the other, and threads of clay cross between them like the weave of a basket. At the rim the weave lies open, a lattice you can look down into; below it run the hidden channels where air moves, so the clay seems to breathe. A printer drew every line, with a basket maker's patience. They are sold now, and breathe in new homes.",
+        "check": true,
+        "id": "woven-vessels",
+        "price": "sold",
+        "more": [
+          "media/works/archive/woven-vessels-2.jpg",
+          "media/works/archive/woven-vessels-3.jpg",
+          "media/works/archive/woven-vessels-4.jpg",
+          "media/works/archive/woven-vessels-5.jpg"
+        ]
       }
     ],
     "cover": "media/works/archive/green-ribbed-vase.jpg"
