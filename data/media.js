@@ -970,6 +970,20 @@ export const WORKS_COLLECTIONS = [
           "media/works/archive/woven-vessels-4.jpg",
           "media/works/archive/woven-vessels-5.jpg"
         ]
+      },
+      {
+        "kind": "photo",
+        "image": "media/works/archive/fibonacci-vases.jpg",
+        "title": "Fibonacci vases",
+        "caption": "One, one, two, three, five. These 3D printed stoneware vases count the way nature counts: each segment takes its measure from the Fibonacci sequence and rests on the one below. The tallest climbs to 120 cm, as high as the kiln would let it grow. This family has been sold and lives happily in its new home. Its green sister is still here, ready to be purchased.",
+        "alt": "Fibonacci vases: One, one, two, three, five. These 3D printed stoneware vases count the way nature counts: each segment takes its measure from the Fibonacci sequence and rests on the one below. The tallest climbs to 120 cm, as high as the kiln would let it grow. This family has been sold and lives happily in its new home. Its green sister is still here, ready to be purchased.",
+        "check": true,
+        "id": "fibonacci-vases",
+        "price": "sold",
+        "more": [
+          "media/works/archive/fibonacci-vases-2.jpg",
+          "media/works/archive/fibonacci-vases-3.jpg"
+        ]
       }
     ],
     "cover": "media/works/archive/green-ribbed-vase.jpg"
